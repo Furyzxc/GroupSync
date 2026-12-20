@@ -1,0 +1,55 @@
+import {ArrowUpIcon, PaperclipIcon, PlusIcon} from "lucide-react";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group.tsx";
+import {CardFooter} from "@/components/ui/card.tsx";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger
+} from "@/components/ui/dropdown-menu.tsx";
+
+export const ChatInput = () => {
+
+  return <CardFooter className="flex-col gap-2">
+    <form className="w-full">
+      <InputGroup>
+        <div className="h-14 w-full px-3 py-2.5">
+                  <InputGroupInput
+                    placeholder={"Type a message..."}
+                  />
+
+        </div>
+        <InputGroupAddon align="block-end" className="pt-1">
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<InputGroupButton aria-label="Add files" type="button" size="icon-sm" variant="outline"><PlusIcon /></InputGroupButton>} />
+            <DropdownMenuContent
+              align="start"
+              side="top"
+              className="w-44"
+            >
+              <DropdownMenuItem>
+                <PaperclipIcon />
+                Add Photos & Files
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <InputGroupButton
+            type="submit"
+            variant="default"
+            size="icon-sm"
+           // disabled={!nextMessage || isBusy}
+            className="ml-auto"
+          >
+            <ArrowUpIcon />
+            <span className="sr-only">Send</span>
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+    </form>
+  </CardFooter>
+}

@@ -2,12 +2,25 @@ import {Field} from "@/components/ui/field.tsx";
 import {Input} from "@/components/ui/input.tsx";
 import {Label} from "@/components/ui/label.tsx";
 import {Button} from "@/components/ui/button.tsx";
+import {Spinner} from "@/components/ui/spinner.tsx";
+import {type SubmitEventHandler, useState} from "react";
+import {useLoginMutation} from "./api.ts";
 
 export const Login = () => {
-    return <form className="max-w-120 m-auto pt-50 grid gap-5">
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const login = useLoginMutation()
+
+    const onSubmit: SubmitEventHandler<HTMLFormElement> = (e) => {
+        e.preventDefault();
+        email && password && login.mutate({email, password})
+    }
+
+    return <form onSubmit={onSubmit} className="max-w-120 m-auto pt-50 grid gap-5 pl-5 pr-5">
         <Field>
-            <Label htmlFor="input-field-username">Username</Label>
+            <Label htmlFor="input-field-username">Email</Label>
             <Input
+                onChange={(e) => setEmail(e.target.value)}
                 id="input-field-username"
                 type="email"
                 placeholder="Enter your email"
@@ -16,11 +29,20 @@ export const Login = () => {
         <Field>
             <Label htmlFor="input-field-password">Password</Label>
             <Input
+                onChange={(e) => setPassword(e.target.value)}
                 id="input-field-password"
                 type="password"
                 placeholder="Enter your password"
             />
         </Field>
-        <Button>Submit</Button>
+        {login.isError && <Label aria-invalid>Invalid Credentials.</Label> }
+        <Button type="submit" variant={login.isPending ? "secondary" : undefined}>
+            {
+                login.isPending
+                ? <>
+                        Logging in... <Spinner data-icon="inline-start" />
+                    </>  : "Submit"
+            }
+        </Button>
     </form>
 }
