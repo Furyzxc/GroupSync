@@ -5,15 +5,12 @@ const PROTOCOLS = {
     HTTPS: "https://",
 }
 
-const BASE_URLS = {
+export const BASE_URLS = {
     WSS: PROTOCOLS.WSS + DOMAIN,
     HTTPS: PROTOCOLS.HTTPS + DOMAIN,
 }
 
-const PATHS = {
-    LOGIN: "/auth/login"
-}
-
 export const ENDPOINTS = {
-    LOGIN: BASE_URLS.HTTPS + PATHS.LOGIN
+    LOGIN: "/auth/login",
+    ME: "/auth/me",
 }

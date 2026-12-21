@@ -12,15 +12,23 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu.tsx";
+import {type SubmitEventHandler, useState} from "react";
 
 export const ChatInput = () => {
+  const [value, setValue] = useState("");
+  const onSubmit: SubmitEventHandler<HTMLFormElement> = (e) => {
+    e.preventDefault();
+    alert(value)
+  }
 
   return <CardFooter className="flex-col gap-2">
-    <form className="w-full">
+    <form className="w-full" onSubmit={onSubmit}>
       <InputGroup>
         <div className="h-14 w-full px-3 py-2.5">
                   <InputGroupInput
                     placeholder={"Type a message..."}
+                    value={value}
+                    onChange={(e) => setValue(e.target.value)}
                   />
 
         </div>
