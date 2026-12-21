@@ -1,25 +1,57 @@
-import {createBrowserRouter} from "react-router";
+import {createBrowserRouter, Navigate, Outlet} from "react-router";
 import {Login} from "../features/Login/Login.tsx";
 import {GroupChat} from "@/features/GroupChat/GroupChat.tsx";
 import {Homepage} from "@/features/Homepage/Homepage.tsx";
 import {MainLayout} from "@/shared/layouts/MainLayout.tsx";
+import {useContext} from "react";
+import {AuthContext} from "@/app/App.tsx";
+
+const protectedRoutes = [
+  {
+    Component: Homepage,
+    path: "/",
+  },
+  {
+    Component: GroupChat,
+    path: "/project/:id",
+  }
+]
+
+const guestRoutes = [
+  {
+    Component: Login,
+    path: "/login",
+  }
+]
 
 export const router = createBrowserRouter([
   {
     Component: MainLayout,
     children: [
       {
-        Component: Homepage,
-        path: "/"
+        Component: GuestGuard,
+        children: protectedRoutes
       },
       {
-        Component: Login,
-        path: "/login"
+        Component: AuthGuard,
+        children: guestRoutes
       },
-      {
-        Component: GroupChat,
-        path: "/project/:id"
-      }
     ]
   }
 ])
+
+function GuestGuard() {
+  const {isAuth} = useContext(AuthContext);
+
+  if (!isAuth) return <Navigate to={"/login"}/>
+
+  return <Outlet />
+}
+
+function AuthGuard (){
+  const {isAuth} = useContext(AuthContext);
+
+  if (isAuth) return <Navigate to='/' replace />
+
+  return <Outlet />
+}

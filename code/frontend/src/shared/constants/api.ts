@@ -1,16 +1,18 @@
-const DOMAIN = 'groupsync.free.beeceptor.com'
+const DOMAIN = 'localhost:3000'
 
 const PROTOCOLS = {
-    WSS: "wss://",
-    HTTPS: "https://",
+  WSS: "wss://",
+  //dont forget to change to https
+  HTTPS: "https://",
 }
 
 export const BASE_URLS = {
-    WSS: PROTOCOLS.WSS + DOMAIN,
-    HTTPS: PROTOCOLS.HTTPS + DOMAIN,
+  WSS: PROTOCOLS.WSS + DOMAIN,
+  HTTPS: PROTOCOLS.HTTPS + DOMAIN,
 }
 
 export const ENDPOINTS = {
-    LOGIN: "/auth/login",
-    ME: "/auth/me",
+  LOGIN: "/auth/login",
+  ME: "/auth/me",
+  LOGOUT: "/auth/logout",
 }
