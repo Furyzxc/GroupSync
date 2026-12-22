@@ -30,10 +30,10 @@ export const Navbar = () => {
       </NavigationMenuItem>
       <NavigationMenuItem>
         <NavigationMenuLink
-          render={<Link to="/project/1" />}
+          render={<Link to="/projects" />}
           className={navigationMenuTriggerStyle()}
         >
-          Group chat
+          Projects
         </NavigationMenuLink>
       </NavigationMenuItem>
       <NavigationMenuItem>

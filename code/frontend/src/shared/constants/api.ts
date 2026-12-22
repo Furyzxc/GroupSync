@@ -15,4 +15,5 @@ export const ENDPOINTS = {
   LOGIN: "/auth/login",
   ME: "/auth/me",
   LOGOUT: "/auth/logout",
+  PROJECTS: "/projects"
 }

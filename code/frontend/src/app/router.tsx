@@ -5,11 +5,16 @@ import {Homepage} from "@/features/Homepage/Homepage.tsx";
 import {MainLayout} from "@/shared/layouts/MainLayout.tsx";
 import {useContext} from "react";
 import {AuthContext} from "@/app/App.tsx";
+import {Projects} from "@/features/Projects/Projects.tsx";
 
 const protectedRoutes = [
   {
     Component: Homepage,
     path: "/",
+  },
+  {
+    Component: Projects,
+    path: "/projects",
   },
   {
     Component: GroupChat,
@@ -45,13 +50,13 @@ function GuestGuard() {
 
   if (!isAuth) return <Navigate to={"/login"}/>
 
-  return <Outlet />
+  return <Outlet/>
 }
 
-function AuthGuard (){
+function AuthGuard() {
   const {isAuth} = useContext(AuthContext);
 
-  if (isAuth) return <Navigate to='/' replace />
+  if (isAuth) return <Navigate to='/' replace/>
 
-  return <Outlet />
+  return <Outlet/>
 }

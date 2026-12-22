@@ -18,10 +18,10 @@ export const Login = () => {
 
     return <form onSubmit={onSubmit} className="max-w-120 m-auto pt-50 grid gap-5 pl-5 pr-5">
         <Field>
-            <Label htmlFor="input-field-username">Email</Label>
+            <Label htmlFor="input-field-email">Email</Label>
             <Input
                 onChange={(e) => setEmail(e.target.value)}
-                id="input-field-username"
+                id="input-field-email"
                 type="email"
                 placeholder="Enter your email"
             />
@@ -36,12 +36,12 @@ export const Login = () => {
             />
         </Field>
         {login.isError && <Label aria-invalid>Invalid Credentials.</Label> }
-        <Button type="submit" variant={login.isPending ? "secondary" : undefined}>
+        <Button id={"login-submit"} type="submit" disabled={login.isPending} variant={login.isPending ? "secondary" : undefined}>
             {
                 login.isPending
                 ? <>
-                        Logging in... <Spinner data-icon="inline-start" />
-                    </>  : "Submit"
+                        Logging in...<Spinner data-icon="inline-start" />
+                    </>  : "Login"
             }
         </Button>
     </form>
