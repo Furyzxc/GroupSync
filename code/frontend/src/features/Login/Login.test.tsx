@@ -25,8 +25,8 @@ describe('Login', async () => {
   const setup = () => {
     render(<Login/>)
 
-    const emailField: HTMLInputElement = screen.getByPlaceholderText("Enter your email")
-    const passwordField: HTMLInputElement = screen.getByPlaceholderText("Enter your password")
+    const emailField: HTMLInputElement = screen.getByPlaceholderText("Enter email")
+    const passwordField: HTMLInputElement = screen.getByPlaceholderText("Enter password")
     const button: HTMLButtonElement = screen.getByRole("button")
 
     const user = userEvent.setup()

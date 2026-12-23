@@ -2,6 +2,7 @@ import {useQuery, useMutation, useQueryClient} from '@tanstack/react-query'
 import {ENDPOINTS} from "@/shared/constants/api.ts";
 import {api} from "@/shared/api/api.ts";
 import {QUERY_KEYS} from "@/shared/api/queryKeys.ts";
+import axios from "axios";
 
 export interface UserData {
   id: string
@@ -49,7 +50,13 @@ export const useLoginMutation = () => {
       })
     },
     onError: async (error) => {
-      return error.response?.data
+      if (axios.isAxiosError(error)) {
+        const {status, response} = error
+        if (status == 400 && response && response.data && response.data.resultCode === 1) {
+          throw new Error(response.data.data.message)
+        }
+        throw new Error("Some error has occurred.")
+      }
     }
   })
 }

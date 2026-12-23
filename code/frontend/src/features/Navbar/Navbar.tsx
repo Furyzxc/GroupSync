@@ -25,7 +25,7 @@ export const Navbar = () => {
           render={<Link to="/" />}
           className={navigationMenuTriggerStyle()}
         >
-          Homepage
+          H
         </NavigationMenuLink>
       </NavigationMenuItem>
       <NavigationMenuItem>
@@ -33,7 +33,7 @@ export const Navbar = () => {
           render={<Link to="/projects" />}
           className={navigationMenuTriggerStyle()}
         >
-          Projects
+          P
         </NavigationMenuLink>
       </NavigationMenuItem>
       <NavigationMenuItem>
@@ -41,11 +41,11 @@ export const Navbar = () => {
           render={<Link to="/login" />}
           className={navigationMenuTriggerStyle()}
         >
-          Login
+          L
         </NavigationMenuLink>
       </NavigationMenuItem>
       <NavigationMenuItem onClick={() => logout.mutate()}>
-        Logout
+        O
       </NavigationMenuItem>
     </NavigationMenuList>
   </NavigationMenu>

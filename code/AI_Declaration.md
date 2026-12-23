@@ -3,7 +3,7 @@
 **Tool Used:** Google Gemini
 
 ### Summary
-Google Gemini was used to get advice on choosing modern, appropriate tools for development and to help identify bugs in unit test cases. No AI-generated code was copied or used in the project; all fixes were written independently after identifying the root causes.
+Google Gemini was used to get advice on choosing modern, appropriate tools for development, and to help identify bugs in unit test cases. No AI-generated code was copied or used in the project; all fixes were written independently after identifying the root causes.
 
 Note: Google Gemini was also used to help structure and format this Markdown declaration file.
 

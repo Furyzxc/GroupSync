@@ -37,23 +37,13 @@ const HEADERS: nock.ReplyHeaders = {
 }
 
 const SAMPLE_AUTH_ME_RESPONSE = SAMPLE_LOGIN_RESPONSE
-//const INVALID_LOGIN_REQUEST = {email: "", password: ""}
-
-// const INVALID_LOGIN_RESPONSE = {
-//   data: {
-//     message: "Invalid credentials."
-//   },
-//   resultCode: 1
-//}
 
 
-nock(BASE_URLS.HTTPS, {conditionally: () => true,})
+nock(BASE_URLS.HTTPS)
   .persist()
   .defaultReplyHeaders(HEADERS)
   .post(ENDPOINTS.LOGIN, SAMPLE_LOGIN_REQUEST_DATA)
   .reply(200, SAMPLE_LOGIN_RESPONSE)
-  //.post(ENDPOINTS.LOGIN, INVALID_LOGIN_REQUEST)
-  //.reply(400, INVALID_LOGIN_RESPONSE)
   .get(ENDPOINTS.ME)
   .reply(200, SAMPLE_AUTH_ME_RESPONSE)
 
@@ -68,17 +58,6 @@ describe("useLoginMutation", async () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
     await waitFor(() => expect(result.current.data).toEqual(SAMPLE_LOGIN_RESPONSE))
   })
-
-  //it("Login request has state isError = true and has data of error", async () => {
-  //  result.current.mutate(INVALID_LOGIN_REQUEST)
-  //  await waitFor(() => expect(result.current.error).not.toBe(null))
-  //  console.log(result.current.error)
-    //await waitFor(() => expect(result.current.isSuccess).toBe(false))
-    // await waitFor(() => expect(result.current.isError).toEqual(true))
-    // console.log(result.current)
-    // await waitFor(() => expect(result.current.error.status).toBe(400))
-    // await waitFor(() => expect(result.current.error.response.data).toEqual(INVALID_LOGIN_RESPONSE))
-  //})
 })
 
 
