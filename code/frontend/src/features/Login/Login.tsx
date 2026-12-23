@@ -16,7 +16,7 @@ export const Login = () => {
         email && password && login.mutate({email, password})
     }
 
-    return <form onSubmit={onSubmit} className="max-w-120 m-auto pt-50 grid gap-5 pl-5 pr-5">
+    return <form role={"login-form"} onSubmit={onSubmit} className="max-w-120 m-auto pt-50 grid gap-5 pl-5 pr-5">
         <Field>
             <Label htmlFor="input-field-email">Email</Label>
             <Input

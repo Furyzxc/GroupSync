@@ -15,11 +15,11 @@ const wrapper = ({children}: Props) => (
   <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
 )
 
-
 describe('Login', async () => {
   render(<Login/>, {
     wrapper
   })
+
   const emailField: HTMLInputElement = screen.getByPlaceholderText("Enter your email")
   const passwordField: HTMLInputElement = screen.getByPlaceholderText("Enter your password")
   const button: HTMLButtonElement = screen.getByRole("button", { name: "Login"})

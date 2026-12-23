@@ -39,10 +39,17 @@ export const useLoginMutation = () => {
   return useMutation({
     mutationFn: async (body: LoginRequestBody) => {
       const res = await api.post<LoginResponse>(ENDPOINTS.LOGIN, body)
+
       return res.data
     },
     onSuccess: async (data) => {
-      if (data.resultCode === 0) await queryClient.invalidateQueries({queryKey: [QUERY_KEYS.AUTH_ME], refetchType: "all"})
+      if (data.resultCode === 0) await queryClient.invalidateQueries({
+        queryKey: [QUERY_KEYS.AUTH_ME],
+        refetchType: "all"
+      })
+    },
+    onError: async (error) => {
+      return error.response?.data
     }
   })
 }
