@@ -1,13 +1,13 @@
 {
-  "files": [],
-  "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
-  ],
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./src/*"],
-      "types": ["vitest/jsdom", "node", "vitest/globals"]
-    }
-  }
+	"files": [],
+	"references": [
+		{ "path": "./tsconfig.app.json" },
+		{ "path": "./tsconfig.node.json" }
+	],
+	"compilerOptions": {
+		"paths": {
+			"@/*": ["./src/*"],
+			"types": ["vitest/jsdom", "node", "vitest/globals"]
+		}
+	}
 }

@@ -1,55 +1,30 @@
-import {RouterProvider} from "react-router";
-import {router} from "./router.tsx";
-import {useEffect, useState, createContext, type SetStateAction, type Dispatch,} from "react";
-import {useAuthMeQuery} from "@/features/Login/api.ts";
-
-interface UserData {
-  userId: string | null
-  userEmail: string | null
-}
-
-interface AuthContext {
-  isAuth: boolean
-  setIsAuth: Dispatch<SetStateAction<boolean>>
-  userData: UserData
-  setUserData: Dispatch<SetStateAction<UserData>>
-}
-
-const INITIAL_AUTH = false
-const INITIAL_USER_DATA = {
-  userId: null,
-  userEmail: null
-}
-
-export const AuthContext = createContext<AuthContext>({
-  isAuth: INITIAL_AUTH,
-  setIsAuth: () => {
-  },
-  userData: INITIAL_USER_DATA,
-  setUserData: () => {
-  },
-});
+import { useEffect, useState } from 'react'
+import { RouterProvider } from 'react-router'
+import { useAuthMeQuery } from '@/features/Login/api.ts'
+import { AuthContext, INITIAL_USER_DATA } from './AuthContext.ts'
+import { router } from './router.tsx'
 
 export const App = () => {
-  const [isAuth, setIsAuth] = useState(INITIAL_AUTH);
-  const [userData, setUserData] = useState<UserData>(INITIAL_USER_DATA);
+	const [isAuth, setIsAuth] = useState(false)
+	const [userData, setUserData] = useState(INITIAL_USER_DATA)
 
-  const {isSuccess, data} = useAuthMeQuery()
+	const { isSuccess, data } = useAuthMeQuery()
 
-  useEffect(() => {
+	useEffect(() => {
+		if (isSuccess && data?.resultCode == 0) {
+			const { id, email } = data.data
+			setIsAuth(true)
+			setUserData({
+				userId: id,
+				userEmail: email,
+			})
+		}
+	}, [isSuccess, data])
 
-    if (isSuccess && data?.resultCode == 0) {
-      const { id, email } = data.data
-      setIsAuth(true);
-      setUserData({
-        userId: id,
-        userEmail: email
-      })
-    }
-  }, [isSuccess, data]);
-
-
-  return <AuthContext value={{isAuth, setIsAuth, userData, setUserData}}>;
-    <RouterProvider router={router}/>
-  </AuthContext>
+	return (
+		<AuthContext value={{ isAuth, setIsAuth, userData, setUserData }}>
+			;
+			<RouterProvider router={router} />
+		</AuthContext>
+	)
 }

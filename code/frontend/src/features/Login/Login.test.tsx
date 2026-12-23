@@ -1,108 +1,108 @@
-import {describe, it, expect, afterEach, vi} from 'vitest';
-import {render} from "@testing-library/react";
-import {Login} from "@/features/Login/Login.tsx";
-import {screen} from "@testing-library/react";
-import {userEvent} from "@testing-library/user-event";
-
+import { render } from '@testing-library/react'
+import { screen } from '@testing-library/react'
+import { userEvent } from '@testing-library/user-event'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { Login } from '@/features/Login/Login.tsx'
 
 const mocks = vi.hoisted(() => ({
-  useMutation: vi.fn(),
-  useQueryClient: vi.fn(),
-}));
+	useMutation: vi.fn(),
+	useQueryClient: vi.fn(),
+}))
 
-vi.mock("@tanstack/react-query", () => ({
-  ...vi.importActual("@tanstack/react-query"),
-  useMutation: mocks.useMutation,
-  useQueryClient: mocks.useQueryClient,
+vi.mock('@tanstack/react-query', () => ({
+	...vi.importActual('@tanstack/react-query'),
+	useMutation: mocks.useMutation,
+	useQueryClient: mocks.useQueryClient,
 }))
 
 describe('Login', async () => {
-  afterEach(() => vi.resetAllMocks())
+	afterEach(() => vi.resetAllMocks())
 
-  const mutate = vi.fn()
-  const { useMutation } = mocks
+	const mutate = vi.fn()
+	const { useMutation } = mocks
 
-  const setup = () => {
-    render(<Login/>)
+	const setup = () => {
+		render(<Login />)
 
-    const emailField: HTMLInputElement = screen.getByPlaceholderText("Enter email")
-    const passwordField: HTMLInputElement = screen.getByPlaceholderText("Enter password")
-    const button: HTMLButtonElement = screen.getByRole("button")
+		const emailField: HTMLInputElement =
+			screen.getByPlaceholderText('Enter email')
+		const passwordField: HTMLInputElement =
+			screen.getByPlaceholderText('Enter password')
+		const button: HTMLButtonElement = screen.getByRole('button')
 
-    const user = userEvent.setup()
+		const user = userEvent.setup()
 
-    return {
-      emailField,
-      passwordField,
-      button,
-      user,
-    }
-  }
+		return {
+			emailField,
+			passwordField,
+			button,
+			user,
+		}
+	}
 
+	it('Fields are empty in the beginning', () => {
+		useMutation.mockReturnValue({ mutate, isError: false })
+		const { emailField, passwordField } = setup()
 
-  it("Fields are empty in the beginning", () => {
-    useMutation.mockReturnValue({ mutate, isError: false})
-    const {emailField, passwordField} = setup()
+		expect(emailField).toHaveValue('')
+		expect(passwordField).toHaveValue('')
+	})
 
-    expect(emailField).toHaveValue("")
-    expect(passwordField).toHaveValue("")
-  })
+	it('Button is enabled in the beginning with text Login', () => {
+		useMutation.mockReturnValue({ mutate, isError: false })
+		const { button } = setup()
+		expect(button).toBeEnabled()
+		expect(button).toHaveTextContent('Login')
+		expect(mutate).not.toHaveBeenCalled()
+	})
 
-  it("Button is enabled in the beginning with text Login", () => {
-    useMutation.mockReturnValue({ mutate, isError: false })
-    const { button } = setup()
-    expect(button).toBeEnabled()
-    expect(button).toHaveTextContent("Login")
-    expect(mutate).not.toHaveBeenCalled()
-  })
+	it('Button is disabled after form submission and loading is shown', async () => {
+		useMutation.mockReturnValue({ mutate, isError: false, isPending: false })
+		const { emailField, passwordField, button, user } = setup()
 
-  it("Button is disabled after form submission and loading is shown", async () => {
-    useMutation.mockReturnValue({ mutate, isError: false, isPending: false })
-    const {emailField, passwordField, button, user} = setup()
+		await user.type(emailField, 'someuser@mail.dcu.ie')
+		await user.type(passwordField, 'password123')
 
-    await user.type(emailField, "someuser@mail.dcu.ie")
-    await user.type(passwordField, "password123")
+		await user.click(button)
 
-    await user.click(button)
+		expect(mutate).toHaveBeenCalledTimes(1)
+	})
 
-    expect(mutate).toHaveBeenCalledTimes(1)
-  })
+	it('Button is disabled while the request is pending', async () => {
+		useMutation.mockReturnValue({ mutate, isError: false, isPending: true })
+		const { button } = setup()
+		expect(button).toBeDisabled()
+		expect(button).toHaveTextContent('Logging in...')
+	})
 
-  it("Button is disabled while the request is pending", async () => {
-    useMutation.mockReturnValue({ mutate, isError: false, isPending: true })
-    const {button} = setup()
-    expect(button).toBeDisabled()
-    expect(button).toHaveTextContent("Logging in...")
-  })
+	it('Button is enabled after trying to send empty email with filled password', async () => {
+		useMutation.mockReturnValue({ mutate })
+		const { user, button, passwordField } = setup()
+		await user.click(passwordField)
+		await user.paste('password123')
 
-  it("Button is enabled after trying to send empty email with filled password", async () => {
-    useMutation.mockReturnValue({ mutate })
-    const {user, button, passwordField} = setup()
-    await user.click(passwordField)
-    await user.paste("password123")
+		await user.click(button)
+		expect(button).toBeEnabled()
+		expect(mutate).not.toHaveBeenCalled()
+	})
 
-    await user.click(button)
-    expect(button).toBeEnabled()
-    expect(mutate).not.toHaveBeenCalled()
-  })
+	it('Button is enabled after trying to send empty password with filled email', async () => {
+		useMutation.mockReturnValue({ mutate, isError: true })
+		const { user, button, emailField } = setup()
+		await user.click(emailField)
+		await user.paste('someuser@mail.dcu.ie')
 
-  it("Button is enabled after trying to send empty password with filled email", async () => {
-    useMutation.mockReturnValue({ mutate, isError: true })
-    const {user, button, emailField} = setup()
-    await user.click(emailField)
-    await user.paste("someuser@mail.dcu.ie")
+		await user.click(button)
+		expect(button).toBeEnabled()
+		expect(mutate).not.toHaveBeenCalled()
+	})
 
-    await user.click(button)
-    expect(button).toBeEnabled()
-    expect(mutate).not.toHaveBeenCalled()
-  })
+	it('Button is enabled after trying to submit empty form', async () => {
+		useMutation.mockReturnValue({ mutate, isError: true })
+		const { user, button } = setup()
+		await user.click(button)
 
-  it("Button is enabled after trying to submit empty form", async () => {
-    useMutation.mockReturnValue({ mutate, isError: true })
-    const {user, button} = setup()
-    await user.click(button)
-
-    expect(button).toBeEnabled()
-    expect(mutate).not.toHaveBeenCalled()
-  })
-});
+		expect(button).toBeEnabled()
+		expect(mutate).not.toHaveBeenCalled()
+	})
+})

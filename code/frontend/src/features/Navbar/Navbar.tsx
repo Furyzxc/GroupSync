@@ -1,52 +1,55 @@
+import { useContext, useEffect } from 'react'
+import { Link } from 'react-router'
 import {
-  NavigationMenu,
-  NavigationMenuItem, NavigationMenuLink, NavigationMenuList,
-  navigationMenuTriggerStyle
-} from "@/components/ui/navigation-menu.tsx";
-import {Link} from "react-router";
-import {useLogoutMutation} from "@/features/Navbar/api.ts"
-import {useContext, useEffect} from "react";
-import {AuthContext} from "@/app/App.tsx";
-
+	NavigationMenu,
+	NavigationMenuItem,
+	NavigationMenuLink,
+	NavigationMenuList,
+	navigationMenuTriggerStyle,
+} from '@/components/ui/navigation-menu.tsx'
+import { AuthContext } from '@/app/AuthContext.ts'
+import { useLogoutMutation } from '@/features/Navbar/api.ts'
 
 export const Navbar = () => {
-  const logout = useLogoutMutation()
-  const {setIsAuth} = useContext(AuthContext)
+	const logout = useLogoutMutation()
+	const { setIsAuth } = useContext(AuthContext)
 
-  useEffect(() => {
-    if (logout.isSuccess && logout.data.resultCode === 0) {
-      setIsAuth(false);
-    }
-  }, [logout.isSuccess, logout.data])
-  return <NavigationMenu>
-    <NavigationMenuList>
-      <NavigationMenuItem>
-        <NavigationMenuLink
-          render={<Link to="/" />}
-          className={navigationMenuTriggerStyle()}
-        >
-          H
-        </NavigationMenuLink>
-      </NavigationMenuItem>
-      <NavigationMenuItem>
-        <NavigationMenuLink
-          render={<Link to="/projects" />}
-          className={navigationMenuTriggerStyle()}
-        >
-          P
-        </NavigationMenuLink>
-      </NavigationMenuItem>
-      <NavigationMenuItem>
-        <NavigationMenuLink
-          render={<Link to="/login" />}
-          className={navigationMenuTriggerStyle()}
-        >
-          L
-        </NavigationMenuLink>
-      </NavigationMenuItem>
-      <NavigationMenuItem onClick={() => logout.mutate()}>
-        O
-      </NavigationMenuItem>
-    </NavigationMenuList>
-  </NavigationMenu>
+	useEffect(() => {
+		if (logout.isSuccess && logout.data.resultCode === 0) {
+			setIsAuth(false)
+		}
+	}, [logout.isSuccess, logout.data, setIsAuth])
+	return (
+		<NavigationMenu>
+			<NavigationMenuList>
+				<NavigationMenuItem>
+					<NavigationMenuLink
+						render={<Link to='/' />}
+						className={navigationMenuTriggerStyle()}
+					>
+						H
+					</NavigationMenuLink>
+				</NavigationMenuItem>
+				<NavigationMenuItem>
+					<NavigationMenuLink
+						render={<Link to='/projects' />}
+						className={navigationMenuTriggerStyle()}
+					>
+						P
+					</NavigationMenuLink>
+				</NavigationMenuItem>
+				<NavigationMenuItem>
+					<NavigationMenuLink
+						render={<Link to='/login' />}
+						className={navigationMenuTriggerStyle()}
+					>
+						L
+					</NavigationMenuLink>
+				</NavigationMenuItem>
+				<NavigationMenuItem onClick={() => logout.mutate()}>
+					O
+				</NavigationMenuItem>
+			</NavigationMenuList>
+		</NavigationMenu>
+	)
 }

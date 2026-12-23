@@ -1,20 +1,20 @@
 const DOMAIN = 'localhost:3000'
 
 const PROTOCOLS = {
-  WSS: "wss://",
-  //dont forget to change to https
-  HTTPS: "https://",
+	WSS: 'wss://',
+	//dont forget to change to https
+	HTTPS: 'https://',
 }
 
 export const BASE_URLS = {
-  WSS: PROTOCOLS.WSS + DOMAIN,
-  HTTPS: PROTOCOLS.HTTPS + DOMAIN,
+	WSS: PROTOCOLS.WSS + DOMAIN,
+	HTTPS: PROTOCOLS.HTTPS + DOMAIN,
 }
 
 export const ENDPOINTS = {
-  LOGIN: "/auth/login",
-  LOGOUT: "/auth/logout",
-  ME: "/auth/me",
-  REFRESH: "/auth/refresh",
-  PROJECTS: "/projects"
+	LOGIN: '/auth/login',
+	LOGOUT: '/auth/logout',
+	ME: '/auth/me',
+	REFRESH: '/auth/refresh',
+	PROJECTS: '/projects',
 }
