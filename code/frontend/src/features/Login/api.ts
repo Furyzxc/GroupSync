@@ -21,7 +21,8 @@ export const useAuthMeQuery = () => useQuery({
     return res.data
   },
   queryKey: [QUERY_KEYS.AUTH_ME],
-
+  retry: false,
+  refetchOnWindowFocus: false,
 })
 
 interface LoginRequestBody {

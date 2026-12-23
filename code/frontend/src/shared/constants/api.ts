@@ -13,7 +13,8 @@ export const BASE_URLS = {
 
 export const ENDPOINTS = {
   LOGIN: "/auth/login",
-  ME: "/auth/me",
   LOGOUT: "/auth/logout",
+  ME: "/auth/me",
+  REFRESH: "/auth/refresh",
   PROJECTS: "/projects"
 }
