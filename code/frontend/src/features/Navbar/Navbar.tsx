@@ -1,5 +1,4 @@
-import { useContext, useEffect } from 'react'
-import { Link } from 'react-router'
+import { useEffect } from 'react'
 import {
 	NavigationMenu,
 	NavigationMenuItem,
@@ -7,18 +6,19 @@ import {
 	NavigationMenuList,
 	navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu.tsx'
-import { AuthContext } from '@/app/AuthContext.ts'
 import { useLogoutMutation } from '@/features/Navbar/api.ts'
+import { useAuth } from '@/app/auth.tsx'
+import { Link } from '@tanstack/react-router'
 
 export const Navbar = () => {
-	const logout = useLogoutMutation()
-	const { setIsAuth } = useContext(AuthContext)
+	const { mutate, isSuccess, data } = useLogoutMutation()
+	const { logout } = useAuth()
 
 	useEffect(() => {
-		if (logout.isSuccess && logout.data.resultCode === 0) {
-			setIsAuth(false)
+		if (isSuccess && data.resultCode === 0) {
+			logout()
 		}
-	}, [logout.isSuccess, logout.data, setIsAuth])
+	}, [isSuccess, data])
 	return (
 		<NavigationMenu>
 			<NavigationMenuList>
@@ -40,13 +40,13 @@ export const Navbar = () => {
 				</NavigationMenuItem>
 				<NavigationMenuItem>
 					<NavigationMenuLink
-						render={<Link to='/login' />}
+						render={<Link search={{redirect: "/"}} to='/login' />}
 						className={navigationMenuTriggerStyle()}
 					>
 						L
 					</NavigationMenuLink>
 				</NavigationMenuItem>
-				<NavigationMenuItem onClick={() => logout.mutate()}>
+				<NavigationMenuItem onClick={() => mutate()}>
 					O
 				</NavigationMenuItem>
 			</NavigationMenuList>

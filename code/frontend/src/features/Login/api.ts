@@ -22,7 +22,6 @@ export const useAuthMeQuery = () =>
 		},
 		queryKey: [QUERY_KEYS.AUTH_ME],
 		retry: false,
-		refetchOnWindowFocus: false,
 	})
 
 interface LoginRequestBody {

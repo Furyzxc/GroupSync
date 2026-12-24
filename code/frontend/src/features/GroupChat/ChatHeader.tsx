@@ -1,9 +1,13 @@
 import { CardHeader, CardTitle } from '@/components/ui/card.tsx'
 
-export const ChatHeader = () => {
+interface Props {
+	title: string
+}
+
+export const ChatHeader = ({title}: Props) => {
 	return (
 		<CardHeader className='gap-1 border-b'>
-			<CardTitle>UI UX Group 12</CardTitle>
+			<CardTitle>{title}</CardTitle>
 		</CardHeader>
 	)
 }

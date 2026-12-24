@@ -1,0 +1,28 @@
+import { useQuery } from '@tanstack/react-query'
+import { api } from '@/shared/api/api.ts';
+import { ENDPOINTS } from '@/shared/constants/api.ts';
+
+
+
+
+
+
+interface MessageType {
+	id: string
+	sender_id: string
+	sender_name: string
+	sender_avatar: string | null
+	type: string
+	content: string
+	created_at: string
+}
+
+export const useMessagesQuery = (id: string) =>
+	useQuery({
+		queryFn: async () => {
+			const res = await api.get<MessageType[]>(ENDPOINTS.MESSAGES(id))
+
+			return res.data
+		},
+		queryKey: [`PROJECT/${id}/MESSAGES`],
+	})

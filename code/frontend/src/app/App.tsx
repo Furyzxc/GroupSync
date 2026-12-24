@@ -1,30 +1,31 @@
-import { useEffect, useState } from 'react'
-import { RouterProvider } from 'react-router'
-import { useAuthMeQuery } from '@/features/Login/api.ts'
-import { AuthContext, INITIAL_USER_DATA } from './AuthContext.ts'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { RouterProvider } from '@tanstack/react-router'
+import { AuthProvider, useAuth } from './auth.tsx'
 import { router } from './router.tsx'
 
-export const App = () => {
-	const [isAuth, setIsAuth] = useState(false)
-	const [userData, setUserData] = useState(INITIAL_USER_DATA)
+const queryClient = new QueryClient({
+	defaultOptions: {
+		queries: {
+			staleTime: Infinity,
+			refetchOnReconnect: false,
+			refetchOnMount: false,
+			refetchOnWindowFocus: false,
+		},
+	},
+})
 
-	const { isSuccess, data } = useAuthMeQuery()
+function InnerApp() {
+	const auth = useAuth()
 
-	useEffect(() => {
-		if (isSuccess && data?.resultCode == 0) {
-			const { id, email } = data.data
-			setIsAuth(true)
-			setUserData({
-				userId: id,
-				userEmail: email,
-			})
-		}
-	}, [isSuccess, data])
+	return <RouterProvider router={router} context={{ auth }} />
+}
 
+export function App() {
 	return (
-		<AuthContext value={{ isAuth, setIsAuth, userData, setUserData }}>
-			;
-			<RouterProvider router={router} />
-		</AuthContext>
+		<QueryClientProvider client={queryClient}>
+			<AuthProvider>
+				<InnerApp />
+			</AuthProvider>
+		</QueryClientProvider>
 	)
 }

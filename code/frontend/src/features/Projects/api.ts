@@ -1,7 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
-import { api } from '@/shared/api/api.ts'
-import { QUERY_KEYS } from '@/shared/api/queryKeys.ts'
-import { ENDPOINTS } from '@/shared/constants/api.ts'
+import { api } from '@/shared/api/api.ts';
+import { QUERY_KEYS } from '@/shared/api/queryKeys.ts';
+import { ENDPOINTS } from '@/shared/constants/api.ts';
+
+
+
+
+
+
 
 export interface ProjectType {
 	project_id: string
@@ -19,4 +25,5 @@ export const useProjectsQuery = () =>
 			return res.data
 		},
 		queryKey: [QUERY_KEYS.PROJECTS],
+
 	})
