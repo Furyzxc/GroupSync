@@ -13,8 +13,8 @@ import {
 	InputGroupButton,
 	InputGroupInput,
 } from '@/components/ui/input-group.tsx'
-import { useSend } from '@/features/GroupChat/hooks.ts'
 import { useParams } from '@tanstack/react-router'
+import { useSend } from '@/shared/hooks/useSend.ts'
 
 export const ChatInput = () => {
 	const [value, setValue] = useState('')

@@ -1,5 +1,8 @@
-import { createRootRouteWithContext, lazyRouteComponent, Outlet } from '@tanstack/react-router'
-import { Navbar } from '@/features/Navbar/Navbar.tsx'
+import {
+	createRootRouteWithContext,
+	lazyRouteComponent,
+	Outlet,
+} from '@tanstack/react-router'
 
 interface AuthState {
 	isAuthenticated: boolean
@@ -12,11 +15,9 @@ interface MyRouterContext {
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
-	component: () => (
-		<div>
-			<Navbar />
-			<Outlet />
-		</div>
+	component: Outlet,
+	notFoundComponent: lazyRouteComponent(
+		() => import('@/features/NotFound/NotFound.tsx'),
+		'NotFound'
 	),
-	notFoundComponent: lazyRouteComponent(() => import("@/features/NotFound/NotFound.tsx"), "NotFound")
 })

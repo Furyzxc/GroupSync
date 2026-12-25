@@ -4,7 +4,7 @@ import useWebSocketModule from 'react-use-websocket'
 import type {
 	MessageContentType,
 	MessageType,
-} from '@/features/GroupChat/api.ts'
+} from '@/features/GroupChat/api/api.ts'
 import { api } from '@/shared/api/api.ts'
 import { QUERY_KEYS } from '@/shared/api/queryKeys.ts'
 import { BASE_URLS, ENDPOINTS } from '@/shared/constants/api.ts'
@@ -65,18 +65,17 @@ export const useProjects = () => {
 	)
 
 	useEffect(() => {
-		console.log(1)
 		if (lastJsonMessage && lastJsonMessage.event === 'project.msg_created') {
-			console.log(2)
+
 			const [_, id] = lastJsonMessage.channel.split(':')
 			client.setQueriesData(
 				{
-					queryKey: [`PROJECT/${id}/MESSAGES`],
+					queryKey: QUERY_KEYS.MESSAGES(id),
 				},
 				(oldMessages: MessageType[]) => [...oldMessages, lastJsonMessage.data]
 			)
 		}
-	}, [lastJsonMessage])
+	}, [lastJsonMessage, client])
 
 	const send = async ({ projectId, ...data }: SendArgs) => {
 		sendJsonMessage({

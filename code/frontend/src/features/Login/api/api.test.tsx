@@ -3,7 +3,7 @@ import { renderHook, waitFor } from '@testing-library/react'
 import nock from 'nock'
 import { type ReactNode } from 'react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { useAuthMeQuery, useLoginMutation } from '@/features/Login/api.ts'
+import { useAuthMeQuery, useLoginMutation } from '@/features/Login/api/api.ts'
 import { BASE_URLS, ENDPOINTS } from '@/shared/constants/api.ts'
 
 interface Props {

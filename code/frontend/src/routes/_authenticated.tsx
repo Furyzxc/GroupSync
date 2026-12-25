@@ -1,4 +1,6 @@
-import { createFileRoute, redirect, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
+import { SidebarProvider } from '../components/ui/sidebar.tsx'
+import { AppSidebar } from '../features/AppSideBar/AppSidebar.tsx'
 
 export const Route = createFileRoute('/_authenticated')({
 	beforeLoad: ({ context, location }) => {
@@ -12,5 +14,13 @@ export const Route = createFileRoute('/_authenticated')({
 			})
 		}
 	},
-	component: () => <Outlet />,
+	component: () => (
+		<SidebarProvider>
+			<AppSidebar />
+			<main>
+				{/*<SidebarTrigger />*/}
+				<Outlet />
+			</main>
+		</SidebarProvider>
+	),
 })

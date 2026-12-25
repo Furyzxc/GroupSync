@@ -1,7 +1,6 @@
 import { Link } from '@tanstack/react-router'
-import { useProjects, useProjectsQuery } from '@/features/Projects/api.ts'
+import { useProjectsQuery } from '@/features/Projects/api.ts'
 import { Project } from '@/features/Projects/Project.tsx'
-import { GroupChat } from '@/features/GroupChat/GroupChat.tsx'
 
 export const Projects = () => {
 	const { data } = useProjectsQuery()

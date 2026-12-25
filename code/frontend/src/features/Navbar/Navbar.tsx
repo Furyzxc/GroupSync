@@ -7,8 +7,8 @@ import {
 	navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu.tsx'
 import { useLogoutMutation } from '@/features/Navbar/api.ts'
-import { useAuth } from '@/app/auth.tsx'
 import { Link } from '@tanstack/react-router'
+import { useAuth } from '@/shared/hooks/useAuth.ts'
 
 export const Navbar = () => {
 	const { mutate, isSuccess, data } = useLogoutMutation()
@@ -18,7 +18,7 @@ export const Navbar = () => {
 		if (isSuccess && data.resultCode === 0) {
 			logout()
 		}
-	}, [isSuccess, data])
+	}, [isSuccess, data, logout])
 	return (
 		<NavigationMenu>
 			<NavigationMenuList>

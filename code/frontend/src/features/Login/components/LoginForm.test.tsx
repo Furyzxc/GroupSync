@@ -2,7 +2,7 @@ import { render } from '@testing-library/react'
 import { screen } from '@testing-library/react'
 import { userEvent } from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Login } from '@/features/Login/Login.tsx'
+import { LoginForm } from './LoginForm.tsx'
 
 const mocks = vi.hoisted(() => ({
 	useMutation: vi.fn(),
@@ -15,14 +15,14 @@ vi.mock('@tanstack/react-query', () => ({
 	useQueryClient: mocks.useQueryClient,
 }))
 
-describe('Login', async () => {
+describe('LoginForm', async () => {
 	afterEach(() => vi.resetAllMocks())
 
 	const mutate = vi.fn()
 	const { useMutation } = mocks
 
 	const setup = () => {
-		render(<Login />)
+		render(<LoginForm />)
 
 		const emailField: HTMLInputElement =
 			screen.getByPlaceholderText('Enter email')

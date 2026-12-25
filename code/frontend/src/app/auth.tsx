@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useEffect, useState } from 'react'
-import { useAuthMeQuery } from '@/features/Login/api.ts'
+import React, { createContext, useEffect, useState } from 'react'
+import { useAuthMeQuery } from '@/features/Login/api/api.ts'
 
 interface User {
 	id: string
@@ -12,7 +12,7 @@ interface AuthState {
 	logout: () => void
 }
 
-const AuthContext = createContext<AuthState | undefined>(undefined)
+export const AuthContext = createContext<AuthState | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
 	const [user, setUser] = useState<User | null>(null)
@@ -49,13 +49,4 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 			{children}
 		</AuthContext.Provider>
 	)
-}
-
-export function useAuth() {
-	const context = useContext(AuthContext)
-
-	if (context === undefined) {
-		throw new Error('useAuth must be used within an AuthProvider')
-	}
-	return context
 }

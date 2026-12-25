@@ -5,9 +5,12 @@
 		{ "path": "./tsconfig.node.json" }
 	],
 	"compilerOptions": {
+		"baseUrl": ".",
 		"paths": {
 			"@/*": ["./src/*"],
 			"types": ["vitest/jsdom", "node", "vitest/globals"]
 		}
-	}
+	},
+	"skipLibCheck": true,
+	"exclude": ["node_modules", ".next", "dist", "build"]
 }

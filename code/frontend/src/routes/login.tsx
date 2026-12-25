@@ -12,7 +12,7 @@ export const Route = createFileRoute('/login')({
 		}
 	},
 	component: lazyRouteComponent(
-		() => import('@/features/Login/Login.tsx'),
-		'Login'
+		() => import('@/features/Login'),
+		'LoginLayout'
 	),
 })

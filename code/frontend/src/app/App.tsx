@@ -1,7 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider } from '@tanstack/react-router'
-import { AuthProvider, useAuth } from './auth.tsx'
+import { AuthProvider } from './auth.tsx'
 import { router } from './router.tsx'
+import { useAuth } from '@/shared/hooks/useAuth.ts'
 
 const queryClient = new QueryClient({
 	defaultOptions: {
