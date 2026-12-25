@@ -1,55 +1,25 @@
-import { useEffect } from 'react'
-import {
-	NavigationMenu,
-	NavigationMenuItem,
-	NavigationMenuLink,
-	NavigationMenuList,
-	navigationMenuTriggerStyle,
-} from '@/components/ui/navigation-menu.tsx'
-import { useLogoutMutation } from '@/features/Navbar/api.ts'
-import { Link } from '@tanstack/react-router'
-import { useAuth } from '@/shared/hooks/useAuth.ts'
+import { Bell } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { Button } from '../../components/ui/button.tsx'
+import { cx } from 'class-variance-authority'
 
-export const Navbar = () => {
-	const { mutate, isSuccess, data } = useLogoutMutation()
-	const { logout } = useAuth()
 
-	useEffect(() => {
-		if (isSuccess && data.resultCode === 0) {
-			logout()
-		}
-	}, [isSuccess, data, logout])
+interface Props {
+	children: ReactNode
+}
+
+export const Navbar = ({ children }: Props) => {
 	return (
-		<NavigationMenu>
-			<NavigationMenuList>
-				<NavigationMenuItem>
-					<NavigationMenuLink
-						render={<Link to='/' />}
-						className={navigationMenuTriggerStyle()}
-					>
-						H
-					</NavigationMenuLink>
-				</NavigationMenuItem>
-				<NavigationMenuItem>
-					<NavigationMenuLink
-						render={<Link to='/projects' />}
-						className={navigationMenuTriggerStyle()}
-					>
-						P
-					</NavigationMenuLink>
-				</NavigationMenuItem>
-				<NavigationMenuItem>
-					<NavigationMenuLink
-						render={<Link search={{redirect: "/"}} to='/login' />}
-						className={navigationMenuTriggerStyle()}
-					>
-						L
-					</NavigationMenuLink>
-				</NavigationMenuItem>
-				<NavigationMenuItem onClick={() => mutate()}>
-					O
-				</NavigationMenuItem>
-			</NavigationMenuList>
-		</NavigationMenu>
+		<div
+			className={
+				'w-full h-14 pl-6 pr-6 border-b bg-white justify-between flex items-center'
+			}
+		>
+			<p>{children}</p>
+			<Button variant='outline' size='icon' className={"relative"}>
+				<div className={cx("rounded-full w-2 h-2 bg-indigo-700 absolute left-3.5 bottom-3.5")}/>
+				<Bell />
+			</Button>
+		</div>
 	)
 }

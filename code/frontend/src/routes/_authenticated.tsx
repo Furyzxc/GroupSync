@@ -17,7 +17,7 @@ export const Route = createFileRoute('/_authenticated')({
 	component: () => (
 		<SidebarProvider>
 			<AppSidebar />
-			<main>
+			<main className="w-full">
 				{/*<SidebarTrigger />*/}
 				<Outlet />
 			</main>

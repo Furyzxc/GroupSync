@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
-import { api } from '@/shared/api/api.ts'
-import { ENDPOINTS } from '@/shared/constants/api.ts'
+import { api } from '../../../shared/api/api.ts'
+import { ENDPOINTS } from '../../../shared/constants/api.ts'
 
 interface LogoutResponse {
 	data: {

@@ -1,9 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { UserProfile } from '../../features/UserProfile'
 
 export const Route = createFileRoute('/_authenticated/profile')({
-  component: RouteComponent,
+  component: UserProfile,
 })
-
-function RouteComponent() {
-  return <div>Hello "/_authenticated/profile"!</div>
-}

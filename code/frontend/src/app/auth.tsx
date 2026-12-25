@@ -1,30 +1,24 @@
-import React, { createContext, useEffect, useState } from 'react'
-import { useAuthMeQuery } from '@/features/Login/api/api.ts'
+import React, { createContext, useEffect, useState } from 'react';
+import { useAuthMeQuery, type UserData } from '@/features/Login/api/api.ts'
 
-interface User {
-	id: string
-	name: string
-	email: string
-}
 
 interface AuthState {
 	isAuthenticated: boolean
-	user: User | null
+	user: UserData | null
 	logout: () => void
 }
 
 export const AuthContext = createContext<AuthState | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-	const [user, setUser] = useState<User | null>(null)
+	const [user, setUser] = useState<UserData | null>(null)
 	const [isAuthenticated, setIsAuthenticated] = useState(false)
 	const { isSuccess, data, isFetched } = useAuthMeQuery()
   const [isInitialized, setIsInitialized] = useState(false)
 
 	useEffect(() => {
 		if (isSuccess && data?.resultCode == 0) {
-			const { id, name, email } = data.data
-			setUser({ id, name, email })
+			setUser(data.data)
 			setIsAuthenticated(true)
 		}
 
