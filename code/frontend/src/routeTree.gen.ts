@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as AuthenticatedProjectRouteImport } from './routes/_authenticated/project'
 import { Route as AuthenticatedProjectsRouteImport } from './routes/_authenticated/projects'
 import { Route as AuthenticatedProjectIdRouteImport } from './routes/_authenticated/project/$id'
 
@@ -29,26 +30,33 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedProjectRoute = AuthenticatedProjectRouteImport.update({
+  id: '/project',
+  path: '/project',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedProjectsRoute = AuthenticatedProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedProjectIdRoute = AuthenticatedProjectIdRouteImport.update({
-  id: '/project/$id',
-  path: '/project/$id',
-  getParentRoute: () => AuthenticatedRoute,
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AuthenticatedProjectRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/project': typeof AuthenticatedProjectRouteWithChildren
   '/projects': typeof AuthenticatedProjectsRoute
   '/project/$id': typeof AuthenticatedProjectIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/project': typeof AuthenticatedProjectRouteWithChildren
   '/projects': typeof AuthenticatedProjectsRoute
   '/project/$id': typeof AuthenticatedProjectIdRoute
 }
@@ -57,19 +65,21 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/login': typeof LoginRoute
+  '/_authenticated/project': typeof AuthenticatedProjectRouteWithChildren
   '/_authenticated/projects': typeof AuthenticatedProjectsRoute
   '/_authenticated/project/$id': typeof AuthenticatedProjectIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/projects' | '/project/$id'
+  fullPaths: '/' | '/login' | '/project' | '/projects' | '/project/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/projects' | '/project/$id'
+  to: '/' | '/login' | '/project' | '/projects' | '/project/$id'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/login'
+    | '/_authenticated/project'
     | '/_authenticated/projects'
     | '/_authenticated/project/$id'
   fileRoutesById: FileRoutesById
@@ -103,6 +113,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/project': {
+      id: '/_authenticated/project'
+      path: '/project'
+      fullPath: '/project'
+      preLoaderRoute: typeof AuthenticatedProjectRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/projects': {
       id: '/_authenticated/projects'
       path: '/projects'
@@ -112,22 +129,33 @@ declare module '@tanstack/react-router' {
     }
     '/_authenticated/project/$id': {
       id: '/_authenticated/project/$id'
-      path: '/project/$id'
+      path: '/$id'
       fullPath: '/project/$id'
       preLoaderRoute: typeof AuthenticatedProjectIdRouteImport
-      parentRoute: typeof AuthenticatedRoute
+      parentRoute: typeof AuthenticatedProjectRoute
     }
   }
 }
 
-interface AuthenticatedRouteChildren {
-  AuthenticatedProjectsRoute: typeof AuthenticatedProjectsRoute
+interface AuthenticatedProjectRouteChildren {
   AuthenticatedProjectIdRoute: typeof AuthenticatedProjectIdRoute
 }
 
-const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
-  AuthenticatedProjectsRoute: AuthenticatedProjectsRoute,
+const AuthenticatedProjectRouteChildren: AuthenticatedProjectRouteChildren = {
   AuthenticatedProjectIdRoute: AuthenticatedProjectIdRoute,
+}
+
+const AuthenticatedProjectRouteWithChildren =
+  AuthenticatedProjectRoute._addFileChildren(AuthenticatedProjectRouteChildren)
+
+interface AuthenticatedRouteChildren {
+  AuthenticatedProjectRoute: typeof AuthenticatedProjectRouteWithChildren
+  AuthenticatedProjectsRoute: typeof AuthenticatedProjectsRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedProjectRoute: AuthenticatedProjectRouteWithChildren,
+  AuthenticatedProjectsRoute: AuthenticatedProjectsRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

@@ -1,4 +1,5 @@
 import { createRootRouteWithContext, lazyRouteComponent, Outlet } from '@tanstack/react-router'
+import { Navbar } from '@/features/Navbar/Navbar.tsx'
 
 interface AuthState {
 	isAuthenticated: boolean
@@ -13,6 +14,7 @@ interface MyRouterContext {
 export const Route = createRootRouteWithContext<MyRouterContext>()({
 	component: () => (
 		<div>
+			<Navbar />
 			<Outlet />
 		</div>
 	),

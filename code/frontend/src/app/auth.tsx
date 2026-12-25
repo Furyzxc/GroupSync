@@ -28,12 +28,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 		}
 
 		if (isFetched) setIsInitialized(true)
-	}, [data, isSuccess])
+	}, [data, isSuccess, isFetched])
 
 	// Show loading state while checking auth
 	if (!isInitialized) {
 		return (
-			<div className='flex items-center justify-center min-h-screen'>
+			<div className='flex items-center justify-center'>
 				Loading...
 			</div>
 		)

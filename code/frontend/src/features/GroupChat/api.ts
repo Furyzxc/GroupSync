@@ -1,13 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { api } from '@/shared/api/api.ts';
-import { ENDPOINTS } from '@/shared/constants/api.ts';
+import { api } from '@/shared/api/api.ts'
+import { ENDPOINTS } from '@/shared/constants/api.ts'
 
+export type MessageContentType = 'text' | 'pdf' | 'image'
 
-
-
-
-
-interface MessageType {
+export interface MessageType {
 	id: string
 	sender_id: string
 	sender_name: string
@@ -26,3 +23,5 @@ export const useMessagesQuery = (id: string) =>
 		},
 		queryKey: [`PROJECT/${id}/MESSAGES`],
 	})
+
+

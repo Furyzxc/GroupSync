@@ -7,9 +7,9 @@ import { CardContent } from '@/components/ui/card.tsx'
 export const GroupChat = () => {
 	return (
 		<MessageScrollerProvider autoScroll>
-			<div className='h-screen'>
+			<div>
 				<ChatHeader title={'UI UX Design Group 12'} />
-				<CardContent className='flex-1 overflow-hidden p-0 h-80'>
+				<CardContent className='flex items-center justify-center min-h-full'>
 				<ChatMessages />
 				</CardContent>
 				<ChatInput />

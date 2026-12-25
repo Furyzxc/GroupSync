@@ -13,12 +13,22 @@ import {
 	InputGroupButton,
 	InputGroupInput,
 } from '@/components/ui/input-group.tsx'
+import { useSend } from '@/features/GroupChat/hooks.ts'
+import { useParams } from '@tanstack/react-router'
 
 export const ChatInput = () => {
 	const [value, setValue] = useState('')
+	const { id } = useParams({from: "/_authenticated/project/$id"})
+
+	const send = useSend()
 	const onSubmit: SubmitEventHandler<HTMLFormElement> = (e) => {
 		e.preventDefault()
-		alert(value)
+
+		value && send({
+			type: "text",
+			content: value,
+			projectId: id
+		})
 	}
 
 	return (

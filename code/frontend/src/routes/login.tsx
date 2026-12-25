@@ -5,6 +5,7 @@ export const Route = createFileRoute('/login')({
 		redirect: (search.redirect as string) || '/',
 	}),
 	beforeLoad: ({ context, search }) => {
+		console.log(2)
 		// Redirect if already authenticated
 		if (context.auth.isAuthenticated) {
 			throw redirect({ to: search.redirect })
