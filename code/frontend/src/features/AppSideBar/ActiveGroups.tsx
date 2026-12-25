@@ -25,7 +25,7 @@ export const ActiveGroups = ({groups}: Props) => {
 							render={<Link to={"/group/" + group_id} />}
 						>
 							<div className={cx("rounded-full w-2 h-2", hashToColor(group_id))}/>
-							{group_name}
+							<div className={cx("text-xs font-normal", group_id != params?.id && "text-gray-500")}>{group_name}</div>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 				))}

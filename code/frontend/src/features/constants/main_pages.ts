@@ -20,17 +20,17 @@ export const MAIN_PAGES: Item[] = [
 		Icon: HomeIcon,
 	},
 	{
-		name: 'My groups',
+		name: 'My Groups',
 		path: '/groups',
 		Icon: UserGroup,
 	},
 	{
-		name: 'My timetable',
+		name: 'My Timetable',
 		path: '/timetable',
 		Icon: Calendar,
 	},
 	{
-		name: 'My tasks',
+		name: 'My Tasks',
 		path: '/tasks',
 		Icon: SquareCheck,
 	},

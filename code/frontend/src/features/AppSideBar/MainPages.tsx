@@ -6,6 +6,7 @@ import {
 	SidebarMenuItem,
 } from '../../components/ui/sidebar.tsx'
 import { MAIN_PAGES } from '../constants/main_pages.ts'
+import { cx } from 'class-variance-authority'
 
 interface Props {
 	selected: string
@@ -22,7 +23,7 @@ export const MainPages = ({ selected }: Props) => {
 							render={<Link to={path} />}
 						>
 							<Icon />
-							{name}
+							<div className={cx("text-xs font-normal", path != selected && "text-gray-500")}>{name}</div>
 						</SidebarMenuButton>
 					</SidebarMenuItem>
 				))}
