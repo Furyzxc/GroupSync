@@ -6,6 +6,7 @@ import { ENDPOINTS } from '@/shared/constants/api.ts'
 
 export interface UserData {
 	id: string
+	name: string
 	email: string
 }
 

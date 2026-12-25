@@ -3,6 +3,7 @@ import { useAuthMeQuery } from '@/features/Login/api/api.ts'
 
 interface User {
 	id: string
+	name: string
 	email: string
 }
 
@@ -22,8 +23,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 	useEffect(() => {
 		if (isSuccess && data?.resultCode == 0) {
-			const { id, email } = data.data
-			setUser({ id, email })
+			const { id, name, email } = data.data
+			setUser({ id, name, email })
 			setIsAuthenticated(true)
 		}
 
