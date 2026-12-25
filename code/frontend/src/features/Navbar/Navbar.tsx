@@ -1,8 +1,7 @@
+import { cx } from 'class-variance-authority'
 import { Bell } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Button } from '../../components/ui/button.tsx'
-import { cx } from 'class-variance-authority'
-
 
 interface Props {
 	children: ReactNode
@@ -16,8 +15,12 @@ export const Navbar = ({ children }: Props) => {
 			}
 		>
 			<p>{children}</p>
-			<Button variant='outline' size='icon' className={"relative"}>
-				<div className={cx("rounded-full w-2 h-2 bg-indigo-700 absolute left-3.5 bottom-3.5")}/>
+			<Button variant='outline' size='icon' className={'relative'}>
+				<div
+					className={cx(
+						'rounded-full w-2 h-2 bg-indigo-700 absolute left-3.5 bottom-3.5'
+					)}
+				/>
 				<Bell />
 			</Button>
 		</div>

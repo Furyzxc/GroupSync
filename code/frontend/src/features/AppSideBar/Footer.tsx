@@ -14,7 +14,7 @@ export const Footer = () => {
 			<SidebarMenuItem>
 				<SidebarMenuButton className={"mt-2"} isActive={location.pathname == "/profile"} render={<Link to={'/profile'} />}>
 					<Avatar>
-						<AvatarFallback>
+						<AvatarFallback className={"bg-indigo-700 text-white"}>
 							{user?.name.slice(0, 2).toUpperCase()}
 						</AvatarFallback>
 					</Avatar>
