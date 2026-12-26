@@ -1,7 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Homepage } from '../../features/Homepage';
+import { createFileRoute, lazyRouteComponent } from '@tanstack/react-router'
 
 
 export const Route = createFileRoute('/_authenticated/')({
-	component: Homepage,
+	component: lazyRouteComponent(() => import("@/features/Homepage"), 'Homepage'),
 })
