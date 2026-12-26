@@ -1,4 +1,4 @@
-import { COLORS } from '@/shared/constants/colors.ts';
+import { COLORS, REV_COLORS } from '@/shared/constants/colors.ts';
 
 
 const hash = (str: string) => {
@@ -9,6 +9,10 @@ const hash = (str: string) => {
 	return hash
 }
 
-export const hashToColor = (str: string): string => {
+export const hashToColor = (str: string) => {
 	return COLORS[hash(str) % COLORS.length] || COLORS[0]
+}
+
+export const hashToRevColor = (str: string) => {
+	return REV_COLORS[hash(str) % REV_COLORS.length] || REV_COLORS[0]
 }

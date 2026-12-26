@@ -20,7 +20,7 @@ export const ApproachingDeadlines = ({deadlines}: Props) => {
 			<CardHeader>
 				<CardTitle className={"font-semibold"}>Approaching deadlines</CardTitle>
 				<CardAction>
-					<Clock className={'text-slate-500 scale-80'} />
+					<Clock className={'text-slate-500 scale-75'} />
 				</CardAction>
 			</CardHeader>
 			<CardContent className={"flex flex-col gap-2"}>

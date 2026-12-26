@@ -19,7 +19,7 @@ export const UpcomingMeetings = ({meetings}: Props) => {
 			<CardHeader>
 				<CardTitle className={"font-semibold"}>Upcoming meetings</CardTitle>
 				<CardAction>
-					<CalendarDays className={"text-slate-500 scale-80"}/>
+					<CalendarDays className={"text-slate-500 scale-75"}/>
 				</CardAction>
 			</CardHeader>
 			<CardContent className={"gap-2 flex flex-col"}>

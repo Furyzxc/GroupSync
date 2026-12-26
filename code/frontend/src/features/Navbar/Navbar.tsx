@@ -15,13 +15,13 @@ export const Navbar = ({ children }: Props) => {
 			}
 		>
 			<p>{children}</p>
-			<Button variant='outline' size='icon' className={'relative'}>
+			<Button variant='outline' size='s9' className={'relative'}>
 				<div
 					className={cx(
-						'rounded-full w-2 h-2 bg-indigo-700 absolute left-3.5 bottom-3.5'
+						'rounded-full w-2 h-2 bg-indigo-700 absolute left-4.75 bottom-4.75'
 					)}
 				/>
-				<Bell />
+				<Bell/>
 			</Button>
 		</div>
 	)

@@ -1,12 +1,13 @@
-import { LogOut } from 'lucide-react';
-import { Avatar, AvatarFallback } from '../../../components/ui/avatar.tsx';
-import { Badge } from '../../../components/ui/badge.tsx';
-import { Button } from '../../../components/ui/button.tsx';
-import { Card } from '../../../components/ui/card.tsx';
+import { LogOut } from 'lucide-react'
+import { UserAvatar } from '../../../components/ui/avatar.tsx'
+import { Badge } from '../../../components/ui/badge.tsx'
+import { Button } from '../../../components/ui/button.tsx'
+import { Card } from '../../../components/ui/card.tsx'
 import { useLogoutMutation } from '../api/api.ts'
 
 interface Props {
 	name: string
+	id: string
 	programme_code: string
 	programme: string
 	email: string
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export const Header = ({
+	id,
 	name,
 	programme_code,
 	logout,
@@ -32,18 +34,11 @@ export const Header = ({
 	return (
 		<Card className='w-full flex justify-between flex-row p-6 items-center'>
 			<div className='flex gap-6'>
-				<Avatar className={'h-15 w-15 hidden sm:block'}>
-					<AvatarFallback className={'text-indigo-700 text-xl font-semibold'}>
-						{name.slice(0, 2).toUpperCase()}
-					</AvatarFallback>
-				</Avatar>
+				<UserAvatar name={name} id={id} />
 				<div>
 					<div className={'flex items-center gap-1'}>
 						<span className={'text-2xl'}>{name}</span>
-						<Badge
-							className={' hidden sm:block'}
-							variant='outline'
-						>
+						<Badge className={' hidden sm:block'} variant='outline'>
 							{programme_code}
 						</Badge>
 					</div>

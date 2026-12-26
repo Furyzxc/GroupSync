@@ -6,6 +6,11 @@ export interface TaskType {
 	completed:true
 }
 
+interface MemberType {
+	id: string
+	name: string
+}
+
 export interface ProjectType {
 	id:string
 	name:string
@@ -14,7 +19,7 @@ export interface ProjectType {
 	has_new_messages:boolean,
 	progress: number
 	deadline:string
-	members: string[]
+	members: MemberType[]
 }
 
 export interface MeetingType {

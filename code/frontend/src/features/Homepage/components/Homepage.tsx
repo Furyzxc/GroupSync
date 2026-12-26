@@ -56,7 +56,7 @@ export const Homepage = () => {
 					<TaskChecklist tasks={data.tasks} />
 					<div className={"col-span-2 gap-4 flex flex-col"}>
 						<UpcomingMeetings meetings={data.meetings}/>
-						<ApproachingDeadlines deadlines={data.deadlines} />
+						<ApproachingDeadlines deadlines={data.group_deadlines} />
 					</div>
 				</div>
 			</Container>
