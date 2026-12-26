@@ -26,6 +26,7 @@ export const useAuthMeQuery = () =>
 		},
 		queryKey: [QUERY_KEYS.AUTH_ME],
 		retry: false,
+		structuralSharing: false
 	})
 
 interface LoginRequestBody {

@@ -1,8 +1,23 @@
-import { render } from '@testing-library/react'
-import { screen } from '@testing-library/react'
-import { userEvent } from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { LoginForm } from './LoginForm.tsx'
+import { createBrowserHistory, type RouterHistory } from '@tanstack/react-router';
+import { cleanup, render, screen } from '@testing-library/react'
+import { userEvent } from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { LoginForm } from './LoginForm.tsx';
+
+
+let history: RouterHistory
+beforeEach(() => {
+	history = createBrowserHistory()
+	expect(window.location.pathname).toBe('/')
+})
+
+afterEach(() => {
+	history.destroy()
+	window.history.replaceState(null, 'root', '/')
+	vi.clearAllMocks()
+	vi.resetAllMocks()
+	cleanup()
+})
 
 const mocks = vi.hoisted(() => ({
 	useMutation: vi.fn(),
@@ -16,8 +31,6 @@ vi.mock('@tanstack/react-query', () => ({
 }))
 
 describe('LoginForm', async () => {
-	afterEach(() => vi.resetAllMocks())
-
 	const mutate = vi.fn()
 	const { useMutation } = mocks
 

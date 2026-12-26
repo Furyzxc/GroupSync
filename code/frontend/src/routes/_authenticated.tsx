@@ -1,9 +1,11 @@
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
-import { SidebarProvider } from '../components/ui/sidebar.tsx'
-import { AppSidebar } from '../features/AppSideBar/AppSidebar.tsx'
+import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
+import { SidebarProvider } from '../components/ui/sidebar.tsx';
+import { AppSidebar } from '../features/AppSideBar/AppSidebar.tsx';
+
 
 export const Route = createFileRoute('/_authenticated')({
 	beforeLoad: ({ context, location }) => {
+		console.log("preload")
 		if (!context.auth.isAuthenticated) {
 			throw redirect({
 				to: '/login',
@@ -15,14 +17,12 @@ export const Route = createFileRoute('/_authenticated')({
 		}
 	},
 	component: () => {
-		return (
-			<SidebarProvider>
-				<AppSidebar />
-				<main className='w-full'>
-					{/*<SidebarTrigger />*/}
-					<Outlet />
-				</main>
-			</SidebarProvider>
-		)
+		return <SidebarProvider>
+			<AppSidebar />
+			<main className='w-full'>
+				{/*<SidebarTrigger />*/}
+				<Outlet />
+			</main>
+		</SidebarProvider>
 	},
 })
