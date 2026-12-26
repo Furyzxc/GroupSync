@@ -19,7 +19,7 @@ export const TaskChecklist = ({ tasks }: Props) => {
 	}, 0)
 
 	return (
-		<Card className={''}>
+		<Card className={'col-span-3'}>
 			<CardHeader className={'flex justify-between'}>
 				<CardTitle className={'font-semibold'}>
 					Personal task checklist
@@ -28,12 +28,12 @@ export const TaskChecklist = ({ tasks }: Props) => {
 					{rem} out of {tasks.length} remaining
 				</CardDescription>
 			</CardHeader>
-			<CardContent className={'flex flex-col gap-5'}>
+			<CardContent>
 				{tasks.map((task, i) => (
-					<>
-						<Task key={task.id} {...task} />
+					<div key={task.id}>
+						<Task {...task} />
 						{i + 1 != tasks.length && <Separator />}
-					</>
+					</div>
 				))}
 			</CardContent>
 		</Card>

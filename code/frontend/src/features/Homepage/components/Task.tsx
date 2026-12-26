@@ -22,8 +22,8 @@ export const Task = ({
 	const [checked, setChecked] = useState<boolean>(completed)
 	const diff = differenceInCalendarDays(deadline, new Date())
 	return (
-		<FieldGroup>
-			<Field orientation={'horizontal'}>
+		<FieldGroup className={"pt-3 pb-3"}>
+			<Field orientation={'horizontal'} className={"gap-3"}>
 				<Checkbox
 					checked={checked}
 					onCheckedChange={setChecked}

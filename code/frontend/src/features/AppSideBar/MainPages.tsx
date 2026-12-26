@@ -5,7 +5,7 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 } from '../../components/ui/sidebar.tsx'
-import { MAIN_PAGES } from '../constants/main_pages.ts'
+import { MAIN_PAGES } from './constants/main_pages.ts'
 import { cx } from 'class-variance-authority'
 
 interface Props {

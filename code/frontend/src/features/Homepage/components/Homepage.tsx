@@ -6,6 +6,8 @@ import { useDashboardQuery } from '../api/api.ts'
 import { InfoCard } from './InfoCard.tsx'
 import { ProjectCard } from './ProjectCard.tsx'
 import { TaskChecklist } from './TaskChecklist.tsx'
+import { UpcomingMeetings } from './UpcomingMeetings.tsx'
+import { Header } from './Header.tsx'
 
 export const Homepage = () => {
 	const { user } = useAuth()
@@ -18,9 +20,7 @@ export const Homepage = () => {
 		<div>
 			<Navbar>Home</Navbar>
 			<Container>
-				<div className={'text-2xl font-semibold h-8'}>
-					Welcome back, {user.name.split(' ')[0]}
-				</div>
+				<Header name={user.name}/>
 				<div className={'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'}>
 					<InfoCard
 						title={'Active projects'}
@@ -50,8 +50,11 @@ export const Homepage = () => {
 						))}
 					</div>
 				</div>
-				<div>
+				<div className={'grid grid-cols-5 gap-4'}>
 					<TaskChecklist tasks={data.tasks} />
+					<div className={"col-span-2"}>
+						<UpcomingMeetings meetings={data.meetings}/>
+					</div>
 				</div>
 			</Container>
 		</div>
