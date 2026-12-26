@@ -26,7 +26,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 	// Show loading state while checking auth
 	if (!isInitialized) {
-		return <div className='flex items-center justify-center h-screen'>Loading...</div>
+		return <div className='flex items-center justify-center'>Loading...</div>
 	}
 
 	const logout = () => {

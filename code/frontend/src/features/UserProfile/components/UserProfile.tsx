@@ -12,7 +12,7 @@ export const UserProfile = () => {
 	const { isLoading, data } = useStatsQuery()
 
 	if (!user) return <Navigate search={{ redirect: '' }} to='/login' />
-	if (isLoading || !data) return <div className={"flex items-center justify-center h-screen"}>Loading...</div>
+	if (isLoading || !data) return <div>Loading...</div>
 
 	return (
 		<div className={'w-full'}>
