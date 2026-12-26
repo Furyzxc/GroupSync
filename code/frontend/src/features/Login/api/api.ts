@@ -4,12 +4,6 @@ import { api } from '@/shared/api/api.ts'
 import { QUERY_KEYS } from '@/shared/api/queryKeys.ts'
 import { ENDPOINTS } from '@/shared/constants/api.ts'
 
-type GroupType = {
-	group_id:string
-	group_name: string
-	has_new_messages: boolean
-}
-
 export interface UserData {
 	id: string
 	name: string
@@ -17,12 +11,6 @@ export interface UserData {
 	programme: string
 	programme_code: string
 	year: number
-	completed_tasks: number
-	completion_rate: number
-	attended_meetings: number
-	attendance_rate: number
-	finished_projects: number
-	groups: GroupType[]
 }
 
 interface AuthMeResponse {

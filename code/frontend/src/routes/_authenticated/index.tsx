@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Homepage } from '../../features/Homepage/Homepage.tsx';
+import { Homepage } from '../../features/Homepage';
 
 
 export const Route = createFileRoute('/_authenticated/')({

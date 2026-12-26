@@ -1,3 +1,6 @@
-import { useProfileQuery } from "./api/api.ts"
+import { useDashboardQuery } from "./api/api.ts"
+import {Homepage} from "./components/Homepage"
+import type {ProjectType, MeetingType, TaskType} from './types/types.ts'
 
-export { useProfileQuery };
+export { useDashboardQuery, Homepage };
+export type {ProjectType, TaskType, MeetingType};

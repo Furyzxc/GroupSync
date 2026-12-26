@@ -4,22 +4,25 @@ import { Header } from './Header.tsx'
 import { UserCard } from './UserCard.tsx'
 import { useAuth } from '../../../shared/hooks/useAuth.ts'
 import { Navigate } from '@tanstack/react-router'
+import {useStatsQuery} from "../api/api.ts";
 
 export const UserProfile = () => {
 	const { user, logout } = useAuth()
+	const { isLoading, data } = useStatsQuery()
 
 	if (!user) return <Navigate search={{ redirect: '' }} to='/login' />
+	if (isLoading || !data) return <div>Loading...</div>
+	const { email, programme, programme_code, name, year } = user
 
-	const { email, programme, programme_code, attendance_rate, attended_meetings, completed_tasks, completion_rate, finished_projects, groups, name, year } = user
 	return (
 		<div className={'w-full'}>
 			<Navbar>User profile</Navbar>
 			<Container>
 				<Header email={email} programme={programme} logout={logout} name={name} programme_code={programme_code} year={year} />
 				<div className={"grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"}>
-					<UserCard title={"Completed tasks"} stats={completed_tasks} description={perc(completion_rate) + " on time completion"}/>
-					<UserCard title={"Attended meetings"} stats={attended_meetings} description={perc(attendance_rate) + " attendance rate"}/>
-					<UserCard title={"Finished projects"} stats={finished_projects} description={groups.length + " active this semester"}/>
+					<UserCard title={"Completed tasks"} stats={data.data.completed_tasks} description={perc(data.data.completion_rate) + " on time completion"}/>
+					<UserCard title={"Attended meetings"} stats={data.data.attended_meetings} description={perc(data.data.attendance_rate) + " attendance rate"}/>
+					<UserCard title={"Finished projects"} stats={data.data.finished_projects} description={data.data.active_projects + " active this semester"}/>
 				</div>
 			</Container>
 		</div>

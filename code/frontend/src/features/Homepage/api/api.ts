@@ -1,23 +1,21 @@
-import { useQuery } from '@tanstack/react-query'
-import { api } from '../../../shared/api/api.ts'
-import { ENDPOINTS } from '../../../shared/constants/api.ts'
-import { QUERY_KEYS } from '../../../shared/api/queryKeys.ts'
+import { useQuery } from '@tanstack/react-query';
+import { api } from '../../../shared/api/api.ts';
+import { QUERY_KEYS } from '../../../shared/api/queryKeys.ts';
+import { ENDPOINTS } from '../../../shared/constants/api.ts';
+import type { MeetingType, ProjectType, TaskType } from '../types/types.ts'
 
-export type GroupType = {
-	group_id: string
-	group_name: string
-	has_new_messages: boolean
-}
 
 interface ResponseType {
-	groups: GroupType[]
+	projects: ProjectType[]
+	tasks: TaskType[]
+	meetings: MeetingType[]
 }
 
-export const useProfileQuery = () =>
+export const useDashboardQuery = () =>
 	useQuery({
 		queryFn: async () => {
-			const res = await api.get<ResponseType>(ENDPOINTS.PROFILE)
+			const res = await api.get<ResponseType>(ENDPOINTS.DASHBOARD)
 			return res.data
 		},
-		queryKey: [QUERY_KEYS.PROFILE],
+		queryKey: [QUERY_KEYS.DASHBOARD],
 	})

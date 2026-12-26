@@ -30,7 +30,7 @@ export const Header = ({
 	}
 
 	return (
-		<Card className='mx-auto w-full flex justify-between flex-row p-6 items-center'>
+		<Card className='w-full flex justify-between flex-row p-6 items-center'>
 			<div className='flex gap-6'>
 				<Avatar className={'h-15 w-15 hidden sm:block'}>
 					<AvatarFallback className={'text-indigo-700 text-xl font-semibold'}>
@@ -41,7 +41,7 @@ export const Header = ({
 					<div className={'flex items-center gap-1'}>
 						<span className={'text-2xl'}>{name}</span>
 						<Badge
-							className={'bg-violet-50 text-indigo-700 hidden sm:block'}
+							className={' hidden sm:block'}
 							variant='outline'
 						>
 							{programme_code}

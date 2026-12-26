@@ -1,0 +1,67 @@
+import { cx } from 'class-variance-authority'
+import { differenceInCalendarDays, format } from 'date-fns'
+import { useState } from 'react'
+import { Badge } from '../../../components/ui/badge.tsx'
+import { Checkbox } from '../../../components/ui/checkbox.tsx'
+import {
+	Field,
+	FieldContent,
+	FieldDescription,
+	FieldGroup,
+	FieldLabel,
+} from '../../../components/ui/field.tsx'
+import type { TaskType } from '../types/types.ts'
+
+export const Task = ({
+	name,
+	project_name,
+	deadline,
+	completed,
+	id,
+}: TaskType) => {
+	const [checked, setChecked] = useState<boolean>(completed)
+	const diff = differenceInCalendarDays(deadline, new Date())
+	return (
+		<FieldGroup>
+			<Field orientation={'horizontal'}>
+				<Checkbox
+					checked={checked}
+					onCheckedChange={setChecked}
+					id={`task-checkbox-${id}`}
+					name={`task-checkbox-${id}`}
+				/>
+				<FieldContent>
+					<FieldLabel
+						htmlFor={`task-checkbox-${id}`}
+						className={cx('text-sm', checked && 'line-through text-slate-500')}
+					>
+						{name}
+					</FieldLabel>
+					<FieldDescription className={'text-xs text-slate-500'}>
+						{project_name}
+					</FieldDescription>
+				</FieldContent>
+				<div>
+					<Badge
+						className={"font-semibold"}
+						variant={
+							checked
+								? 'success'
+								: diff == 0
+									? 'destructive'
+									: diff >= 2
+										? 'warn'
+										: undefined
+						}
+					>
+						{checked
+							? 'Done'
+							: diff == 0
+								? 'Today'
+								: format(deadline, 'dd MMM')}
+					</Badge>
+				</div>
+			</Field>
+		</FieldGroup>
+	)
+}

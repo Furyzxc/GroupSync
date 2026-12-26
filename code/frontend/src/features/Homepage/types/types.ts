@@ -1,0 +1,27 @@
+export interface TaskType {
+	id:string
+	name:string
+	project_name:string
+	deadline:string
+	completed:true
+}
+
+export interface ProjectType {
+	id:string
+	name:string
+	description:string
+	module_code:string
+	has_new_messages:boolean,
+	progress: number
+	deadline:string
+	members: string[]
+}
+
+export interface MeetingType {
+	id: string
+	name:string
+	project_name:string
+	location:string
+	time:string
+}
+

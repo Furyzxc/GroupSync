@@ -17,6 +17,7 @@ export const ENDPOINTS = {
 	ME: '/auth/me',
 	REFRESH: '/auth/refresh',
 	PROJECTS: '/projects',
+	DASHBOARD: '/dashboard',
 	PROFILE: '/profile',
 	MESSAGES: (id: string) => `project/${id}/messages`,
 }
