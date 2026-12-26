@@ -1,24 +1,35 @@
+import {
+	Navigate,
+	useNavigate,
+	useRouter,
+	useSearch,
+} from '@tanstack/react-router'
 import { EyeIcon, EyeOffIcon, LockKeyhole, Mail } from 'lucide-react';
-import { useState, type SubmitEventHandler } from 'react';
+import { useEffect, useState, type SubmitEventHandler } from 'react';
 import { Button } from '../../../components/ui/button.tsx';
 import { CardContent } from '../../../components/ui/card.tsx';
 import { Field, FieldLabel } from '../../../components/ui/field.tsx';
 import { InputGroup, InputGroupAddon, InputGroupInput } from '../../../components/ui/input-group.tsx';
 import { Label } from '../../../components/ui/label.tsx';
-import { Spinner } from '../../../components/ui/spinner.tsx'
-import { useLoginMutation } from '../api/api.ts'
+import { Spinner } from '../../../components/ui/spinner.tsx';
+import { useLoginMutation } from '../api/api.ts';
 
 
 export const LoginForm = () => {
 	const [email, setEmail] = useState('')
 	const [password, setPassword] = useState('')
 	const [showPassword, setShowPassword] = useState(false)
+	const { redirect } = useSearch({from: "/login"})
+	const router = useRouter()
+	const navigate = useNavigate()
 
-	const { mutate, isError, error, isPending } = useLoginMutation()
+	const { mutate, isError, error, isPending, isSuccess } = useLoginMutation()
 
 	const onSubmit: SubmitEventHandler<HTMLFormElement> = (e) => {
 		e.preventDefault()
-		if (email && password) mutate({ email, password })
+		if (email && password) {
+			mutate({ email, password })
+		}
 	}
 
 	return <CardContent className="flex flex-col gap-6">

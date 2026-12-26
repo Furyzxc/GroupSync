@@ -15,6 +15,7 @@ const queryClient = new QueryClient({
 	},
 })
 
+
 function InnerApp() {
 	const auth = useAuth()
 

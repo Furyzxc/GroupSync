@@ -12,7 +12,7 @@ import { MainPages } from './MainPages.tsx'
 export function AppSidebar() {
 	const location = useLocation()
 	const { isLoading, data } = useDashboardQuery()
-	console.log(data)
+
 	return (
 		<Sidebar>
 			<Header />

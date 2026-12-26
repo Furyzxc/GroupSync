@@ -5,7 +5,7 @@ import type { DeadlineType } from '../types/types.ts'
 
 export const Deadline = (d: DeadlineType) => {
 	const diff = differenceInCalendarDays(d.time, new Date())
-	console.log(diff)
+
 	return <div className={"flex flex-row justify-between items-center"}>
 		<div>{d.name}</div>
 		<Badge

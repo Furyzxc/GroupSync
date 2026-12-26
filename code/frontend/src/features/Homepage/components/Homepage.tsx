@@ -8,8 +8,8 @@ import { EmptyProjects } from './EmptyProjects.tsx'
 import { Header } from './Header.tsx'
 import { InfoCard } from './InfoCard.tsx';
 import { ProjectCard } from './ProjectCard.tsx';
-import { TaskChecklist } from './TaskChecklist.tsx';
 import { UpcomingMeetings } from './UpcomingMeetings.tsx';
+import { TaskChecklist } from '../../TaskManagement/components/TaskChecklist.tsx'
 
 
 export const Homepage = () => {

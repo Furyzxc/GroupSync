@@ -43,7 +43,7 @@ export const useLogoutMutation = () => {
 			return res.data
 		},
 		onSuccess: () => {
-			client.removeQueries()
+			client.invalidateQueries({queryKey: [QUERY_KEYS.AUTH_ME], refetchType: "none"})
 		},
 	})
 }
