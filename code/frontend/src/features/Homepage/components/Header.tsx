@@ -9,6 +9,6 @@ export const Header = ({name}: Props) => {
 		<div className={'text-2xl font-semibold h-8'}>
 			Welcome back, {name.split(' ')[0]}
 		</div>
-		<Button variant={"normal"}><PlusIcon data-icon='inline-start'/>Schedule meeting</Button>
+		<Button><PlusIcon data-icon='inline-start'/>Schedule meeting</Button>
 	</div>
 }

@@ -25,3 +25,8 @@ export interface MeetingType {
 	time:string
 }
 
+export interface DeadlineType {
+	id: string
+	name: string
+	time: string
+}

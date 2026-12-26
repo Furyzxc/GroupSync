@@ -32,7 +32,7 @@ export const ProjectCard = (p: ProjectType) => {
 					value={p.progress * 100}
 					className='w-full max-w-sm gap-1 font-medium'
 				>
-					<ProgressLabel>Progress</ProgressLabel>
+					<ProgressLabel className={"text-slate-500"}>Progress</ProgressLabel>
 					<ProgressValue className='font-medium' />
 					<ProgressTrack>
 						<ProgressIndicator className={hashToColor(p.id)} />
@@ -49,7 +49,7 @@ export const ProjectCard = (p: ProjectType) => {
 							</Avatar>
 						))}
 					</AvatarGroup>
-					<div>{p.members.length} members</div>
+					<div className={"text-slate-500"}>{p.members.length} members</div>
 				</div>
 			</CardFooter>
 		</Card>

@@ -17,7 +17,7 @@ export const UpcomingMeetings = ({meetings}: Props) => {
 	return (
 		<Card className=" w-full">
 			<CardHeader>
-				<CardTitle>Upcoming meetings</CardTitle>
+				<CardTitle className={"font-semibold"}>Upcoming meetings</CardTitle>
 				<CardAction>
 					<CalendarDays className={"text-slate-500 scale-80"}/>
 				</CardAction>

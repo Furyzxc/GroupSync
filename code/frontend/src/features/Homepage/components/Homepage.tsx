@@ -8,6 +8,7 @@ import { ProjectCard } from './ProjectCard.tsx'
 import { TaskChecklist } from './TaskChecklist.tsx'
 import { UpcomingMeetings } from './UpcomingMeetings.tsx'
 import { Header } from './Header.tsx'
+import { ApproachingDeadlines } from './ApproachingDeadlines.tsx'
 
 export const Homepage = () => {
 	const { user } = useAuth()
@@ -26,6 +27,7 @@ export const Homepage = () => {
 						title={'Active projects'}
 						stat={data.projects.length}
 						Icon={FolderOpen}
+						type={"normal"}
 					/>
 					<InfoCard
 						title={'Pending tasks'}
@@ -52,8 +54,9 @@ export const Homepage = () => {
 				</div>
 				<div className={'grid grid-cols-5 gap-4'}>
 					<TaskChecklist tasks={data.tasks} />
-					<div className={"col-span-2"}>
+					<div className={"col-span-2 gap-4 flex flex-col"}>
 						<UpcomingMeetings meetings={data.meetings}/>
+						<ApproachingDeadlines deadlines={data.deadlines} />
 					</div>
 				</div>
 			</Container>
