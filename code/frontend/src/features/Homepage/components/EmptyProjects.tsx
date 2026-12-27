@@ -1,6 +1,7 @@
 import { EmptyPlaceholder } from '../../../components/ui/EmptyPlaceholder.tsx'
 import { Button } from '../../../components/ui/button.tsx'
 import { FolderCog } from 'lucide-react'
+import { JoinGroup } from './JoinGroup.tsx'
 
 export const EmptyProjects = () => {
 	return (
@@ -12,7 +13,7 @@ export const EmptyProjects = () => {
 			Icon={FolderCog}
 		>
 			<Button>Create Project</Button>
-			<Button variant='outline'>Join Project</Button>
+			<JoinGroup />
 		</EmptyPlaceholder>
 	)
 }

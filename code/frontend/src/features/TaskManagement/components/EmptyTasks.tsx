@@ -1,6 +1,7 @@
 import { EmptyPlaceholder } from '../../../components/ui/EmptyPlaceholder.tsx'
 import { Button } from '../../../components/ui/button.tsx'
 import { SquareCheck } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
 
 export const EmptyTasks = () => {
 	return (
@@ -11,7 +12,7 @@ export const EmptyTasks = () => {
 			}
 			Icon={SquareCheck}
 		>
-			<Button>Create Task</Button>
+			<Button render={<Link to={"/tasks/create"}/>}>Create Task</Button>
 		</EmptyPlaceholder>
 	)
 }
