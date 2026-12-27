@@ -74,7 +74,7 @@ export const LoginForm = () => {
 					</Field>
 				</div>
 			</form>
-			{isError && error && <Label aria-invalid>Invalid Credentials.</Label>}
+			{isError && error && <Label aria-invalid>{error.message}</Label>}
 			<Button
 				className='w-full'
 				id={'login-submit'}

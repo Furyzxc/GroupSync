@@ -23,7 +23,7 @@ export function AppSidebar() {
 					{isLoading ? (
 						<ActiveProjectsSkeletons />
 					) : (
-						data && <ActiveProjects projects={data.projects} />
+						data && <ActiveProjects projects={data.data.projects} />
 					)}
 				</div>
 			</SidebarContent>

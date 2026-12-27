@@ -66,8 +66,8 @@ export const useLoginMutation = () => {
 				) {
 					throw new Error(response.data.data.message)
 				}
-				throw new Error('Some error has occurred.')
 			}
+			throw new Error('Some error has occurred.')
 		},
 	})
 }

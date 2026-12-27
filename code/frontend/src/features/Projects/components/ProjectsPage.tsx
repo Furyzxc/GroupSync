@@ -1,10 +1,11 @@
+import { Link } from '@tanstack/react-router'
+import { PlusIcon } from 'lucide-react'
+import { Button } from '../../../components/ui/button.tsx'
 import { Container } from '../../../components/ui/container.tsx'
 import { useDashboardQuery } from '../../Homepage'
 import { Navbar } from '../../Navbar/Navbar.tsx'
-import { Projects } from './Projects.tsx'
-import { Button } from '../../../components/ui/button.tsx'
 import { JoinProject } from './JoinProject.tsx'
-import { PlusIcon } from 'lucide-react'
+import { Projects } from './Projects.tsx'
 
 export const ProjectsPage = () => {
 	const { isLoading, data } = useDashboardQuery()
@@ -14,17 +15,26 @@ export const ProjectsPage = () => {
 			<Navbar>My Projects</Navbar>
 			<Container>
 				<div className={'flex flex-col gap-6'}>
-					<div className={"flex flex-row justify-between"}>
+					<div className={'flex flex-row justify-between'}>
 						<div>
-					<div className={'text-lg font-semibold'}>My Projects</div>
-					<div className={"text-slate-500 text-sm"}>Manage your active DCU module projects and track team completion.</div>
+							<div className={'text-lg font-semibold'}>My Projects</div>
+							<div className={'text-slate-500 text-sm'}>
+								Manage your active DCU module projects and track team
+								completion.
+							</div>
 						</div>
-						<div className={"flex flex-row gap-2"}>
+						<div className={'flex flex-row gap-2'}>
 							<JoinProject />
-							<Button><PlusIcon />Create Project</Button>
+							<Button render={<Link to={'/projects/create'} />}>
+								<PlusIcon />
+								Create Project
+							</Button>
 						</div>
 					</div>
-					<Projects isLoading={isLoading} projects={data?.projects || []} />
+					<Projects
+						isLoading={isLoading}
+						projects={data?.data.projects || []}
+					/>
 				</div>
 			</Container>
 		</div>

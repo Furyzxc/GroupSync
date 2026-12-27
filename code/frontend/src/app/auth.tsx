@@ -20,7 +20,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 			setUser(data.data)
 			setIsAuthenticated(true)
 		}
-		console.log(data)
 
 		if (isFetched) setIsInitialized(true)
 	}, [data, isSuccess, isFetched])
@@ -34,7 +33,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 		setUser(null)
 		setIsAuthenticated(false)
 	}
-    console.log(isAuthenticated)
+
 	return (
 		<AuthContext.Provider value={{ isAuthenticated, user, logout }}>
 			{children}

@@ -22,11 +22,12 @@ import { Separator } from '../../../components/ui/separator.tsx'
 import { Skeleton } from '../../../components/ui/skeleton.tsx'
 import { hashToColor, hashToRevColor } from '../../../lib/hashToColor.ts'
 import type { ProjectType } from '../../Homepage'
+import { Link } from '@tanstack/react-router'
 
 export const Project = (p: ProjectType) => {
 	const days = p.deadline && differenceInCalendarDays(p.deadline, new Date())
 	const formattedDate = p.deadline && format(p.deadline, 'dd MMM Y')
-	console.log(days)
+
 	const isSubmitted = p.progress * 100 == 100
 	const isLate = !isSubmitted && typeof days == "number" &&	days <= 0
 	const isSoon = !isSubmitted && typeof days == "number" &&	days <= 7
@@ -77,7 +78,8 @@ export const Project = (p: ProjectType) => {
 									<UserAvatar {...m} key={`active-group-members-${m.id}`} />
 								))}
 					</AvatarGroup>
-					<Button>Open project</Button>
+					{/*@ts-ignore*/}
+					<Button render={<Link to={`/projects/${p.id}`} />}>Open project</Button>
 				</div>
 			</CardFooter>
 		</Card>

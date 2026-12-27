@@ -2,6 +2,7 @@ import { FolderCog } from 'lucide-react'
 import { Button } from '../../../components/ui/button.tsx'
 import { EmptyPlaceholder } from '../../../components/ui/EmptyPlaceholder.tsx'
 import { JoinProject } from './JoinProject.tsx'
+import { Link } from '@tanstack/react-router'
 
 export const EmptyProjects = () => {
 	return (
@@ -12,7 +13,7 @@ export const EmptyProjects = () => {
 			}
 			Icon={FolderCog}
 		>
-			<Button>Create Project</Button>
+			<Button render={<Link to={"/projects/create"}/>}>Create Project</Button>
 			<JoinProject />
 		</EmptyPlaceholder>
 	)

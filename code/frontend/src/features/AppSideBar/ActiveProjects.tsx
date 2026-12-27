@@ -17,19 +17,19 @@ interface Props {
 
 export const ActiveProjects = ({ projects }: Props) => {
 	const params = useParams({
-		from: '/_authenticated/project/$id',
+		from: '/_authenticated/projects/$id',
 		shouldThrow: false,
 	})
 
 	return (
 		<SidebarGroup>
-			<SidebarGroupLabel>ACTIVE GROUPS</SidebarGroupLabel>
+			<SidebarGroupLabel>ACTIVE PROJECTS</SidebarGroupLabel>
 			<SidebarMenu>
 				{projects.map(({ id, name }) => (
 					<SidebarMenuItem key={id}>
 						<SidebarMenuButton
 							isActive={id == params?.id}
-							render={<Link to={'/project/' + id} />}
+							render={<Link to={'/projects/' + id} />}
 						>
 							<div
 								className={cx('rounded-full w-2 h-2', hashToRevColor(id).bg)}

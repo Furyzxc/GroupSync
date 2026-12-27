@@ -1,5 +1,6 @@
 import {Button} from "../../../components/ui/button.tsx";
 import {PlusIcon} from "lucide-react";
+import { Link } from '@tanstack/react-router'
 
 interface Props {
 	name?: string,
@@ -10,6 +11,6 @@ export const Header = ({name, hasGroup}: Props) => {
 		<div className={'text-2xl font-semibold h-8'}>
 			{name && "Welcome back," + name.split(' ')[0]}
 		</div>
-		{hasGroup ? <Button size={"s9"} className={"gap-2 flex flex-row"}><PlusIcon data-icon='inline-start'/>Schedule meeting</Button> : ""}
+		{hasGroup ? <Button size={"s9"} className={"gap-2 flex flex-row"} render={<Link to={"/meetings"}/>}><PlusIcon data-icon='inline-start'/>Schedule meeting</Button> : ""}
 	</div>
 }

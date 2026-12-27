@@ -1,7 +1,8 @@
 export interface TaskType {
 	id:string
 	name:string
-	project_name:string
+	project_id: string | null
+	project_name:string | null
 	deadline:string
 	completed:true
 }

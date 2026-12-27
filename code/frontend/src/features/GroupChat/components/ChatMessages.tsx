@@ -16,7 +16,7 @@ import { useMessagesQuery } from '@/features/GroupChat/api/api.ts'
 import { useAuth } from '@/shared/hooks/useAuth.ts'
 
 export const ChatMessages = () => {
-	const { id } = useParams({ from: '/_authenticated/project/$id' })
+	const { id } = useParams({ from: '/_authenticated/projects/$id' })
 	const { user } = useAuth()
 	const { data, isLoading } = useMessagesQuery(id)
 

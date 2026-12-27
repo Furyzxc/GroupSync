@@ -1,8 +1,8 @@
 import { createFileRoute, lazyRouteComponent } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/_authenticated/project/$id')({
+export const Route = createFileRoute('/_authenticated/projects/$id')({
 	component: lazyRouteComponent(
-		() => import("@/features/GroupChat"),
+		() => import("../../../features/GroupChat"),
 		'GroupChat'
 	),
 })

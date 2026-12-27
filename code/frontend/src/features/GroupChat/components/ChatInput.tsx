@@ -1,34 +1,15 @@
-import { ArrowUpIcon, PaperclipIcon, PlusIcon } from 'lucide-react'
-import { type SubmitEventHandler, useState } from 'react'
-import { CardFooter } from '@/components/ui/card.tsx'
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu.tsx'
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupButton,
-	InputGroupInput,
-} from '@/components/ui/input-group.tsx'
-import { useParams } from '@tanstack/react-router'
-import { useSend } from '@/shared/hooks/useSend.ts'
+import { ArrowUpIcon, PaperclipIcon, PlusIcon } from 'lucide-react';
+import { useState, type SubmitEventHandler } from 'react'
+import { CardFooter } from '@/components/ui/card.tsx';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu.tsx';
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group.tsx';
+
 
 export const ChatInput = () => {
 	const [value, setValue] = useState('')
-	const { id } = useParams({from: "/_authenticated/project/$id"})
 
-	const send = useSend()
 	const onSubmit: SubmitEventHandler<HTMLFormElement> = (e) => {
 		e.preventDefault()
-
-		value && send({
-			type: "text",
-			content: value,
-			projectId: id
-		})
 	}
 
 	return (

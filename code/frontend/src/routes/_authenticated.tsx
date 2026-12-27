@@ -5,7 +5,6 @@ import { AppSidebar } from '../features/AppSideBar/AppSidebar.tsx';
 
 export const Route = createFileRoute('/_authenticated')({
 	beforeLoad: ({ context, location }) => {
-		console.log("preload")
 		if (!context.auth.isAuthenticated) {
 			throw redirect({
 				to: '/login',
