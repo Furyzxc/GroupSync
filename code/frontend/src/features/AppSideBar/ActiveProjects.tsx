@@ -15,9 +15,9 @@ interface Props {
 	projects: ProjectType[]
 }
 
-export const ActiveGroups = ({ projects }: Props) => {
+export const ActiveProjects = ({ projects }: Props) => {
 	const params = useParams({
-		from: '/_authenticated/group/$id',
+		from: '/_authenticated/project/$id',
 		shouldThrow: false,
 	})
 
@@ -29,7 +29,7 @@ export const ActiveGroups = ({ projects }: Props) => {
 					<SidebarMenuItem key={id}>
 						<SidebarMenuButton
 							isActive={id == params?.id}
-							render={<Link to={'/group/' + id} />}
+							render={<Link to={'/project/' + id} />}
 						>
 							<div
 								className={cx('rounded-full w-2 h-2', hashToRevColor(id).bg)}

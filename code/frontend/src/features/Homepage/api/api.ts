@@ -14,7 +14,7 @@ interface ResponseType {
 	projects: ProjectType[]
 	tasks: TaskType[]
 	meetings: MeetingType[]
-	group_deadlines: DeadlineType[]
+	project_deadlines: DeadlineType[]
 }
 
 export const useDashboardQuery = () =>

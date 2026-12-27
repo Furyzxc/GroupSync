@@ -14,6 +14,7 @@ interface MemberType {
 export interface ProjectType {
 	id:string
 	name:string
+	role:string
 	description:string
 	module_code:string
 	has_new_messages:boolean,

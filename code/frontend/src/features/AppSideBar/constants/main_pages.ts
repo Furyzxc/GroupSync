@@ -20,8 +20,8 @@ export const MAIN_PAGES: Item[] = [
 		Icon: HomeIcon,
 	},
 	{
-		name: 'My Groups',
-		path: '/groups',
+		name: 'My Projects',
+		path: '/projects',
 		Icon: UserGroup,
 	},
 	{

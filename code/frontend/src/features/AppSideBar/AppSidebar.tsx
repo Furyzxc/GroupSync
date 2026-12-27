@@ -1,12 +1,12 @@
-import { useLocation } from '@tanstack/react-router';
-import { Sidebar, SidebarContent } from '@/components/ui/sidebar'
-import { Separator } from '../../components/ui/separator.tsx'
-import { useDashboardQuery } from '../Homepage'
-import { ActiveGroups } from './ActiveGroups.tsx'
-import { ActiveGroupsSkeletons } from './ActiveGroupsSkeletons.tsx'
-import { Footer } from './Footer.tsx'
-import { Header } from './Header.tsx'
-import { MainPages } from './MainPages.tsx'
+import { useLocation } from '@tanstack/react-router'
+import { Sidebar, SidebarContent } from '@/components/ui/sidebar';
+import { Separator } from '../../components/ui/separator.tsx';
+import { useDashboardQuery } from '../Homepage';
+import { ActiveProjectsSkeletons } from './ActiveProjectsSkeletons.tsx';
+import { ActiveProjects } from './ActiveProjects.tsx';
+import { Footer } from './Footer.tsx';
+import { Header } from './Header.tsx';
+import { MainPages } from './MainPages.tsx';
 
 
 export function AppSidebar() {
@@ -21,9 +21,9 @@ export function AppSidebar() {
 				<div>
 					<Separator />
 					{isLoading ? (
-						<ActiveGroupsSkeletons />
+						<ActiveProjectsSkeletons />
 					) : (
-						data && <ActiveGroups projects={data.projects} />
+						data && <ActiveProjects projects={data.projects} />
 					)}
 				</div>
 			</SidebarContent>

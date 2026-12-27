@@ -4,10 +4,10 @@ import useWebSocketModule from 'react-use-websocket'
 import type {
 	MessageContentType,
 	MessageType,
-} from '@/features/GroupChat/api/api.ts'
-import { api } from '@/shared/api/api.ts'
-import { QUERY_KEYS } from '@/shared/api/queryKeys.ts'
-import { BASE_URLS, ENDPOINTS } from '@/shared/constants/api.ts'
+} from '../../GroupChat/api/api.ts'
+import { api } from '../../../shared/api/api.ts'
+import { QUERY_KEYS } from '../../../shared/api/queryKeys.ts'
+import { BASE_URLS, ENDPOINTS } from '../../../shared/constants/api.ts'
 
 const { default: useWebSocket = useWebSocketModule } =
 	useWebSocketModule as unknown as {

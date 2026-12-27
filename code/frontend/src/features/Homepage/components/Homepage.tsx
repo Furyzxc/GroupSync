@@ -1,16 +1,14 @@
-import { CalendarClock, FolderOpen, NotepadText } from 'lucide-react';
-import { Container } from '../../../components/ui/container.tsx';
-import { useAuth } from '../../../shared/hooks/useAuth.ts';
-import { Navbar } from '../../Navbar/Navbar.tsx';
+import { CalendarClock, FolderOpen, NotepadText } from 'lucide-react'
+import { Container } from '../../../components/ui/container.tsx'
+import { useAuth } from '../../../shared/hooks/useAuth.ts'
+import { Navbar } from '../../Navbar/Navbar.tsx'
+import { Projects } from '../../Projects'
+import { TaskChecklist } from '../../TaskManagement/components/TaskChecklist.tsx'
 import { useDashboardQuery } from '../api/api.ts'
 import { ApproachingDeadlines } from './ApproachingDeadlines.tsx'
-import { EmptyProjects } from './EmptyProjects.tsx'
 import { Header } from './Header.tsx'
-import { InfoCard } from './InfoCard.tsx';
-import { ProjectCard } from './ProjectCard.tsx';
-import { UpcomingMeetings } from './UpcomingMeetings.tsx';
-import { TaskChecklist } from '../../TaskManagement/components/TaskChecklist.tsx'
-
+import { InfoCard } from './InfoCard.tsx'
+import { UpcomingMeetings } from './UpcomingMeetings.tsx'
 
 export const Homepage = () => {
 	const { user } = useAuth()
@@ -19,7 +17,7 @@ export const Homepage = () => {
 		<div>
 			<Navbar>Home</Navbar>
 			<Container>
-				<Header name={user?.name} />
+				<Header hasGroup={data?.projects.length != 0} name={user?.name} />
 				<div className={'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'}>
 					<InfoCard
 						title={'Active projects'}
@@ -45,21 +43,7 @@ export const Homepage = () => {
 				</div>
 				<div className={'flex flex-col gap-1'}>
 					<div className={'text-lg font-semibold'}>Active projects</div>
-					<div
-						className={'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'}
-					>
-						{isLoading ? (
-							Array.from({ length: 3 }).map(() => (
-								<ProjectCard isLoading={true} />
-							))
-						) : data && data?.projects.length ? (
-							data.projects.map((p) => (
-								<ProjectCard isLoading={isLoading} key={p.id} {...p} />
-							))
-						) : (<div className={"col-span-3"}>
-								<EmptyProjects /></div>
-						)}
-					</div>
+					<Projects isLoading={isLoading} projects={data?.projects || []} />
 				</div>
 				<div className={'grid grid-cols-1 lg:grid-cols-5 gap-4'}>
 					<TaskChecklist isLoading={isLoading} tasks={data?.tasks} />
