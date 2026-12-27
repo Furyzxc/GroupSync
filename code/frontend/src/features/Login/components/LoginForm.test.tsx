@@ -1,19 +1,10 @@
-import { createBrowserHistory, type RouterHistory } from '@tanstack/react-router';
-import { cleanup, render, screen } from '@testing-library/react'
-import { userEvent } from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LoginForm } from './LoginForm.tsx';
+import { cleanup, render, screen } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { LoginForm } from './LoginForm.tsx'
 
-
-let history: RouterHistory
-beforeEach(() => {
-	history = createBrowserHistory()
-	expect(window.location.pathname).toBe('/')
-})
 
 afterEach(() => {
-	history.destroy()
-	window.history.replaceState(null, 'root', '/')
 	vi.clearAllMocks()
 	vi.resetAllMocks()
 	cleanup()
@@ -22,6 +13,8 @@ afterEach(() => {
 const mocks = vi.hoisted(() => ({
 	useMutation: vi.fn(),
 	useQueryClient: vi.fn(),
+	useSearch: vi.fn(),
+	useNavigate: vi.fn(),
 }))
 
 vi.mock('@tanstack/react-query', () => ({
@@ -30,9 +23,15 @@ vi.mock('@tanstack/react-query', () => ({
 	useQueryClient: mocks.useQueryClient,
 }))
 
+vi.mock('@tanstack/react-router', () => ({
+	useSearch: mocks.useSearch,
+	useNavigate: mocks.useNavigate,
+}))
+
 describe('LoginForm', async () => {
 	const mutate = vi.fn()
-	const { useMutation } = mocks
+	const { useMutation, useSearch, useNavigate } = mocks
+	useNavigate.mockReturnValue(vi.fn())
 
 	const setup = () => {
 		render(<LoginForm />)
@@ -54,6 +53,7 @@ describe('LoginForm', async () => {
 	}
 
 	it('Fields are empty in the beginning', () => {
+		useSearch.mockReturnValue({ redirect: '/' })
 		useMutation.mockReturnValue({ mutate, isError: false })
 		const { emailField, passwordField } = setup()
 
@@ -62,6 +62,7 @@ describe('LoginForm', async () => {
 	})
 
 	it('Button is enabled in the beginning with text Login', () => {
+		useSearch.mockReturnValue({ redirect: '/' })
 		useMutation.mockReturnValue({ mutate, isError: false })
 		const { button } = setup()
 		expect(button).toBeEnabled()
@@ -70,6 +71,7 @@ describe('LoginForm', async () => {
 	})
 
 	it('Button is disabled after form submission and loading is shown', async () => {
+		useSearch.mockReturnValue({ redirect: '/' })
 		useMutation.mockReturnValue({ mutate, isError: false, isPending: false })
 		const { emailField, passwordField, button, user } = setup()
 
@@ -77,11 +79,11 @@ describe('LoginForm', async () => {
 		await user.type(passwordField, 'password123')
 
 		await user.click(button)
-
 		expect(mutate).toHaveBeenCalledTimes(1)
 	})
 
 	it('Button is disabled while the request is pending', async () => {
+		useSearch.mockReturnValue({ redirect: '/' })
 		useMutation.mockReturnValue({ mutate, isError: false, isPending: true })
 		const { button } = setup()
 		expect(button).toBeDisabled()
@@ -89,6 +91,7 @@ describe('LoginForm', async () => {
 	})
 
 	it('Button is enabled after trying to send empty email with filled password', async () => {
+		useSearch.mockReturnValue({ redirect: '/' })
 		useMutation.mockReturnValue({ mutate })
 		const { user, button, passwordField } = setup()
 		await user.click(passwordField)
@@ -100,6 +103,7 @@ describe('LoginForm', async () => {
 	})
 
 	it('Button is enabled after trying to send empty password with filled email', async () => {
+		useSearch.mockReturnValue({ redirect: '/' })
 		useMutation.mockReturnValue({ mutate, isError: true })
 		const { user, button, emailField } = setup()
 		await user.click(emailField)
@@ -111,6 +115,7 @@ describe('LoginForm', async () => {
 	})
 
 	it('Button is enabled after trying to submit empty form', async () => {
+		useSearch.mockReturnValue({ redirect: '/' })
 		useMutation.mockReturnValue({ mutate, isError: true })
 		const { user, button } = setup()
 		await user.click(button)
