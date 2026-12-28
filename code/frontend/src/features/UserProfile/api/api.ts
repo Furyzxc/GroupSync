@@ -38,7 +38,7 @@ interface LogoutResponse {
 export const useLogoutMutation = () => {
 	return useMutation({
 		mutationFn: async () => {
-			const res = await api.post<LogoutResponse>(ENDPOINTS.LOGOUT)
+			const res = await api.post<LogoutResponse>(ENDPOINTS.AUTH.LOGOUT)
 			return res.data
 		},
 	})

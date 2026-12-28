@@ -31,3 +31,7 @@ export function App() {
 		</QueryClientProvider>
 	)
 }
+
+
+// @ts-ignore
+window.client = queryClient

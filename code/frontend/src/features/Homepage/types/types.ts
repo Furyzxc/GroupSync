@@ -40,3 +40,14 @@ export interface DeadlineType {
 	name: string
 	time: string
 }
+
+
+export interface DashboardType {
+	data: {
+		projects: ProjectType[]
+		tasks: TaskType[]
+		meetings: MeetingType[]
+		project_deadlines: DeadlineType[]
+	}
+	resultCode: number
+}

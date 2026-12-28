@@ -21,7 +21,7 @@ interface AuthMeResponse {
 export const useAuthMeQuery = () =>
 	useQuery({
 		queryFn: async () => {
-			const res = await api.get<AuthMeResponse>(ENDPOINTS.ME)
+			const res = await api.get<AuthMeResponse>(ENDPOINTS.AUTH.ME)
 			return res.data
 		},
 		queryKey: [QUERY_KEYS.AUTH_ME],
@@ -44,7 +44,7 @@ export const useLoginMutation = () => {
 
 	return useMutation({
 		mutationFn: async (body: LoginRequestBody) => {
-			const res = await api.post<LoginResponse>(ENDPOINTS.LOGIN, body)
+			const res = await api.post<LoginResponse>(ENDPOINTS.AUTH.LOGIN, body)
 
 			return res.data
 		},

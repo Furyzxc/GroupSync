@@ -44,7 +44,7 @@ api.interceptors.response.use(
 			isRefreshing = true
 
 			try {
-				await api.post(ENDPOINTS.REFRESH, originalRequest)
+				await api.post(ENDPOINTS.AUTH.REFRESH, originalRequest)
 
 				processQueue(null)
 				return api(originalRequest)

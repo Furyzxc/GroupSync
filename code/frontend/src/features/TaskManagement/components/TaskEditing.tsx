@@ -22,7 +22,7 @@ export const TaskEditing = () => {
 				<CardTitle>Edit your task</CardTitle>
 				<CardDescription>Edit the task below</CardDescription>
 			</CardHeader>
-			<TaskForm projects={data?.data.projects || []} {...task} />
+			<TaskForm submit={() => ({})} isLoading={false} projects={data?.data.projects || []} {...task} />
 		</Card>
 	)
 }

@@ -8,6 +8,7 @@ export const TasksPage = () => {
 	const { data, isLoading } = useDashboardQuery()
 
 	if (isLoading) return  <div className='flex items-center justify-center h-screen'>Loading...</div>
+
 	return <div>
 		<Navbar>Task Management</Navbar>
 		<Container>

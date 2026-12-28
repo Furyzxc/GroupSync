@@ -12,11 +12,15 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 import { Slider } from '../../../components/ui/slider.tsx';
 import { Textarea } from '../../../components/ui/textarea.tsx';
 import type { ProjectType, TaskType } from '../../Homepage';
-import { DEFAULT_DIFFICULTY, difficulties } from '../constants/constants.ts'
-import { formSchema } from '../schemas/formSchema.ts'
+import type { CreateTaskRequestData } from '../api/api.ts';
+import { DEFAULT_DIFFICULTY, difficulties } from '../constants/constants.ts';
+import { formSchema } from '../schemas/formSchema.ts';
+
 
 interface Props extends Partial<TaskType> {
 	projects: ProjectType[]
+	submit: (data: CreateTaskRequestData) => void
+	isLoading: boolean
 }
 
 const toLabelValue = (projects: ProjectType[]) => {
@@ -36,22 +40,50 @@ export const TaskForm = (p: Props) => {
 		defaultValues: {
 			name: p.name || '',
 			description: p.description || null,
-			time: p.deadline ? format(p.deadline, 'HH:m:s') : null,
-			date: p.deadline
-				? format(p.deadline, 'yyyy-MM-dd')
-				: null,
+			time: p.deadline ? format(p.deadline, 'HH:mm:ss') : null,
+			date: p.deadline ? format(p.deadline, 'yyyy-MM-dd') : null,
 			project_id: selected,
 			members: p.members ? p.members : null,
 			difficulty: p.difficulty || null,
 		},
 		onSubmit: (values) => {
-			console.log(values)
+			const { time, date, ...rest } = values.value
+
+			let deadline
+
+			if (time && date) {
+				const [hour, minute, second] = time.split(':')
+				const [year, month, day] = date.split('-')
+
+				deadline = new Date(
+					Number(year),
+					Number(month),
+					Number(day),
+					Number(hour),
+					Number(minute),
+					Number(second)
+				)
+			} else if (date) {
+				const [year, month, day] = date.split('-')
+
+				deadline = new Date(
+					Number(year),
+					Number(month),
+					Number(day),
+					23,
+					59,
+					59
+				)
+			}
+
+			deadline = new Date().toString()
+
+			p.submit({ deadline, ...rest })
 		},
 		validators: {
-			onSubmit: formSchema
-		}
+			onSubmit: formSchema,
+		},
 	})
-	console.log(p.projects)
 
 	return (
 		<>
@@ -271,7 +303,7 @@ export const TaskForm = (p: Props) => {
 				</form>
 			</CardContent>
 			<CardFooter className='flex-col gap-2'>
-				<Button form={'task-creation-form'} type='submit' className='w-full'>
+				<Button form={'task-creation-form'} type='submit' disabled={p.isLoading} className='w-full'>
 					{p.name ? "Save changes" : "Add new task"}
 				</Button>
 				<Button
