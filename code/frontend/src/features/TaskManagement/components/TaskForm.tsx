@@ -15,12 +15,15 @@ import type { ProjectType, TaskType } from '../../Homepage';
 import type { CreateTaskRequestData } from '../api/api.ts';
 import { DEFAULT_DIFFICULTY, difficulties } from '../constants/constants.ts';
 import { formSchema } from '../schemas/formSchema.ts';
+import { getDate } from '../lib/getDate.ts'
 
+type Callback<T1> = (y: T1) => void;
 
 interface Props extends Partial<TaskType> {
 	projects: ProjectType[]
-	submit: (data: CreateTaskRequestData) => void
+	submit: Callback<CreateTaskRequestData|Partial<CreateTaskRequestData>>
 	isLoading: boolean
+	mode: "edit" | "create"
 }
 
 const toLabelValue = (projects: ProjectType[]) => {
@@ -36,8 +39,7 @@ export const TaskForm = (p: Props) => {
 		difficulties[p.difficulty ? p.difficulty - 1 : DEFAULT_DIFFICULTY]
 	)
 
-	const form = useForm({
-		defaultValues: {
+	const defaultValues = useMemo(() => ({
 			name: p.name || '',
 			description: p.description || null,
 			time: p.deadline ? format(p.deadline, 'HH:mm:ss') : null,
@@ -45,40 +47,52 @@ export const TaskForm = (p: Props) => {
 			project_id: selected,
 			members: p.members ? p.members : null,
 			difficulty: p.difficulty || null,
-		},
+		}), [p])
+
+	const form = useForm({
+		defaultValues,
 		onSubmit: (values) => {
-			const { time, date, ...rest } = values.value
+			if (p.mode === 'edit') {
+				const changes = {}
+				Object.entries(defaultValues).forEach(function([key, val]){
+					// @ts-ignore
+					if (values.value[key] !== val) {
+						// @ts-ignore
+						changes[key] = val
+					}
+				})
 
-			let deadline
+				if (changes.hasOwnProperty('time') && changes.hasOwnProperty("date")){
+					// @ts-ignore
+					const {date, time, ...rest} = changes
+					const deadline = getDate(date, time)
 
-			if (time && date) {
-				const [hour, minute, second] = time.split(':')
-				const [year, month, day] = date.split('-')
+					p.submit({deadline, ...rest})
+				} else if (changes.hasOwnProperty("date")){
+					// @ts-ignore
+					const {date, ...rest} = changes
+					const deadline = getDate(date, defaultValues.time)
 
-				deadline = new Date(
-					Number(year),
-					Number(month),
-					Number(day),
-					Number(hour),
-					Number(minute),
-					Number(second)
-				)
-			} else if (date) {
-				const [year, month, day] = date.split('-')
+					p.submit({deadline, ...rest})
+				} else if (changes.hasOwnProperty("time")){
+					if (defaultValues.date !== null) {
+						// @ts-ignore
+						const {time, ...rest} = changes
+						const deadline = getDate(defaultValues.date, time)
+						p.submit({deadline, ...rest})
+					}
+ 				} else if (Object.keys(changes).length > 0) {
+					console.log(changes)
+					p.submit(changes)
+				}
+				}
 
-				deadline = new Date(
-					Number(year),
-					Number(month),
-					Number(day),
-					23,
-					59,
-					59
-				)
+			if (p.mode === "create") {
+				const { date, time, ...rest } = values.value
+				const deadline = getDate(date, time)
+
+				p.submit({ deadline, ...rest })
 			}
-
-			deadline = new Date().toString()
-
-			p.submit({ deadline, ...rest })
 		},
 		validators: {
 			onSubmit: formSchema,

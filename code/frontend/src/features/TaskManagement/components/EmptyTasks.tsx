@@ -14,7 +14,7 @@ export const EmptyTasks = () => {
 			}
 			Icon={SquareCheck}
 		>
-			<Button render={<Link to={"/tasks/create"}/>}>Create Task</Button>
+			<Button nativeButton={false} render={<Link to={"/tasks/create"}/>}>Create Task</Button>
 		</EmptyPlaceholder>
 		</CardContent>
 	)

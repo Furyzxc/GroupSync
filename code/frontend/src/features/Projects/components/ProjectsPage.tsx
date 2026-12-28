@@ -25,7 +25,7 @@ export const ProjectsPage = () => {
 						</div>
 						<div className={'flex flex-row gap-2'}>
 							<JoinProject />
-							<Button render={<Link to={'/projects/create'} />}>
+							<Button nativeButton={false} render={<Link to={'/projects/create'} />}>
 								<PlusIcon />
 								Create Project
 							</Button>

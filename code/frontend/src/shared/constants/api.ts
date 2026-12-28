@@ -24,5 +24,6 @@ export const ENDPOINTS = {
 	MESSAGES: (id: string) => `project/${id}/messages`,
 	TASKS: {
 		CREATE: '/tasks/create',
+		EDIT: '/tasks/edit',
 	},
 }

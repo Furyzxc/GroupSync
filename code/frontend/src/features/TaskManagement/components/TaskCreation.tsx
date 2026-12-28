@@ -16,7 +16,7 @@ export const TaskCreation = () => {
 					Enter the details below to create new task
 				</CardDescription>
 			</CardHeader>
-			<TaskForm isLoading={isPending} submit={mutate} projects={data?.data.projects || []} />
+			<TaskForm isLoading={isPending} mode={"create"} submit={mutate} projects={data?.data.projects || []} />
 		</Card>
 	)
 }

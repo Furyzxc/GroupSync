@@ -47,7 +47,7 @@ export const TaskListCard = ({tasks, title, isLoading, description}: Props) => {
 						))}
 					</CardContent>
 					<CardFooter>
-						<Button render={<Link to={'/tasks/create'} />}>Create task</Button>
+						<Button nativeButton={false} render={<Link to={'/tasks/create'} />}>Create task</Button>
 					</CardFooter>
 				</>
 			) : isLoading ? (

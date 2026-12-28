@@ -79,7 +79,7 @@ export const Project = (p: ProjectType) => {
 								))}
 					</AvatarGroup>
 					{/*@ts-ignore*/}
-					<Button render={<Link to={`/projects/${p.id}`} />}>Open project</Button>
+					<Button nativeButton={false} render={<Link to={`/projects/${p.id}`} />}>Open project</Button>
 				</div>
 			</CardFooter>
 		</Card>

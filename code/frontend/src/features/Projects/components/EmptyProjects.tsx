@@ -13,7 +13,7 @@ export const EmptyProjects = () => {
 			}
 			Icon={FolderCog}
 		>
-			<Button render={<Link to={"/projects/create"}/>}>Create Project</Button>
+			<Button nativeButton={false} render={<Link to={"/projects/create"}/>}>Create Project</Button>
 			<JoinProject />
 		</EmptyPlaceholder>
 	)

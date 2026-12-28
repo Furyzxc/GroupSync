@@ -7,9 +7,11 @@ import {
 } from '../../../components/ui/card.tsx'
 import { useDashboardQuery } from '../../Homepage'
 import { TaskForm } from './TaskForm.tsx'
+import { useEditTaskMutation } from '../api/api.ts'
 
 export const TaskEditing = () => {
 	const { data, isLoading } = useDashboardQuery()
+	const { mutate, isPending } = useEditTaskMutation()
 	const { id } = useParams({ from: '/_authenticated/tasks/$id' })
 
 	if (!isLoading && !data?.data) return <Navigate to={'/tasks/create'} />
@@ -22,7 +24,7 @@ export const TaskEditing = () => {
 				<CardTitle>Edit your task</CardTitle>
 				<CardDescription>Edit the task below</CardDescription>
 			</CardHeader>
-			<TaskForm submit={() => ({})} isLoading={false} projects={data?.data.projects || []} {...task} />
+			<TaskForm submit={mutate} isLoading={isPending} mode={"edit"} projects={data?.data.projects || []} {...task} />
 		</Card>
 	)
 }
