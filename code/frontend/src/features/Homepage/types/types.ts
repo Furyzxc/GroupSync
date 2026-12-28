@@ -38,7 +38,9 @@ export interface MeetingType {
 export interface DeadlineType {
 	id: string
 	name: string
-	time: string
+	deadline: string
+	project_id: string
+	task_difficulty: number
 }
 
 

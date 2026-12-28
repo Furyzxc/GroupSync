@@ -17,17 +17,23 @@ const mocks = vi.hoisted(() => ({
 	useNavigate: vi.fn(),
 }))
 
-vi.mock('@tanstack/react-query', () => ({
-	...vi.importActual('@tanstack/react-query'),
-	useMutation: mocks.useMutation,
-	useQueryClient: mocks.useQueryClient,
-}))
+vi.mock(import("@tanstack/react-query"), async (importOriginal) => {
+	const actual = await importOriginal()
+	return {
+		...actual,
+		useMutation: mocks.useMutation,
+		useQueryClient: mocks.useQueryClient,
+	}
+})
 
 vi.mock('@tanstack/react-router', () => ({
+	...vi.importActual('@tanstack/react-router'),
 	useSearch: mocks.useSearch,
 	useNavigate: mocks.useNavigate,
 }))
 
+vi.mock('@/shared/api/api.ts', () => ({
+	...vi.importActual('@/shared/api/api.ts')}))
 describe('LoginForm', async () => {
 	const mutate = vi.fn()
 	const { useMutation, useSearch, useNavigate } = mocks

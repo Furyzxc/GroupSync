@@ -1,11 +1,12 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { renderHook, waitFor } from '@testing-library/react'
-import nock from 'nock'
-import { type ReactNode } from 'react'
-import { afterEach, describe, expect, it } from 'vitest'
-import { BASE_URLS, ENDPOINTS } from '@/shared/constants/api.ts'
-import { SAMPLE_DASHBOARD_RESPONSE } from '../constants/api.ts'
-import { useDashboardQuery } from './api.ts'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { act, renderHook, waitFor } from '@testing-library/react'
+import nock from 'nock';
+import { type ReactNode } from 'react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { BASE_URLS, ENDPOINTS } from '@/shared/constants/api.ts';
+import { SAMPLE_DASHBOARD_RESPONSE } from '../constants/api.ts';
+import { useDashboardQuery } from './api.ts';
+
 
 interface Props {
 	children: ReactNode
@@ -30,7 +31,7 @@ nock(BASE_URLS.HTTPS)
 afterEach(() => nock.cleanAll())
 
 describe('useDashboardQuery', async () => {
-	const { result } = renderHook(() => useDashboardQuery(), { wrapper })
+	const { result } = await act(() => renderHook(() => useDashboardQuery(), { wrapper }))
 
 	it('Request is successful and loads correct data', async () => {
 		await waitFor(() => expect(result.current.isSuccess).toBe(true))

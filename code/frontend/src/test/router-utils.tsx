@@ -1,12 +1,6 @@
-import {
-	createMemoryHistory,
-	createRootRoute,
-	createRouter,
-	Outlet,
-	RouterProvider,
-} from '@tanstack/react-router'
+import { createMemoryHistory, createRootRoute, createRouter, Outlet, RouterProvider } from '@tanstack/react-router';
 import { render, type RenderOptions } from '@testing-library/react'
-import React from 'react'
+
 
 // Create a root route for testing
 export const rootRoute = createRootRoute({
@@ -17,22 +11,15 @@ export const rootRoute = createRootRoute({
 export function createTestRouter(routes: any[], initialLocation = '/') {
 	const routeTree = rootRoute.addChildren(routes)
 
+
+
+
 	return createRouter({
 		routeTree,
 		history: createMemoryHistory({
 			initialEntries: [initialLocation],
 		}),
 	})
-}
-
-// Wrapper component for testing
-interface RouterWrapperProps {
-	children: React.ReactNode
-	router: any
-}
-
-function RouterWrapper({ router }: RouterWrapperProps) {
-	return <RouterProvider router={router} />
 }
 
 // Custom render function with router
@@ -42,14 +29,11 @@ interface RenderWithRouterOptions extends Omit<RenderOptions, 'wrapper'> {
 	routes?: any[]
 }
 
-export function renderWithRouter(
-	ui: React.ReactElement,
-	{
+export function renderWithRouter({
 		router,
 		initialLocation = '/',
 		routes = [],
-		...renderOptions
-	}: RenderWithRouterOptions = {}
+	}: RenderWithRouterOptions = {},
 ) {
 	if (!router && routes.length > 0) {
 		router = createTestRouter(routes, initialLocation)
@@ -57,16 +41,9 @@ export function renderWithRouter(
 
 	if (!router) {
 		throw new Error(
-			'Router is required. Provide either a router or routes array.'
+			'Router is required. Provide either a router or routes array.',
 		)
 	}
 
-	function Wrapper({ children }: { children: React.ReactNode }) {
-		return <RouterWrapper router={router}>{children}</RouterWrapper>
-	}
-
-	return {
-		...render(ui, { wrapper: Wrapper, ...renderOptions }),
-		router,
-	}
+	return render(<RouterProvider router={router} />)
 }

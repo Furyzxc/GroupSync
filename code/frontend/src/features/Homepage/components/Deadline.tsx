@@ -1,13 +1,20 @@
 import { differenceInCalendarDays, format } from 'date-fns';
 import { Badge } from '../../../components/ui/badge.tsx'
 import type { DeadlineType } from '../types/types.ts'
+import { DIFFICULTIES } from '../../TaskManagement'
+import { Link } from '@tanstack/react-router'
 
 
 export const Deadline = (d: DeadlineType) => {
-	const diff = differenceInCalendarDays(d.time, new Date())
+	const diff = differenceInCalendarDays(d.deadline, new Date())
 
 	return <div className={"flex flex-row justify-between items-center"}>
-		<div>{d.name}</div>
+		{/*@ts-ignore*/}
+		<Link to={`/projects/${d.project_id}/tasks/${d.id}`}>{d.name}</Link>
+		<div className={"flex flex-row gap-1"}>
+			<Badge>
+      {DIFFICULTIES[d.task_difficulty - 1]}
+			</Badge>
 		<Badge
 			className={"font-semibold"}
 			variant={
@@ -21,7 +28,8 @@ export const Deadline = (d: DeadlineType) => {
 			{
 				diff == 0
 					? 'Today'
-					: diff <= 2 ? `${diff} days left` :  format(d.time, 'dd MMM')}
+					: diff <= 2 ? `${diff} days left` :  format(d.deadline, 'dd MMM')}
 		</Badge>
+		</div>
 	</div>
 }

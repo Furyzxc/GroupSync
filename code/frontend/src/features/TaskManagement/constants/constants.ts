@@ -1,4 +1,4 @@
-export const difficulties = [
+export const DIFFICULTIES = [
 	'Effortless',
 	'Very easy',
 	'Easy',

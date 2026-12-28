@@ -1,9 +1,21 @@
 import axios from 'axios'
 import { BASE_URLS, ENDPOINTS } from '@/shared/constants/api.ts'
+import { QueryClient } from '@tanstack/react-query'
 
 export const api = axios.create({
 	baseURL: BASE_URLS.HTTPS,
 	withCredentials: true,
+})
+
+export const queryClient = new QueryClient({
+	defaultOptions: {
+		queries: {
+			staleTime: Infinity,
+			refetchOnReconnect: false,
+			refetchOnMount: false,
+			refetchOnWindowFocus: false,
+		},
+	},
 })
 
 let isRefreshing = false

@@ -17,7 +17,7 @@ export const InfoCard = ({ title, stat, Icon, type, isLoading }: Props) => {
 		<Card className='w-full p-6 gap-0 flex flex-row justify-between items-center'>
 			<div>
 				<div className={'text-slate-500 text-xs'}>{title}</div>
-				{isLoading ? <Skeleton className="h-2 w-2"/> : <div className={'text-2xl'}>{stat}</div>}
+				{isLoading ? <span><Skeleton className="h-8 -w-2"/></span> : <div role={"stat"} className={'text-2xl'}>{stat}</div>}
 			</div>
 			<Button variant={type} size={'xl'}>
 				<Icon className={'xl'} />

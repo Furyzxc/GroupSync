@@ -13,7 +13,7 @@ import { Slider } from '../../../components/ui/slider.tsx';
 import { Textarea } from '../../../components/ui/textarea.tsx';
 import type { ProjectType, TaskType } from '../../Homepage';
 import type { CreateTaskRequestData } from '../api/api.ts';
-import { DEFAULT_DIFFICULTY, difficulties } from '../constants/constants.ts';
+import { DEFAULT_DIFFICULTY, DIFFICULTIES } from '../constants/constants.ts';
 import { formSchema } from '../schemas/formSchema.ts';
 import { getDate } from '../lib/getDate.ts'
 
@@ -36,7 +36,7 @@ export const TaskForm = (p: Props) => {
 	const [selected, setSelected] = useState<string | null>(p.project_id || null)
 	const projects = useMemo(() => toLabelValue(p.projects), [p.projects])
 	const [difficulty, setDifficulty] = useState(
-		difficulties[p.difficulty ? p.difficulty - 1 : DEFAULT_DIFFICULTY]
+		DIFFICULTIES[p.difficulty ? p.difficulty - 1 : DEFAULT_DIFFICULTY]
 	)
 
 	const defaultValues = useMemo(() => ({
@@ -237,7 +237,7 @@ export const TaskForm = (p: Props) => {
 											onValueChange={(value: number) => {
 												field.handleChange(value)
 												// @ts-ignore
-												setDifficulty(difficulties[value - 1])
+												setDifficulty(DIFFICULTIES[value - 1])
 											}}
 											min={1}
 											max={10}
