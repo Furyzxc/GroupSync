@@ -327,6 +327,7 @@ export const TaskForm = (p: Props) => {
 				>
 					{checked || open ? 'Close' : 'More options'}
 				</Button>
+				{p.mode == "edit" ? <Button variant={"destructive"} className={"w-full"}>Delete task</Button> : ""}
 			</CardFooter>
 		</>
 	)
