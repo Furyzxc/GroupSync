@@ -1,5 +1,6 @@
-import type { TaskType } from '../../Homepage'
-import { TaskListCard } from './TaskListCard.tsx'
+import type { TaskType } from '../../Homepage';
+import { TaskListCard } from './TaskListCard.tsx';
+
 
 interface Props {
 	tasks: TaskType[]
@@ -21,20 +22,18 @@ export const Tasks = ({ tasks, isLoading }: Props) => {
 				tasks={activeTasks}
 				title={'Personal task checklist'}
 				isLoading={isLoading}
-				description={
-					tasks?.length ? `${rem} out of ${tasks.length} remaining` : ''
-				}
+				description={tasks?.length ? `${rem} remaining` : ''}
 			/>
-			<TaskListCard
-				tasks={completedTasks}
-				title={'Completed tasks'}
-				isLoading={isLoading}
-				description={
-					completedTasks.length
-						? completedTasks.length + ' tasks completed'
-						: ''
-				}
-			/>
+			{completedTasks.length ? (
+				<TaskListCard
+					tasks={completedTasks}
+					title={'Completed tasks'}
+					isLoading={isLoading}
+					description={completedTasks.length + ' tasks completed'}
+				/>
+			) : (
+				''
+			)}
 		</div>
 	)
 }

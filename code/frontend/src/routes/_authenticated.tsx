@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
-import { SidebarProvider } from '../components/ui/sidebar.tsx';
+import { SidebarProvider, SidebarTrigger } from '../components/ui/sidebar.tsx'
 import { AppSidebar } from '../features/AppSideBar/AppSidebar.tsx';
 
 
@@ -19,7 +19,7 @@ export const Route = createFileRoute('/_authenticated')({
 		return <SidebarProvider>
 			<AppSidebar />
 			<main className='w-full'>
-				{/*<SidebarTrigger />*/}
+				<SidebarTrigger className={"fixed"} />
 				<Outlet />
 			</main>
 		</SidebarProvider>

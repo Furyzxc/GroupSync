@@ -18,7 +18,7 @@ export const ProjectsPage = () => {
 					<div className={'flex flex-row justify-between'}>
 						<div>
 							<div className={'text-lg font-semibold'}>My Projects</div>
-							<div className={'text-slate-500 text-sm'}>
+							<div className={'text-slate-500 text-sm hidden md:block'}>
 								Manage your active DCU module projects and track team
 								completion.
 							</div>

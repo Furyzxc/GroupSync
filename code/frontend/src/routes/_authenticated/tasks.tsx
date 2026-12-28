@@ -1,13 +1,7 @@
-import { createFileRoute, Outlet } from '@tanstack/react-router'
-import { Navbar } from '../../features/Navbar/Navbar.tsx'
+import { createFileRoute } from '@tanstack/react-router';
+import { TasksPage } from '../../features/TaskManagement'
+
 
 export const Route = createFileRoute('/_authenticated/tasks')({
-  component: RouteComponent,
+  component: TasksPage,
 })
-
-function RouteComponent() {
-  return <div>
-		<Navbar>Task Management</Navbar>
-		<Outlet />
-	</div>
-}

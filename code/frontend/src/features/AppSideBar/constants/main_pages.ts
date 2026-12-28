@@ -31,7 +31,7 @@ export const MAIN_PAGES: Item[] = [
 	},
 	{
 		name: 'My Tasks',
-		path: '/tasks',
+		path: '/tasks/create',
 		Icon: SquareCheck,
 	},
 	{

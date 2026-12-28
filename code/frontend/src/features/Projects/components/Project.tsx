@@ -26,7 +26,7 @@ import { Link } from '@tanstack/react-router'
 
 export const Project = (p: ProjectType) => {
 	const days = p.deadline && differenceInCalendarDays(p.deadline, new Date())
-	const formattedDate = p.deadline && format(p.deadline, 'dd MMM Y')
+	const formattedDate = p.deadline && format(p.deadline, 'dd MMM y')
 
 	const isSubmitted = p.progress * 100 == 100
 	const isLate = !isSubmitted && typeof days == "number" &&	days <= 0

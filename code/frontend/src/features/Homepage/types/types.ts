@@ -3,11 +3,14 @@ export interface TaskType {
 	name:string
 	project_id: string | null
 	project_name:string | null
-	deadline:string
-	completed:true
+	deadline: string
+	completed: true
+	description: string
+	members: MemberType[] | null
+	difficulty: number | null
 }
 
-interface MemberType {
+export interface MemberType {
 	id: string
 	name: string
 }

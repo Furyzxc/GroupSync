@@ -11,6 +11,8 @@ import {
 	FieldLabel,
 } from '../../../components/ui/field.tsx'
 import type { TaskType } from '../../Homepage'
+import { Button } from '../../../components/ui/button.tsx'
+import { Link } from '@tanstack/react-router'
 
 export const Task = ({
 	name,
@@ -66,6 +68,8 @@ export const Task = ({
 						''
 					)}
 				</div>
+				{/*@ts-ignore*/}
+				<Button variant={"secondary"} render={<Link to={`/tasks/${id}`} />}>Edit</Button>
 			</Field>
 		</FieldGroup>
 	)

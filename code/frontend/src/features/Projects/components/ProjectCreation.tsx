@@ -53,7 +53,6 @@ export const ProjectCreation = () => {
 							</div>
 							{open && (
 								<>
-									{' '}
 									<div className='grid gap-2'>
 										<div className='flex items-center'>
 											<Label htmlFor='task-description'>Description</Label>
@@ -81,7 +80,6 @@ export const ProjectCreation = () => {
 									</div>
 									{items.length ? (
 										<>
-											{' '}
 											<div className='grid gap-2'>
 												<div className='flex items-center'>
 													<Label htmlFor='task-description'>Project</Label>

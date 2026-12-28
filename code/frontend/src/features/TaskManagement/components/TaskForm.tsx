@@ -1,17 +1,21 @@
+import { useForm } from '@tanstack/react-form';
+import { format } from 'date-fns';
 import { useMemo, useState } from 'react';
 import { Button } from '../../../components/ui/button.tsx';
 import { CardContent, CardFooter } from '../../../components/ui/card.tsx';
 import { Checkbox } from '../../../components/ui/checkbox.tsx';
+import { Combobox, ComboboxChip, ComboboxChips, ComboboxChipsInput, ComboboxContent, ComboboxEmpty, ComboboxItem, ComboboxList, ComboboxValue } from '../../../components/ui/combobox.tsx';
 import { Field, FieldLabel } from '../../../components/ui/field.tsx';
 import { Input } from '../../../components/ui/input.tsx';
 import { Label } from '../../../components/ui/label.tsx';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '../../../components/ui/select.tsx';
+import { Slider } from '../../../components/ui/slider.tsx';
 import { Textarea } from '../../../components/ui/textarea.tsx';
-import type { ProjectType, TaskType } from '../../Homepage'
-import { DifficultyField } from './DifficultyField.tsx';
+import type { ProjectType, TaskType } from '../../Homepage';
+import { DEFAULT_DIFFICULTY, difficulties } from '../constants/constants.ts'
+import { formSchema } from '../schemas/formSchema.ts'
 
-
-interface Props extends Partial<TaskType>{
+interface Props extends Partial<TaskType> {
 	projects: ProjectType[]
 }
 
@@ -24,10 +28,41 @@ export const TaskForm = (p: Props) => {
 	const [checked, setChecked] = useState<boolean>(!!p.project_id)
 	const [selected, setSelected] = useState<string | null>(p.project_id || null)
 	const projects = useMemo(() => toLabelValue(p.projects), [p.projects])
+	const [difficulty, setDifficulty] = useState(
+		difficulties[p.difficulty ? p.difficulty - 1 : DEFAULT_DIFFICULTY]
+	)
+
+	const form = useForm({
+		defaultValues: {
+			name: p.name || '',
+			description: p.description || null,
+			time: p.deadline ? format(p.deadline, 'HH:m:s') : null,
+			date: p.deadline
+				? format(p.deadline, 'yyyy-MM-dd')
+				: null,
+			project_id: selected,
+			members: p.members ? p.members : null,
+			difficulty: p.difficulty || null,
+		},
+		onSubmit: (values) => {
+			console.log(values)
+		},
+		validators: {
+			onSubmit: formSchema
+		}
+	})
+	console.log(p.projects)
+
 	return (
 		<>
 			<CardContent>
-				<form id={'task-creation-form'}>
+				<form
+					id={'task-creation-form'}
+					onSubmit={(e) => {
+						e.preventDefault()
+						form.handleSubmit().then()
+					}}
+				>
 					<div className='flex flex-col gap-5'>
 						{projects.length ? (
 							<Field orientation='horizontal'>
@@ -49,41 +84,56 @@ export const TaskForm = (p: Props) => {
 						)}
 						<div className='grid gap-2'>
 							<Label htmlFor='task-name'>Name</Label>
-
-							<Input
-								id='task-name'
-								type='text'
-								placeholder='Enter the task'
-								required
-							/>
+							<form.Field name={'name'}>
+								{(field) => (
+									<Input
+										value={field.state.value}
+										onChange={(e) => field.handleChange(e.target.value)}
+										id='task-name'
+										type='text'
+										placeholder='Enter the task'
+										required
+									/>
+								)}
+							</form.Field>
 						</div>
 						{checked && projects.length ? (
 							<div className='grid gap-2'>
 								<div className='flex items-center'>
-									<Label htmlFor='task-description'>Project</Label>
+									<Label htmlFor='task-project'>Project</Label>
 								</div>
-								<Select
-									items={projects}
-									value={selected}
-									onValueChange={(v) => setSelected(v)}
-								>
-									<SelectTrigger className='w-full max-w-48'>
-										<SelectValue placeholder='Select a project' />
-									</SelectTrigger>
-									<SelectContent>
-										<SelectGroup>
-											<SelectLabel>Active Projects</SelectLabel>
-											{projects.map((item) => (
-												<SelectItem
-													key={`task-select-${item.value}`}
-													value={item.value}
-												>
-													{item.label}
-												</SelectItem>
-											))}
-										</SelectGroup>
-									</SelectContent>
-								</Select>
+
+								<form.Field name={'project_id'}>
+									{(field) => (
+										<Select
+											id={'task-project'}
+											items={projects}
+											value={field.state.value}
+											onValueChange={(v) => {
+												setSelected(v)
+												field.handleChange(v)
+											}}
+										>
+											<SelectTrigger className='w-full max-w-48'>
+												<SelectValue placeholder='Select a project' />
+											</SelectTrigger>
+											<SelectContent>
+												<SelectGroup>
+													<SelectLabel>Active Projects</SelectLabel>
+													<SelectItem value={null}>Select project</SelectItem>
+													{projects.map((item) => (
+														<SelectItem
+															key={`task-select-${item.value}`}
+															value={item.value}
+														>
+															{item.label}
+														</SelectItem>
+													))}
+												</SelectGroup>
+											</SelectContent>
+										</Select>
+									)}
+								</form.Field>
 							</div>
 						) : (
 							''
@@ -92,32 +142,106 @@ export const TaskForm = (p: Props) => {
 							<>
 								<div className='grid gap-2'>
 									<div className='flex items-center'>
-										<Label htmlFor='task-description'>Deadline date</Label>
+										<Label htmlFor='task-deadline-date'>Deadline date</Label>
 									</div>
-									<Input id='task-deadline' type='date' required={checked} />
+									<form.Field name={'date'}>
+										{(field) => (
+											<Input
+												id='task-deadline-date'
+												type='date'
+												required={checked}
+												value={field.state.value || format(new Date(), 'yyyy-MM-dd')}
+												onChange={(e) =>
+													field.handleChange(
+														format(new Date(e.target.value), 'yyyy-MM-dd')
+													)
+												}
+											/>
+										)}
+									</form.Field>
 								</div>
 								<div className='grid gap-2'>
-									<Label htmlFor='time-to'>Deadline time</Label>
-									<Input
-										id='time-to'
-										type='time'
-										step='1'
-										required={checked}
-										defaultValue='23:59:59'
-										className='appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none'
-									/>
+									<Label htmlFor='deadline-time'>Deadline time</Label>
+									<form.Field name={'time'}>
+										{(field) => (
+											<Input
+												id='deadline-time'
+												value={field.state.value || "23:59:59"}
+												onChange={(e) => field.handleChange(e.target.value)}
+												type='time'
+												step='1'
+												required={checked}
+												className='appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none'
+											/>
+										)}
+									</form.Field>
 								</div>
 							</>
 						) : (
 							''
 						)}
-						{checked ? <DifficultyField /> : ''}
+						{checked ? (
+							<form.Field name={'difficulty'}>
+								{(field) => (
+									<div className='grid w-full gap-3'>
+										<Label htmlFor='difficulty-slider'>{difficulty}</Label>
+										<Slider
+											id='difficulty-slider'
+											value={field.state.value || DEFAULT_DIFFICULTY}
+											onValueChange={(value: number) => {
+												field.handleChange(value)
+												// @ts-ignore
+												setDifficulty(difficulties[value - 1])
+											}}
+											min={1}
+											max={10}
+											step={1}
+										/>
+									</div>
+								)}
+							</form.Field>
+						) : (
+							''
+						)}
 						{selected && checked ? (
 							<div className='grid gap-2'>
 								<div className='flex items-center'>
 									<Label htmlFor='task-members'>Assignees</Label>
 								</div>
-								<Input id='task-members' placeholder={'Choose people who will do the task'} />
+								<form.Field name={'members'}>
+									{(field) => (
+										<Combobox
+											multiple
+											autoHighlight
+											value={field.state.value || []}
+											onValueChange={value => field.handleChange(value)}
+											items={p.projects[0].members.map((member) => member.name)}
+										>
+											<ComboboxChips className='w-full max-w-xs'>
+												<ComboboxValue>
+													{(values) => (
+														<>
+															{values.map((value: string) => (
+																<ComboboxChip key={value}>{value}</ComboboxChip>
+															))}
+															<ComboboxChipsInput />
+														</>
+													)}
+												</ComboboxValue>
+											</ComboboxChips>
+											<ComboboxContent>
+												<ComboboxEmpty>No items found.</ComboboxEmpty>
+												<ComboboxList>
+													{(item) => (
+														<ComboboxItem key={item} value={item}>
+															{item}
+														</ComboboxItem>
+													)}
+												</ComboboxList>
+											</ComboboxContent>
+										</Combobox>
+									)}
+								</form.Field>
 							</div>
 						) : (
 							''
@@ -128,10 +252,16 @@ export const TaskForm = (p: Props) => {
 									<div className='flex items-center'>
 										<Label htmlFor='task-description'>Description</Label>
 									</div>
-									<Textarea
-										id='task-description'
-										placeholder={'Enter the description'}
-									/>
+									<form.Field name={'description'}>
+										{(field) => (
+											<Textarea
+												value={field.state.value || ""}
+												onChange={(e) => field.handleChange(e.target.value)}
+												id='task-description'
+												placeholder={'Enter the description'}
+											/>
+										)}
+									</form.Field>
 								</div>
 							</>
 						) : (
@@ -142,7 +272,7 @@ export const TaskForm = (p: Props) => {
 			</CardContent>
 			<CardFooter className='flex-col gap-2'>
 				<Button form={'task-creation-form'} type='submit' className='w-full'>
-					Add new task
+					{p.name ? "Save changes" : "Add new task"}
 				</Button>
 				<Button
 					onClick={() => setOpen(!open)}

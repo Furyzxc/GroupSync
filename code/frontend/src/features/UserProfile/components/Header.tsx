@@ -34,7 +34,7 @@ export const Header = ({
 	return (
 		<Card className='w-full flex justify-between flex-row p-6 items-center'>
 			<div className='flex gap-6'>
-				<UserAvatar name={name} id={id} />
+				<UserAvatar name={name} id={id}/>
 				<div>
 					<div className={'flex items-center gap-1'}>
 						<span className={'text-2xl'}>{name}</span>

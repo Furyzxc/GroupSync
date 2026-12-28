@@ -1,6 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { TaskCreation } from '../../../features/TaskManagement/components/TaskCreation.tsx'
+import { createFileRoute } from '@tanstack/react-router';
+import { TaskEditing } from '../../../features/TaskManagement'
+
 
 export const Route = createFileRoute('/_authenticated/tasks/$id')({
-	component: TaskCreation,
+	component: TaskEditing,
 })
