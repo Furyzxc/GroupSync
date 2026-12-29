@@ -1,6 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { TimetablePage } from '../../features/Timetable'
+import { createFileRoute } from '@tanstack/react-router';
+import { TimetablePage, timetableSearchSchema } from '../../features/Timetable'
+
 
 export const Route = createFileRoute('/_authenticated/timetable')({
-  component: TimetablePage,
+	validateSearch: (search) => timetableSearchSchema.parse(search),
+	component: TimetablePage,
 })

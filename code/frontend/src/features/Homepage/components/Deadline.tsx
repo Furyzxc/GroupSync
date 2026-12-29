@@ -28,7 +28,7 @@ export const Deadline = (d: DeadlineType) => {
 			{
 				diff == 0
 					? 'Today'
-					: diff <= 2 ? `${diff} days left` :  format(d.deadline, 'dd MMM')}
+					: diff <= 2 && diff > 0 ? `${diff} days left` :  format(d.deadline, 'dd MMM')}
 		</Badge>
 		</div>
 	</div>

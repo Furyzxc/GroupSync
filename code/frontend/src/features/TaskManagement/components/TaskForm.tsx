@@ -53,7 +53,7 @@ export const TaskForm = (p: Props) => {
 		defaultValues,
 		onSubmit: (values) => {
 			if (p.mode === 'edit') {
-				const changes = {}
+				const changes: Partial<typeof defaultValues> = {}
 				Object.entries(defaultValues).forEach(function([key, val]){
 					// @ts-ignore
 					if (values.value[key] !== val) {
@@ -62,27 +62,24 @@ export const TaskForm = (p: Props) => {
 					}
 				})
 
-				if (changes.hasOwnProperty('time') && changes.hasOwnProperty("date")){
-					// @ts-ignore
+				if (changes.date && changes.time){
+
 					const {date, time, ...rest} = changes
 					const deadline = getDate(date, time)
 
 					p.submit({deadline, ...rest})
-				} else if (changes.hasOwnProperty("date")){
-					// @ts-ignore
+				} else if (changes.date){
 					const {date, ...rest} = changes
 					const deadline = getDate(date, defaultValues.time)
 
 					p.submit({deadline, ...rest})
-				} else if (changes.hasOwnProperty("time")){
+				} else if (changes.time){
 					if (defaultValues.date !== null) {
-						// @ts-ignore
 						const {time, ...rest} = changes
 						const deadline = getDate(defaultValues.date, time)
 						p.submit({deadline, ...rest})
 					}
  				} else if (Object.keys(changes).length > 0) {
-					console.log(changes)
 					p.submit(changes)
 				}
 				}
@@ -113,13 +110,13 @@ export const TaskForm = (p: Props) => {
 						{projects.length ? (
 							<Field orientation='horizontal'>
 								<Checkbox
-									id='finder-pref-9k2-hard-disks-ljj-checkbox'
-									name='finder-pref-9k2-hard-disks-ljj-checkbox'
+									id='project-task-checkbox'
+									name='project-task-checkbox'
 									checked={checked}
 									onCheckedChange={setChecked}
 								/>
 								<FieldLabel
-									htmlFor='finder-pref-9k2-hard-disks-ljj-checkbox'
+									htmlFor='project-task-checkbox'
 									className='font-normal'
 								>
 									Project task

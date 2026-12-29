@@ -3,25 +3,35 @@ import { api } from '../../../shared/api/api.ts'
 import { ENDPOINTS } from '../../../shared/constants/api.ts'
 import { QUERY_KEYS } from '../../../shared/api/queryKeys.ts'
 
-export type EventType = {
+export type ViewType = "day" | "week" | "month"
+
+export type EventType = "college" | "personal" | "meeting"
+
+export interface IEvent {
 	startTime: string
-	endTime: string
+	duration: number
 	id: string
 	name: string
-	type: "college" | "personal" | "meeting"
+	type: EventType
 	description: string | null
 	location: string | null
+	building_name: string | null
 }
 
 interface ResponseType {
-	data: EventType[]
+	data: IEvent[]
 	resultCode: number
 }
 
-export const useGetTimetableQuery = () =>
+interface QueryParams {
+	date: Date,
+	view: ViewType
+}
+
+export const useGetTimetableQuery = (params: QueryParams) =>
 	useQuery({
 		queryFn: async () => {
-			const res = await api.get<ResponseType>(ENDPOINTS.TIMETABLE.GET)
+			const res = await api.get<ResponseType>(ENDPOINTS.TIMETABLE.GET, {params})
 			return res.data
 		},
 		queryKey: [QUERY_KEYS.TIMETABLE],

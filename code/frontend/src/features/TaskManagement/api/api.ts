@@ -28,10 +28,6 @@ export const useCreateTaskMutation = () => {
 		},
 		onSuccess: async (data) => {
 			client.setQueryData([QUERY_KEYS.DASHBOARD], (oldData: DashboardType) => {
-				console.log({
-					...oldData,
-					data: { ...oldData.data, tasks: [...oldData.data.tasks, data] },
-				})
 				return {
 					...oldData,
 					data: { ...oldData.data, tasks: [...oldData.data.tasks, data.data] },
