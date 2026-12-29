@@ -26,4 +26,7 @@ export const ENDPOINTS = {
 		CREATE: '/tasks/create',
 		EDIT: '/tasks/edit',
 	},
+	TIMETABLE: {
+		GET: "/timetable"
+	}
 }

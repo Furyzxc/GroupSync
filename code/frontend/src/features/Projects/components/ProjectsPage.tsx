@@ -3,7 +3,7 @@ import { PlusIcon } from 'lucide-react'
 import { Button } from '../../../components/ui/button.tsx'
 import { Container } from '../../../components/ui/container.tsx'
 import { useDashboardQuery } from '../../Homepage'
-import { Navbar } from '../../Navbar/Navbar.tsx'
+import { GeneralHeader } from '../../GeneralHeader'
 import { JoinProject } from './JoinProject.tsx'
 import { Projects } from './Projects.tsx'
 
@@ -12,7 +12,7 @@ export const ProjectsPage = () => {
 
 	return (
 		<div>
-			<Navbar>My Projects</Navbar>
+			<GeneralHeader>My Projects</GeneralHeader>
 			<Container>
 				<div className={'flex flex-col gap-6'}>
 					<div className={'flex flex-row justify-between'}>

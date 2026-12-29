@@ -7,7 +7,7 @@ interface Props {
 	children: ReactNode
 }
 
-export const Navbar = ({ children }: Props) => {
+export const GeneralHeader = ({ children }: Props) => {
 	return (
 		<div
 			className={

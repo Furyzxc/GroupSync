@@ -1,7 +1,7 @@
 import { Navigate } from '@tanstack/react-router'
 import { Container } from '../../../components/ui/container.tsx';
 import { useAuth } from '../../../shared/hooks/useAuth.ts';
-import { Navbar } from '../../Navbar/Navbar.tsx';
+import { GeneralHeader } from '../../GeneralHeader'
 import { useStatsQuery } from '../api/api.ts';
 import { Header } from './Header.tsx';
 import { UserCard } from './UserCard.tsx';
@@ -16,7 +16,7 @@ export const UserProfile = () => {
 
 	return (
 		<div className={'w-full'}>
-			<Navbar>User profile</Navbar>
+			<GeneralHeader>User profile</GeneralHeader>
 			<Container>
 				<Header {...user} logout={logout} />
 				<div className={'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'}>

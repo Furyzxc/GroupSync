@@ -1,9 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { TimetablePage } from '../../features/Timetable'
 
 export const Route = createFileRoute('/_authenticated/timetable')({
-  component: RouteComponent,
+  component: TimetablePage,
 })
-
-function RouteComponent() {
-  return <div>Hello "/_authenticated/timetable"!</div>
-}

@@ -5,7 +5,7 @@ import { Input } from '../../../components/ui/input.tsx';
 import { Label } from '../../../components/ui/label.tsx';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '../../../components/ui/select.tsx';
 import { Textarea } from '../../../components/ui/textarea.tsx';
-import { Navbar } from '../../Navbar/Navbar.tsx'
+import { GeneralHeader } from '../../GeneralHeader'
 import { Container } from '../../../components/ui/container.tsx'
 
 
@@ -19,7 +19,7 @@ export const ProjectCreation = () => {
 	const [open, setOpen] = useState(false);
 	return (
 		<div>
-			<Navbar>My Projects</Navbar>
+			<GeneralHeader>My Projects</GeneralHeader>
 		<Container>
 			<Card className='w-full max-w-sm'>
 				<CardHeader>

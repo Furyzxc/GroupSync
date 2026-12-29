@@ -1,7 +1,7 @@
 import { CalendarClock, FolderOpen, NotepadText } from 'lucide-react'
 import { Container } from '../../../components/ui/container.tsx'
 import { useAuth } from '../../../shared/hooks/useAuth.ts'
-import { Navbar } from '../../Navbar/Navbar.tsx'
+import { GeneralHeader } from '../../GeneralHeader'
 import { Projects } from '../../Projects'
 import { Tasks } from '../../TaskManagement/components/Tasks.tsx'
 import { useDashboardQuery } from '../api/api.ts'
@@ -15,7 +15,7 @@ export const Homepage = () => {
 	const { isLoading, data } = useDashboardQuery()
 	return (
 		<div>
-			<Navbar>Home</Navbar>
+			<GeneralHeader>Home</GeneralHeader>
 			<Container>
 				<Header hasGroup={data?.data.projects.length != 0} name={user?.name} />
 				<div className={'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'}>
