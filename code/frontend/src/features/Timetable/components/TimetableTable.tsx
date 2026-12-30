@@ -35,12 +35,12 @@ export const TimetableTable = ({ events, startDate, view }: Props) => {
 			</TableHeader>
 			<TableBody>
 				{tableEvents.map((day) => (
-					<TableRow className='h-19'>
+					<TableRow key={"table-row" + Math.random()} className='h-19'>
 						<TableCell className={'text-slate-500 text-center'}>
 							{format(day[0][0].startTime, 'HH:00')}
 						</TableCell>
 						{day.map((e) => (
-							<TableCell>
+							<TableCell key={"table-cell" + Math.random()}>
 								{e.map((v) => (
 									<Event key={v.id} {...v} />
 								))}

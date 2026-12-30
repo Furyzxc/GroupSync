@@ -233,7 +233,6 @@ export const TaskForm = (p: Props) => {
 											value={field.state.value || DEFAULT_DIFFICULTY}
 											onValueChange={(value: number) => {
 												field.handleChange(value)
-												// @ts-ignore
 												setDifficulty(DIFFICULTIES[value - 1])
 											}}
 											min={1}

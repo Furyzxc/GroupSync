@@ -25,12 +25,13 @@ const generatePlaceholders = (startDate: Date, totalDays: number) => {
 				return [
 					{
 						name: null,
-						id: startTime + Math.random(),
+						id: startTime,
 						type: 'placeholder',
 						location: null,
 						description: null,
 						startTime,
 						duration: 60,
+						building_name: null
 					},
 				]
 			})

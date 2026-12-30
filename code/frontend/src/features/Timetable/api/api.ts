@@ -1,7 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
-import { api } from '../../../shared/api/api.ts'
-import { ENDPOINTS } from '../../../shared/constants/api.ts'
-import { QUERY_KEYS } from '../../../shared/api/queryKeys.ts'
+import { useQuery } from '@tanstack/react-query';
+import { api } from '../../../shared/api/api.ts';
+import { QUERY_KEYS } from '../../../shared/api/queryKeys.ts';
+import { ENDPOINTS } from '../../../shared/constants/api.ts';
+
 
 export type ViewType = "day" | "week" | "month"
 
@@ -28,13 +29,16 @@ interface QueryParams {
 	view: ViewType
 }
 
-export const useGetTimetableQuery = (params: QueryParams) =>
-	useQuery({
+export const useGetTimetableQuery = (params: QueryParams) => {
+	return useQuery({
 		queryFn: async () => {
-			const res = await api.get<ResponseType>(ENDPOINTS.TIMETABLE.GET, {params})
+			const res = await api.get<ResponseType>(ENDPOINTS.TIMETABLE.GET, {
+				params,
+			})
 			return res.data
 		},
-		queryKey: [QUERY_KEYS.TIMETABLE],
+		queryKey: [QUERY_KEYS.TIMETABLE, params],
 		retry: false,
-		structuralSharing: false
+		structuralSharing: false,
 	})
+}

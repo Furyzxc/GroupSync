@@ -5,5 +5,5 @@ interface Props {
 }
 
 export const Container = ({children}: Props) => (
-	<div className={"flex flex-col gap-6 p-6"}>{children}</div>
+	<div className={"flex flex-col gap-6 p-6 h-full"}>{children}</div>
 )

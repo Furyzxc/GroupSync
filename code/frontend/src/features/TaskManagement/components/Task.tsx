@@ -68,8 +68,8 @@ export const Task = ({
 						''
 					)}
 				</div>
-				{/*@ts-ignore*/}
-				<Button nativeButton={false} variant={"secondary"} render={<Link to={`/tasks/${id}`} />}>Edit</Button>
+
+				<Button nativeButton={false} variant={"secondary"} render={<Link to={`/tasks/$taskId`} params={{taskId: id}} />}>Edit</Button>
 			</Field>
 		</FieldGroup>
 	)

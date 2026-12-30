@@ -37,6 +37,7 @@ export const EventEditing = (e: TableEvent) => {
 					<form.Field name={'name'}>
 						{(field) => (
 							<Input
+								required
 								name={'event-name'}
 								id={'event-name'}
 								value={field.state.value}
@@ -65,6 +66,7 @@ export const EventEditing = (e: TableEvent) => {
 					<form.Field name={'date'}>
 						{(field) => (
 							<Input
+								required
 								type={'date'}
 								name={'event-date'}
 								id={'event-date'}
@@ -83,6 +85,7 @@ export const EventEditing = (e: TableEvent) => {
 					<form.Field name={'time'}>
 						{(field) => (
 							<Input
+								required
 								type={'time'}
 								name={'event-time'}
 								id={'event-time'}
@@ -97,6 +100,7 @@ export const EventEditing = (e: TableEvent) => {
 					<form.Field name={'duration'}>
 						{(field) => (
 							<Input
+								required
 								name={'event-duration'}
 								id={'event-duration'}
 								type={'number'}

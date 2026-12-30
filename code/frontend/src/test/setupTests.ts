@@ -11,7 +11,7 @@ const originalListener = listeners && listeners[0];
 // @ts-ignore
 window._virtualConsole.removeAllListeners('jsdomError');
 
-// Add a new listener to swallow JSDOM errors that orginate from clicks on anchor tags.
+// Add a new listener to swallow JSDOM errors that originate from clicks on anchor tags.
 // @ts-ignore
 window._virtualConsole.addListener('jsdomError', (error: Error) => {
 

@@ -12,11 +12,11 @@ import { useEditTaskMutation } from '../api/api.ts'
 export const TaskEditing = () => {
 	const { data, isLoading } = useDashboardQuery()
 	const { mutate, isPending } = useEditTaskMutation()
-	const { id } = useParams({ from: '/_authenticated/tasks/$id' })
+	const { taskId } = useParams({ from: '/_authenticated/tasks/$taskId' })
 
 	if (!isLoading && !data?.data) return <Navigate to={'/tasks/create'} />
 
-	const task = data?.data.tasks.find((t) => id == t.id)
+	const task = data?.data.tasks.find((t) => taskId == t.id)
 
 	return (
 		<Card className='w-full max-w-sm'>

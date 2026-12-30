@@ -17,12 +17,13 @@ import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedTasksRouteImport } from './routes/_authenticated/tasks'
 import { Route as AuthenticatedTimetableRouteImport } from './routes/_authenticated/timetable'
 import { Route as AuthenticatedProjectsIndexRouteImport } from './routes/_authenticated/projects/index'
+import { Route as AuthenticatedProjectsProjectIdRouteImport } from './routes/_authenticated/projects/$projectId'
 import { Route as AuthenticatedProjectsCreateRouteImport } from './routes/_authenticated/projects/create'
-import { Route as AuthenticatedTasksIdRouteImport } from './routes/_authenticated/tasks/$id'
+import { Route as AuthenticatedTasksTaskIdRouteImport } from './routes/_authenticated/tasks/$taskId'
 import { Route as AuthenticatedTasksCreateRouteImport } from './routes/_authenticated/tasks/create'
-import { Route as AuthenticatedProjectsIdTasksRouteImport } from './routes/_authenticated/projects/$id/tasks'
-import { Route as AuthenticatedProjectsIdTasksIndexRouteImport } from './routes/_authenticated/projects/$id/tasks/index'
-import { Route as AuthenticatedProjectsIdTasksIdRouteImport } from './routes/_authenticated/projects/$id/tasks/$id'
+import { Route as AuthenticatedProjectsProjectIdTasksRouteImport } from './routes/_authenticated/projects/$projectId/tasks'
+import { Route as AuthenticatedProjectsProjectIdTasksIndexRouteImport } from './routes/_authenticated/projects/$projectId/tasks/index'
+import { Route as AuthenticatedProjectsProjectIdTasksTaskIdRouteImport } from './routes/_authenticated/projects/$projectId/tasks/$taskId'
 
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
@@ -64,40 +65,47 @@ const AuthenticatedProjectsIndexRoute =
     path: '/projects/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedProjectsProjectIdRoute =
+  AuthenticatedProjectsProjectIdRouteImport.update({
+    id: '/projects/$projectId',
+    path: '/projects/$projectId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedProjectsCreateRoute =
   AuthenticatedProjectsCreateRouteImport.update({
     id: '/projects/create',
     path: '/projects/create',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
-const AuthenticatedTasksIdRoute = AuthenticatedTasksIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AuthenticatedTasksRoute,
-} as any)
+const AuthenticatedTasksTaskIdRoute =
+  AuthenticatedTasksTaskIdRouteImport.update({
+    id: '/$taskId',
+    path: '/$taskId',
+    getParentRoute: () => AuthenticatedTasksRoute,
+  } as any)
 const AuthenticatedTasksCreateRoute =
   AuthenticatedTasksCreateRouteImport.update({
     id: '/create',
     path: '/create',
     getParentRoute: () => AuthenticatedTasksRoute,
   } as any)
-const AuthenticatedProjectsIdTasksRoute =
-  AuthenticatedProjectsIdTasksRouteImport.update({
-    id: '/projects/$id/tasks',
-    path: '/projects/$id/tasks',
-    getParentRoute: () => AuthenticatedRoute,
+const AuthenticatedProjectsProjectIdTasksRoute =
+  AuthenticatedProjectsProjectIdTasksRouteImport.update({
+    id: '/tasks',
+    path: '/tasks',
+    getParentRoute: () => AuthenticatedProjectsProjectIdRoute,
   } as any)
-const AuthenticatedProjectsIdTasksIndexRoute =
-  AuthenticatedProjectsIdTasksIndexRouteImport.update({
+const AuthenticatedProjectsProjectIdTasksIndexRoute =
+  AuthenticatedProjectsProjectIdTasksIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => AuthenticatedProjectsIdTasksRoute,
+    getParentRoute: () => AuthenticatedProjectsProjectIdTasksRoute,
   } as any)
-const AuthenticatedProjectsIdTasksIdRoute =
-  AuthenticatedProjectsIdTasksIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => AuthenticatedProjectsIdTasksRoute,
+const AuthenticatedProjectsProjectIdTasksTaskIdRoute =
+  AuthenticatedProjectsProjectIdTasksTaskIdRouteImport.update({
+    id: '/$taskId',
+    path: '/$taskId',
+    getParentRoute: () => AuthenticatedProjectsProjectIdTasksRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -107,13 +115,14 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/tasks': typeof AuthenticatedTasksRouteWithChildren
   '/timetable': typeof AuthenticatedTimetableRoute
+  '/projects/$projectId': typeof AuthenticatedProjectsProjectIdRouteWithChildren
   '/projects/create': typeof AuthenticatedProjectsCreateRoute
-  '/tasks/$id': typeof AuthenticatedTasksIdRoute
+  '/tasks/$taskId': typeof AuthenticatedTasksTaskIdRoute
   '/tasks/create': typeof AuthenticatedTasksCreateRoute
   '/projects/': typeof AuthenticatedProjectsIndexRoute
-  '/projects/$id/tasks': typeof AuthenticatedProjectsIdTasksRouteWithChildren
-  '/projects/$id/tasks/$id': typeof AuthenticatedProjectsIdTasksIdRoute
-  '/projects/$id/tasks/': typeof AuthenticatedProjectsIdTasksIndexRoute
+  '/projects/$projectId/tasks': typeof AuthenticatedProjectsProjectIdTasksRouteWithChildren
+  '/projects/$projectId/tasks/$taskId': typeof AuthenticatedProjectsProjectIdTasksTaskIdRoute
+  '/projects/$projectId/tasks/': typeof AuthenticatedProjectsProjectIdTasksIndexRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
@@ -122,12 +131,13 @@ export interface FileRoutesByTo {
   '/tasks': typeof AuthenticatedTasksRouteWithChildren
   '/timetable': typeof AuthenticatedTimetableRoute
   '/': typeof AuthenticatedIndexRoute
+  '/projects/$projectId': typeof AuthenticatedProjectsProjectIdRouteWithChildren
   '/projects/create': typeof AuthenticatedProjectsCreateRoute
-  '/tasks/$id': typeof AuthenticatedTasksIdRoute
+  '/tasks/$taskId': typeof AuthenticatedTasksTaskIdRoute
   '/tasks/create': typeof AuthenticatedTasksCreateRoute
   '/projects': typeof AuthenticatedProjectsIndexRoute
-  '/projects/$id/tasks/$id': typeof AuthenticatedProjectsIdTasksIdRoute
-  '/projects/$id/tasks': typeof AuthenticatedProjectsIdTasksIndexRoute
+  '/projects/$projectId/tasks/$taskId': typeof AuthenticatedProjectsProjectIdTasksTaskIdRoute
+  '/projects/$projectId/tasks': typeof AuthenticatedProjectsProjectIdTasksIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -138,13 +148,14 @@ export interface FileRoutesById {
   '/_authenticated/tasks': typeof AuthenticatedTasksRouteWithChildren
   '/_authenticated/timetable': typeof AuthenticatedTimetableRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/projects/$projectId': typeof AuthenticatedProjectsProjectIdRouteWithChildren
   '/_authenticated/projects/create': typeof AuthenticatedProjectsCreateRoute
-  '/_authenticated/tasks/$id': typeof AuthenticatedTasksIdRoute
+  '/_authenticated/tasks/$taskId': typeof AuthenticatedTasksTaskIdRoute
   '/_authenticated/tasks/create': typeof AuthenticatedTasksCreateRoute
   '/_authenticated/projects/': typeof AuthenticatedProjectsIndexRoute
-  '/_authenticated/projects/$id/tasks': typeof AuthenticatedProjectsIdTasksRouteWithChildren
-  '/_authenticated/projects/$id/tasks/$id': typeof AuthenticatedProjectsIdTasksIdRoute
-  '/_authenticated/projects/$id/tasks/': typeof AuthenticatedProjectsIdTasksIndexRoute
+  '/_authenticated/projects/$projectId/tasks': typeof AuthenticatedProjectsProjectIdTasksRouteWithChildren
+  '/_authenticated/projects/$projectId/tasks/$taskId': typeof AuthenticatedProjectsProjectIdTasksTaskIdRoute
+  '/_authenticated/projects/$projectId/tasks/': typeof AuthenticatedProjectsProjectIdTasksIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -155,13 +166,14 @@ export interface FileRouteTypes {
     | '/profile'
     | '/tasks'
     | '/timetable'
+    | '/projects/$projectId'
     | '/projects/create'
-    | '/tasks/$id'
+    | '/tasks/$taskId'
     | '/tasks/create'
     | '/projects/'
-    | '/projects/$id/tasks'
-    | '/projects/$id/tasks/$id'
-    | '/projects/$id/tasks/'
+    | '/projects/$projectId/tasks'
+    | '/projects/$projectId/tasks/$taskId'
+    | '/projects/$projectId/tasks/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -170,12 +182,13 @@ export interface FileRouteTypes {
     | '/tasks'
     | '/timetable'
     | '/'
+    | '/projects/$projectId'
     | '/projects/create'
-    | '/tasks/$id'
+    | '/tasks/$taskId'
     | '/tasks/create'
     | '/projects'
-    | '/projects/$id/tasks/$id'
-    | '/projects/$id/tasks'
+    | '/projects/$projectId/tasks/$taskId'
+    | '/projects/$projectId/tasks'
   id:
     | '__root__'
     | '/_authenticated'
@@ -185,13 +198,14 @@ export interface FileRouteTypes {
     | '/_authenticated/tasks'
     | '/_authenticated/timetable'
     | '/_authenticated/'
+    | '/_authenticated/projects/$projectId'
     | '/_authenticated/projects/create'
-    | '/_authenticated/tasks/$id'
+    | '/_authenticated/tasks/$taskId'
     | '/_authenticated/tasks/create'
     | '/_authenticated/projects/'
-    | '/_authenticated/projects/$id/tasks'
-    | '/_authenticated/projects/$id/tasks/$id'
-    | '/_authenticated/projects/$id/tasks/'
+    | '/_authenticated/projects/$projectId/tasks'
+    | '/_authenticated/projects/$projectId/tasks/$taskId'
+    | '/_authenticated/projects/$projectId/tasks/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -257,6 +271,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProjectsIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/projects/$projectId': {
+      id: '/_authenticated/projects/$projectId'
+      path: '/projects/$projectId'
+      fullPath: '/projects/$projectId'
+      preLoaderRoute: typeof AuthenticatedProjectsProjectIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/projects/create': {
       id: '/_authenticated/projects/create'
       path: '/projects/create'
@@ -264,11 +285,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProjectsCreateRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/tasks/$id': {
-      id: '/_authenticated/tasks/$id'
-      path: '/$id'
-      fullPath: '/tasks/$id'
-      preLoaderRoute: typeof AuthenticatedTasksIdRouteImport
+    '/_authenticated/tasks/$taskId': {
+      id: '/_authenticated/tasks/$taskId'
+      path: '/$taskId'
+      fullPath: '/tasks/$taskId'
+      preLoaderRoute: typeof AuthenticatedTasksTaskIdRouteImport
       parentRoute: typeof AuthenticatedTasksRoute
     }
     '/_authenticated/tasks/create': {
@@ -278,58 +299,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTasksCreateRouteImport
       parentRoute: typeof AuthenticatedTasksRoute
     }
-    '/_authenticated/projects/$id/tasks': {
-      id: '/_authenticated/projects/$id/tasks'
-      path: '/projects/$id/tasks'
-      fullPath: '/projects/$id/tasks'
-      preLoaderRoute: typeof AuthenticatedProjectsIdTasksRouteImport
-      parentRoute: typeof AuthenticatedRoute
+    '/_authenticated/projects/$projectId/tasks': {
+      id: '/_authenticated/projects/$projectId/tasks'
+      path: '/tasks'
+      fullPath: '/projects/$projectId/tasks'
+      preLoaderRoute: typeof AuthenticatedProjectsProjectIdTasksRouteImport
+      parentRoute: typeof AuthenticatedProjectsProjectIdRoute
     }
-    '/_authenticated/projects/$id/tasks/': {
-      id: '/_authenticated/projects/$id/tasks/'
+    '/_authenticated/projects/$projectId/tasks/': {
+      id: '/_authenticated/projects/$projectId/tasks/'
       path: '/'
-      fullPath: '/projects/$id/tasks/'
-      preLoaderRoute: typeof AuthenticatedProjectsIdTasksIndexRouteImport
-      parentRoute: typeof AuthenticatedProjectsIdTasksRoute
+      fullPath: '/projects/$projectId/tasks/'
+      preLoaderRoute: typeof AuthenticatedProjectsProjectIdTasksIndexRouteImport
+      parentRoute: typeof AuthenticatedProjectsProjectIdTasksRoute
     }
-    '/_authenticated/projects/$id/tasks/$id': {
-      id: '/_authenticated/projects/$id/tasks/$id'
-      path: '/$id'
-      fullPath: '/projects/$id/tasks/$id'
-      preLoaderRoute: typeof AuthenticatedProjectsIdTasksIdRouteImport
-      parentRoute: typeof AuthenticatedProjectsIdTasksRoute
+    '/_authenticated/projects/$projectId/tasks/$taskId': {
+      id: '/_authenticated/projects/$projectId/tasks/$taskId'
+      path: '/$taskId'
+      fullPath: '/projects/$projectId/tasks/$taskId'
+      preLoaderRoute: typeof AuthenticatedProjectsProjectIdTasksTaskIdRouteImport
+      parentRoute: typeof AuthenticatedProjectsProjectIdTasksRoute
     }
   }
 }
 
 interface AuthenticatedTasksRouteChildren {
-  AuthenticatedTasksIdRoute: typeof AuthenticatedTasksIdRoute
+  AuthenticatedTasksTaskIdRoute: typeof AuthenticatedTasksTaskIdRoute
   AuthenticatedTasksCreateRoute: typeof AuthenticatedTasksCreateRoute
 }
 
 const AuthenticatedTasksRouteChildren: AuthenticatedTasksRouteChildren = {
-  AuthenticatedTasksIdRoute: AuthenticatedTasksIdRoute,
+  AuthenticatedTasksTaskIdRoute: AuthenticatedTasksTaskIdRoute,
   AuthenticatedTasksCreateRoute: AuthenticatedTasksCreateRoute,
 }
 
 const AuthenticatedTasksRouteWithChildren =
   AuthenticatedTasksRoute._addFileChildren(AuthenticatedTasksRouteChildren)
 
-interface AuthenticatedProjectsIdTasksRouteChildren {
-  AuthenticatedProjectsIdTasksIdRoute: typeof AuthenticatedProjectsIdTasksIdRoute
-  AuthenticatedProjectsIdTasksIndexRoute: typeof AuthenticatedProjectsIdTasksIndexRoute
+interface AuthenticatedProjectsProjectIdTasksRouteChildren {
+  AuthenticatedProjectsProjectIdTasksTaskIdRoute: typeof AuthenticatedProjectsProjectIdTasksTaskIdRoute
+  AuthenticatedProjectsProjectIdTasksIndexRoute: typeof AuthenticatedProjectsProjectIdTasksIndexRoute
 }
 
-const AuthenticatedProjectsIdTasksRouteChildren: AuthenticatedProjectsIdTasksRouteChildren =
+const AuthenticatedProjectsProjectIdTasksRouteChildren: AuthenticatedProjectsProjectIdTasksRouteChildren =
   {
-    AuthenticatedProjectsIdTasksIdRoute: AuthenticatedProjectsIdTasksIdRoute,
-    AuthenticatedProjectsIdTasksIndexRoute:
-      AuthenticatedProjectsIdTasksIndexRoute,
+    AuthenticatedProjectsProjectIdTasksTaskIdRoute:
+      AuthenticatedProjectsProjectIdTasksTaskIdRoute,
+    AuthenticatedProjectsProjectIdTasksIndexRoute:
+      AuthenticatedProjectsProjectIdTasksIndexRoute,
   }
 
-const AuthenticatedProjectsIdTasksRouteWithChildren =
-  AuthenticatedProjectsIdTasksRoute._addFileChildren(
-    AuthenticatedProjectsIdTasksRouteChildren,
+const AuthenticatedProjectsProjectIdTasksRouteWithChildren =
+  AuthenticatedProjectsProjectIdTasksRoute._addFileChildren(
+    AuthenticatedProjectsProjectIdTasksRouteChildren,
+  )
+
+interface AuthenticatedProjectsProjectIdRouteChildren {
+  AuthenticatedProjectsProjectIdTasksRoute: typeof AuthenticatedProjectsProjectIdTasksRouteWithChildren
+}
+
+const AuthenticatedProjectsProjectIdRouteChildren: AuthenticatedProjectsProjectIdRouteChildren =
+  {
+    AuthenticatedProjectsProjectIdTasksRoute:
+      AuthenticatedProjectsProjectIdTasksRouteWithChildren,
+  }
+
+const AuthenticatedProjectsProjectIdRouteWithChildren =
+  AuthenticatedProjectsProjectIdRoute._addFileChildren(
+    AuthenticatedProjectsProjectIdRouteChildren,
   )
 
 interface AuthenticatedRouteChildren {
@@ -338,9 +375,9 @@ interface AuthenticatedRouteChildren {
   AuthenticatedTasksRoute: typeof AuthenticatedTasksRouteWithChildren
   AuthenticatedTimetableRoute: typeof AuthenticatedTimetableRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedProjectsProjectIdRoute: typeof AuthenticatedProjectsProjectIdRouteWithChildren
   AuthenticatedProjectsCreateRoute: typeof AuthenticatedProjectsCreateRoute
   AuthenticatedProjectsIndexRoute: typeof AuthenticatedProjectsIndexRoute
-  AuthenticatedProjectsIdTasksRoute: typeof AuthenticatedProjectsIdTasksRouteWithChildren
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -349,10 +386,10 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedTasksRoute: AuthenticatedTasksRouteWithChildren,
   AuthenticatedTimetableRoute: AuthenticatedTimetableRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedProjectsProjectIdRoute:
+    AuthenticatedProjectsProjectIdRouteWithChildren,
   AuthenticatedProjectsCreateRoute: AuthenticatedProjectsCreateRoute,
   AuthenticatedProjectsIndexRoute: AuthenticatedProjectsIndexRoute,
-  AuthenticatedProjectsIdTasksRoute:
-    AuthenticatedProjectsIdTasksRouteWithChildren,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

@@ -78,8 +78,7 @@ export const Project = (p: ProjectType) => {
 									<UserAvatar {...m} key={`active-group-members-${m.id}`} />
 								))}
 					</AvatarGroup>
-					{/*@ts-ignore*/}
-					<Button nativeButton={false} render={<Link to={`/projects/${p.id}`} />}>Open project</Button>
+					<Button nativeButton={false} render={<Link to={`/projects/$projectId`} params={{projectId: p.id}}/>}>Open project</Button>
 				</div>
 			</CardFooter>
 		</Card>

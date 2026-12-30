@@ -1,35 +1,55 @@
-import {
-	ChevronLeft,
-	ChevronRight,
-	GraduationCap,
-	Pencil,
-	PlusIcon,
-} from 'lucide-react'
-import { Badge } from '../../../components/ui/badge.tsx'
-import { Button } from '../../../components/ui/button.tsx'
-import { Card } from '../../../components/ui/card.tsx'
-import type { ViewType } from '../api/api.ts'
+import { useNavigate } from '@tanstack/react-router';
+import { add, format, getDaysInMonth } from 'date-fns';
+import { ChevronLeft, ChevronRight, GraduationCap, PlusIcon } from 'lucide-react';
+import type { Dispatch, SetStateAction } from 'react';
+import { Badge } from '../../../components/ui/badge.tsx';
+import { Button } from '../../../components/ui/button.tsx';
+import { Card } from '../../../components/ui/card.tsx';
+import type { ViewType } from '../api/api.ts';
+
 
 interface Props {
 	startDate: Date
 	view: ViewType
 	module_code: string
+	setDate: Dispatch<SetStateAction<Date>>
 }
 
 const TIMETABLE_TYPE = {
-	"day": "Daily",
-	"week": "Weekly",
-	"month": "Monthly",
+	day: 'Daily',
+	week: 'Weekly',
+	month: 'Monthly',
 }
 
-export const TimetableHeader = ({ module_code, view}: Props) => {
+export const TimetableHeader = ({ module_code, view, startDate, setDate }: Props) => {
+	const navigate = useNavigate()
+	const days =
+		view == 'day' ? 1 : view == 'week' ? 7 : getDaysInMonth(startDate)
+
+	const addDays = (d: number) => {
+		const newDate = add(startDate, { days: d })
+		navigate({
+			from: "/timetable",
+			search: (prev) => ({ ...prev, date: newDate }),
+		})
+		setDate(newDate)
+	}
+
 	return (
 		<div className={'flex flex-col gap-4'}>
 			<div className={'flex flex-row justify-between items-center'}>
 				<div className={'flex flex-col'}>
-					<div className={'font-semibold text-2xl'}>{TIMETABLE_TYPE[view]} timetable</div>
+					<div className={'font-semibold text-2xl'}>
+						{TIMETABLE_TYPE[view]} timetable
+					</div>
 					<div className={'text-slate-500 text-sm flex-nowrap flex gap-1'}>
-						<span>Week of 23–27 November 2026</span>
+						<span>
+							{view == 'day'
+								? format(startDate, 'dd MMMM y')
+								: view == 'week'
+									? 'Week of ' + format(startDate, 'dd MMMM y')
+									: format(startDate, 'MMMM y')}
+						</span>
 						<span className={'hidden md:flex gap-1'}>
 							• Programme
 							<span className={'font-medium text-black'}>{module_code}</span>
@@ -49,10 +69,18 @@ export const TimetableHeader = ({ module_code, view}: Props) => {
 			<Card className='flex flex-row justify-between h-8.5 items-center pl-3 pr-3'>
 				<div className={'flex flex-row gap-4'}>
 					<div className={'flex flex-row gap-2'}>
-						<Button size={'icon'} variant={'ghost'}>
+						<Button
+							size={'icon'}
+							variant={'ghost'}
+							onClick={() => addDays(-days)}
+						>
 							<ChevronLeft />
 						</Button>
-						<Button size={'icon'} variant={'ghost'}>
+						<Button
+							size={'icon'}
+							variant={'ghost'}
+							onClick={() => addDays(days)}
+						>
 							<ChevronRight />
 						</Button>
 					</div>
@@ -77,10 +105,6 @@ export const TimetableHeader = ({ module_code, view}: Props) => {
 						</div>
 					</div>
 				</div>
-				<Button variant={'ghost'}>
-					<Pencil />
-					Edit entries
-				</Button>
 			</Card>
 		</div>
 	)

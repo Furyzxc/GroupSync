@@ -9,8 +9,8 @@ export const Deadline = (d: DeadlineType) => {
 	const diff = differenceInCalendarDays(d.deadline, new Date())
 
 	return <div className={"flex flex-row justify-between items-center"}>
-		{/*@ts-ignore*/}
-		<Link to={`/projects/${d.project_id}/tasks/${d.id}`}>{d.name}</Link>
+
+		<Link to={`/projects/$projectId/tasks/$taskId`} params={{projectId: d.project_id, taskId: d.id}}>{d.name}</Link>
 		<div className={"flex flex-row gap-1"}>
 			<Badge>
       {DIFFICULTIES[d.task_difficulty - 1]}

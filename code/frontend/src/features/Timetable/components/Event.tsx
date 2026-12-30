@@ -16,7 +16,7 @@ export const Event = ({ name, type, ...e }: TableEvent) => {
 				>
 					Available
 				</DrawerTrigger>
-				<EventContents isEditMode={true} name={name} type={type} {...e} />
+				<EventContents isEditMode={true} name={""} type={"meeting"} {...e} />
 			</Drawer>
 		)
 	return (
@@ -32,7 +32,7 @@ export const Event = ({ name, type, ...e }: TableEvent) => {
 				)}
 			>
 				<span className={'font-semibold truncate'}>{name}</span>
-				<span className={'font-normal'}>
+				<span className={'font-normal truncate'}>
 					{e.location ? e.location : type[0].toUpperCase() + type.slice(1)} •{' '}
 					{format(e.startTime, 'HH:00')}-
 					{format(add(e.startTime, { minutes: e.duration }), 'HH:00')}

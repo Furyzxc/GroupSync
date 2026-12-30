@@ -1,21 +1,26 @@
-import { useSearch } from '@tanstack/react-router'
+import { useSearch } from '@tanstack/react-router';
 import { startOfMonth, startOfWeek } from 'date-fns'
-import { Container } from '../../../components/ui/container.tsx'
-import { useIsMobile } from '../../../shared/hooks/use-mobile.ts'
-import { useGetTimetableQuery } from '../api/api.ts'
-import { TimetableHeader } from './TimetableHeader.tsx'
-import { TimetableTable } from './TimetableTable.tsx'
+import { useMemo, useState } from 'react'
+import { Container } from '../../../components/ui/container.tsx';
+import { useIsMobile } from '../../../shared/hooks/use-mobile.ts';
+import { useAuth } from '../../../shared/hooks/useAuth.ts';
+import { useGetTimetableQuery } from '../api/api.ts';
+import { TimetableHeader } from './TimetableHeader.tsx';
+import { TimetableTable } from './TimetableTable.tsx';
+
 
 export const TimetableContent = () => {
 	const params = useSearch({ from: '/_authenticated/timetable' })
-
+	const { user } = useAuth()
 	const isMobile = useIsMobile()
 
-	const { date } = params
-	const view = isMobile ? 'day' : params.view
-	console.log('view', view)
+	const view = useMemo(() => (isMobile ? 'day' : params.view), [isMobile])
+	const [date, setDate] = useState(params.date)
+
 	const { data, isLoading } = useGetTimetableQuery({ date, view })
 
+	console.log('data')
+	if (!user) return null
 	if (isLoading)
 		return (
 			<div className='flex items-center justify-center h-screen'>
@@ -34,9 +39,10 @@ export const TimetableContent = () => {
 		<Container>
 			<div className={'flex flex-col gap-4'}>
 				<TimetableHeader
+					setDate={setDate}
 					startDate={startDate}
 					view={view}
-					module_code={'COMSCI3'}
+					module_code={user.programme_code}
 				/>
 				{data ? (
 					<TimetableTable
