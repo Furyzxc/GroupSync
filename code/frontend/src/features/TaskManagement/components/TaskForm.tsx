@@ -15,7 +15,7 @@ import type { ProjectType, TaskType } from '../../Homepage';
 import type { CreateTaskRequestData } from '../api/api.ts';
 import { DEFAULT_DIFFICULTY, DIFFICULTIES } from '../constants/constants.ts';
 import { formSchema } from '../schemas/formSchema.ts';
-import { getDate } from '../lib/getDate.ts'
+import { getDate } from '../../../shared/lib/getDate.ts'
 
 type Callback<T1> = (y: T1) => void;
 
@@ -42,8 +42,8 @@ export const TaskForm = (p: Props) => {
 	const defaultValues = useMemo(() => ({
 			name: p.name || '',
 			description: p.description || null,
-			time: p.deadline ? format(p.deadline, 'HH:mm:ss') : null,
-			date: p.deadline ? format(p.deadline, 'yyyy-MM-dd') : null,
+			time: p.deadline ? format(p.deadline, 'HH:mm:ss') : "12:00",
+			date: format(p.deadline ? p.deadline : new Date(), 'yyyy-MM-dd'),
 			project_id: selected,
 			members: p.members ? p.members : null,
 			difficulty: p.difficulty || null,

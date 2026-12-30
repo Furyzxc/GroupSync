@@ -1,4 +1,4 @@
-import { format } from 'date-fns'
+import { format } from 'date-fns';
 import {
 	Building,
 	Calendar,
@@ -7,21 +7,16 @@ import {
 	FileType,
 	Hourglass,
 	MapPin,
+	X,
 } from 'lucide-react'
-import { useState } from 'react'
-import { Button } from '../../../components/ui/button.tsx'
-import {
-	DrawerContent,
-	DrawerDescription,
-	DrawerFooter,
-	DrawerHeader,
-	DrawerTitle,
-} from '../../../components/ui/drawer.tsx'
-import { Separator } from '../../../components/ui/separator.tsx'
-import type { IEvent } from '../api/api.ts'
-import { EventEditing } from './EventEditing.tsx'
+import { useState, type ReactNode } from 'react'
+import { Button } from '../../../components/ui/button.tsx';
+import { DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle } from '../../../components/ui/drawer.tsx';
+import type { TableEvent } from '../lib/utilis.ts';
+import { EventForm } from './EventForm.tsx';
 
-interface IProps extends IEvent {
+
+interface IProps extends TableEvent {
 	isEditMode: boolean
 }
 
@@ -29,20 +24,28 @@ export const EventContents = ({ isEditMode, ...e }: IProps) => {
 	const [editMode, setEditMode] = useState(isEditMode)
 
 	if (editMode) {
-		return <EventEditing {...e} />
+		return <EventForm {...e} />
 	}
 
 	return (
 		<DrawerContent className={'flex flex-col gap-8'}>
-			<DrawerHeader className={'pl-10'}>
-				<DrawerTitle className={'text-xl font-semibold'}>{e.name}</DrawerTitle>
-				<DrawerDescription className={'text-base'}>
-					{e.location == 'online' ? 'online' : 'On campus'}
-				</DrawerDescription>
+			<DrawerHeader className={'ml-2 border-l-6 border-indigo-700'}>
+				<div className={'flex flex-row justify-between'}>
+					<div>
+						<DrawerTitle className={'text-xl font-semibold'}>
+							{e.name}
+						</DrawerTitle>
+						<DrawerDescription className={'text-base'}>
+							{e.location == 'online' ? 'online' : 'On campus'}
+						</DrawerDescription>
+					</div>
+					<DrawerClose render={<Button variant={'ghost'} size={'icon'} />}>
+						<X />
+					</DrawerClose>
+				</div>
 			</DrawerHeader>
-			<Separator />
 			<div className={'pl-4 flex flex-col gap-6'}>
-				<div className={'flex gap-4 items-center'}>
+				<Wrapper>
 					<div>
 						<FileType className={'text-neutral-500'} />
 					</div>
@@ -51,9 +54,9 @@ export const EventContents = ({ isEditMode, ...e }: IProps) => {
 							{e.type[0].toUpperCase() + e.type.slice(1)}
 						</div>
 					</div>
-				</div>
+				</Wrapper>
 				{e.description && (
-					<div className={'flex gap-4 items-center'}>
+					<Wrapper>
 						<div>
 							<FileIcon className='text-neutral-500' />
 						</div>
@@ -61,10 +64,10 @@ export const EventContents = ({ isEditMode, ...e }: IProps) => {
 							<div className={'font-semibold text-sm'}>Description</div>
 							<div className={'text-base'}>{e.description}</div>
 						</div>
-					</div>
+					</Wrapper>
 				)}
 				{e.location && (
-					<div className={'flex gap-4 items-center'}>
+					<Wrapper>
 						<div>
 							<MapPin className='text-neutral-500' />
 						</div>
@@ -72,10 +75,10 @@ export const EventContents = ({ isEditMode, ...e }: IProps) => {
 							<div className={'font-semibold text-sm'}>Location</div>
 							<div className={'text-base'}>{e.location}</div>
 						</div>
-					</div>
+					</Wrapper>
 				)}
 				{e.building_name && (
-					<div className={'flex gap-4 items-center '}>
+					<Wrapper>
 						<div>
 							<Building className='text-neutral-500' />
 						</div>
@@ -91,44 +94,52 @@ export const EventContents = ({ isEditMode, ...e }: IProps) => {
 								{e.building_name}
 							</div>
 						</div>
-					</div>
+					</Wrapper>
 				)}
-				<div className={'flex gap-4 items-center'}>
+				<Wrapper>
 					<div>
 						<Calendar className='text-neutral-500' />
 					</div>
 					<div>
-						<div className={'text-base'}>{format(e.startTime, 'dd/MM/y')}</div>
+						<div className={'text-base'}>{format(e.date, 'dd/MM/y')}</div>
 					</div>
-				</div>
-				<div className={'flex gap-4 items-center'}>
+				</Wrapper>
+				<Wrapper>
 					<div>
 						<Calendar className='text-neutral-500' />
 					</div>
 					<div>
-						<div className={'text-base'}>{format(e.startTime, 'EEEE')}</div>
+						<div className={'text-base'}>{format(e.date, 'EEEE')}</div>
 					</div>
-				</div>
-				<div className={'flex gap-4 items-center'}>
+				</Wrapper>
+				<Wrapper>
 					<div>
 						<Clock className='text-neutral-500' />
 					</div>
 					<div>
-						<div className={'text-base'}>{format(e.startTime, 'HH:mm')}</div>
+						<div className={'text-base'}>{format(e.date, 'HH:mm')}</div>
 					</div>
-				</div>
-				<div className={'flex gap-4 items-center'}>
+				</Wrapper>
+				<Wrapper>
 					<div>
 						<Hourglass className='text-neutral-500' />
 					</div>
 					<div>
 						<div className={'text-base'}>{e.duration / 60}h</div>
 					</div>
-				</div>
+				</Wrapper>
 			</div>
 			<DrawerFooter>
-				<Button onClick={() => setEditMode((prev) => !prev)}>Edit</Button>
+				{e.type == 'personal' ? (
+					<Button onClick={() => setEditMode((prev) => !prev)}>Edit</Button>
+				) : (
+					''
+				)}
 			</DrawerFooter>
 		</DrawerContent>
 	)
+}
+
+function Wrapper({ children }: { children: ReactNode }) {
+	return <div className={'flex gap-4 items-center'}>{children}</div>
 }

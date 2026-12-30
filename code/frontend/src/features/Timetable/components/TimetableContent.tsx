@@ -19,7 +19,6 @@ export const TimetableContent = () => {
 
 	const { data, isLoading } = useGetTimetableQuery({ date, view })
 
-	console.log('data')
 	if (!user) return null
 	if (isLoading)
 		return (

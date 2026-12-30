@@ -1,4 +1,4 @@
 import { TimetablePage } from './components/TimetablePage.tsx'
-import {timetableSearchSchema} from './schemas/timetableSearchSchema.ts'
+import {timetableSearchParamsSchema} from './schemas/schemas.ts'
 
-export { TimetablePage, timetableSearchSchema }
+export { TimetablePage, timetableSearchParamsSchema }

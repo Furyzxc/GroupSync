@@ -1,15 +1,14 @@
 export const getDate = (date: string | null, time: string | null) => {
 	if (time && date) {
-		const [hour, minute, second] = time.split(':')
+		const [hour, minute] = time.split(':')
 		const [year, month, day] = date.split('-')
-
+		console.log(`${hour}:${minute}`)
 		return new Date(
 			Number(year),
 			Number(month),
 			Number(day),
 			Number(hour),
-			Number(minute),
-			Number(second)
+			Number(minute)
 		).toString()
 	} else if (date) {
 		const [year, month, day] = date.split('-')

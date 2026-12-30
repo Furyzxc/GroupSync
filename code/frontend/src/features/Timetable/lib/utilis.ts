@@ -16,7 +16,7 @@ const generatePlaceholders = (startDate: Date, totalDays: number) => {
 	return Array.from({ length: DAY_END_HOUR - DAY_START_HOUR + 1 }).map(
 		(_, hours): TableEvent[][] =>
 			Array.from({ length: totalDays }).map((_, days): TableEvent[] => {
-				const startTime = add(
+				const date = add(
 					new Date(year, month - 1, day, DAY_START_HOUR + hours),
 					{
 						days,
@@ -25,11 +25,11 @@ const generatePlaceholders = (startDate: Date, totalDays: number) => {
 				return [
 					{
 						name: null,
-						id: startTime,
+						id: date,
 						type: 'placeholder',
 						location: null,
 						description: null,
-						startTime,
+						date,
 						duration: 60,
 						building_name: null
 					},
@@ -58,7 +58,7 @@ export const generateTableEvents = ({
 			const tableEvents: IEvent[] = []
 
 			for (const event of events) {
-				if (isSameHour(event.startTime, placeholder.startTime)) {
+				if (isSameHour(event.date, placeholder.date)) {
 					tableEvents.push(event)
 				}
 			}

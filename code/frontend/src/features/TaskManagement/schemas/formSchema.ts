@@ -9,6 +9,6 @@ export const formSchema = z.object({
 		id: z.string(),
 		name: z.string()
 	})).or(z.null()),
-	date: z.string().or(z.null()),
-	time: z.string().or(z.null()),
+	date: z.iso.date().or(z.null()),
+	time: z.iso.time().or(z.null()),
 });

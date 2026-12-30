@@ -1,15 +1,14 @@
-import { useQuery } from '@tanstack/react-query';
-import { api } from '../../../shared/api/api.ts';
-import { QUERY_KEYS } from '../../../shared/api/queryKeys.ts';
-import { ENDPOINTS } from '../../../shared/constants/api.ts';
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { api } from '../../../shared/api/api.ts'
+import { QUERY_KEYS } from '../../../shared/api/queryKeys.ts'
+import { ENDPOINTS } from '../../../shared/constants/api.ts'
 
+export type ViewType = 'day' | 'week' | 'month'
 
-export type ViewType = "day" | "week" | "month"
-
-export type EventType = "college" | "personal" | "meeting"
+export type EventType = 'college' | 'personal' | 'meeting'
 
 export interface IEvent {
-	startTime: string
+	date: string
 	duration: number
 	id: string
 	name: string
@@ -25,7 +24,7 @@ interface ResponseType {
 }
 
 interface QueryParams {
-	date: Date,
+	date: Date
 	view: ViewType
 }
 
@@ -40,5 +39,25 @@ export const useGetTimetableQuery = (params: QueryParams) => {
 		queryKey: [QUERY_KEYS.TIMETABLE, params],
 		retry: false,
 		structuralSharing: false,
+	})
+}
+
+interface RequestBody {
+	date: string
+	duration: number
+	type: 'college' | 'personal' | 'meeting'
+	description: string | null
+}
+
+interface AddEventResponse {
+	data: IEvent
+	resultCode: number
+}
+
+export const useAddEventMutation = () => {
+	return useMutation({
+		mutationFn: async (body: RequestBody) => {
+			return api.post<AddEventResponse>(ENDPOINTS.TIMETABLE.CREATE, body)
+		},
 	})
 }
