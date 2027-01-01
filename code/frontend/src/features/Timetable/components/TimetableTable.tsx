@@ -2,7 +2,7 @@ import { add, eachDayOfInterval, format } from 'date-fns';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../../components/ui/table.tsx';
 import type { IEvent, ViewType } from '../api/api.ts'
 import { useTimeTable } from '../hooks/useTimetable.ts';
-import { Event } from './Event.tsx';
+import { EventCell } from './EventCell.tsx';
 
 
 interface Props {
@@ -42,7 +42,7 @@ export const TimetableTable = ({ events, startDate, view }: Props) => {
 						{day.map((e) => (
 							<TableCell key={"table-cell-" + Math.random()}>
 								{e.map((v) => (
-									<Event key={v.id} {...v} />
+									<EventCell key={v.id} {...v} />
 								))}
 							</TableCell>
 						))}

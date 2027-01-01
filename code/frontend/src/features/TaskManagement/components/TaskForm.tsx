@@ -16,6 +16,7 @@ import type { CreateTaskRequestData } from '../api/api.ts';
 import { DEFAULT_DIFFICULTY, DIFFICULTIES } from '../constants/constants.ts';
 import { formSchema } from '../schemas/formSchema.ts';
 import { getDate } from '../../../shared/lib/getDate.ts'
+import { FormContentsWrapper } from '../../../shared/ui/FormContentsWrapper.tsx'
 
 type Callback<T1> = (y: T1) => void;
 
@@ -42,8 +43,8 @@ export const TaskForm = (p: Props) => {
 	const defaultValues = useMemo(() => ({
 			name: p.name || '',
 			description: p.description || null,
-			time: p.deadline ? format(p.deadline, 'HH:mm:ss') : "12:00",
-			date: format(p.deadline ? p.deadline : new Date(), 'yyyy-MM-dd'),
+			time: p.deadline ? format(p.deadline, 'HH:mm:ss') : null,
+			date: p.deadline ? format(p.deadline, 'yyyy-MM-dd') : null,
 			project_id: selected,
 			members: p.members ? p.members : null,
 			difficulty: p.difficulty || null,
@@ -106,7 +107,7 @@ export const TaskForm = (p: Props) => {
 						form.handleSubmit().then()
 					}}
 				>
-					<div className='flex flex-col gap-5'>
+					<FormContentsWrapper>
 						{projects.length ? (
 							<Field orientation='horizontal'>
 								<Checkbox
@@ -309,7 +310,7 @@ export const TaskForm = (p: Props) => {
 						) : (
 							''
 						)}
-					</div>
+					</FormContentsWrapper>
 				</form>
 			</CardContent>
 			<CardFooter className='flex-col gap-2'>

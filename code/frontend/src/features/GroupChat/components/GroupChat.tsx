@@ -3,7 +3,7 @@ import { CardContent } from '@/components/ui/card.tsx'
 import {ChatHeader} from "@/features/GroupChat/components/ChatHeader.tsx";
 import {ChatMessages} from "@/features/GroupChat/components/ChatMessages.tsx";
 import {ChatInput} from "@/features/GroupChat/components/ChatInput.tsx";
-import { Container } from '../../../components/ui/container.tsx'
+import { Container } from '../../../shared/ui/Container.tsx'
 import { GeneralHeader } from '../../GeneralHeader'
 
 export const GroupChat = () => {

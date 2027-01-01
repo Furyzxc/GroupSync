@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { PlusIcon } from 'lucide-react'
 import { Button } from '../../../components/ui/button.tsx'
-import { Container } from '../../../components/ui/container.tsx'
+import { Container } from '../../../shared/ui/Container.tsx'
 import { useDashboardQuery } from '../../Homepage'
 import { GeneralHeader } from '../../GeneralHeader'
 import { JoinProject } from './JoinProject.tsx'

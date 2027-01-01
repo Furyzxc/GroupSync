@@ -1,12 +1,12 @@
 import { GeneralHeader } from '../../GeneralHeader';
-import { TimetableContent } from './TimetableContent.tsx'
+import { Outlet } from '@tanstack/react-router'
 
 
 export const TimetablePage = () => {
 	return (
 		<div>
 			<GeneralHeader>My Timetable</GeneralHeader>
-			<TimetableContent />
+			<Outlet />
 		</div>
 	)
 }

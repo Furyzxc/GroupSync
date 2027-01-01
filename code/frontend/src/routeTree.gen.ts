@@ -21,6 +21,9 @@ import { Route as AuthenticatedProjectsProjectIdRouteImport } from './routes/_au
 import { Route as AuthenticatedProjectsCreateRouteImport } from './routes/_authenticated/projects/create'
 import { Route as AuthenticatedTasksTaskIdRouteImport } from './routes/_authenticated/tasks/$taskId'
 import { Route as AuthenticatedTasksCreateRouteImport } from './routes/_authenticated/tasks/create'
+import { Route as AuthenticatedTimetableIndexRouteImport } from './routes/_authenticated/timetable/index'
+import { Route as AuthenticatedTimetableEventIdRouteImport } from './routes/_authenticated/timetable/$eventId'
+import { Route as AuthenticatedTimetableCreateRouteImport } from './routes/_authenticated/timetable/create'
 import { Route as AuthenticatedProjectsProjectIdTasksRouteImport } from './routes/_authenticated/projects/$projectId/tasks'
 import { Route as AuthenticatedProjectsProjectIdTasksIndexRouteImport } from './routes/_authenticated/projects/$projectId/tasks/index'
 import { Route as AuthenticatedProjectsProjectIdTasksTaskIdRouteImport } from './routes/_authenticated/projects/$projectId/tasks/$taskId'
@@ -89,6 +92,24 @@ const AuthenticatedTasksCreateRoute =
     path: '/create',
     getParentRoute: () => AuthenticatedTasksRoute,
   } as any)
+const AuthenticatedTimetableIndexRoute =
+  AuthenticatedTimetableIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedTimetableRoute,
+  } as any)
+const AuthenticatedTimetableEventIdRoute =
+  AuthenticatedTimetableEventIdRouteImport.update({
+    id: '/$eventId',
+    path: '/$eventId',
+    getParentRoute: () => AuthenticatedTimetableRoute,
+  } as any)
+const AuthenticatedTimetableCreateRoute =
+  AuthenticatedTimetableCreateRouteImport.update({
+    id: '/create',
+    path: '/create',
+    getParentRoute: () => AuthenticatedTimetableRoute,
+  } as any)
 const AuthenticatedProjectsProjectIdTasksRoute =
   AuthenticatedProjectsProjectIdTasksRouteImport.update({
     id: '/tasks',
@@ -114,12 +135,15 @@ export interface FileRoutesByFullPath {
   '/meetings': typeof AuthenticatedMeetingsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/tasks': typeof AuthenticatedTasksRouteWithChildren
-  '/timetable': typeof AuthenticatedTimetableRoute
+  '/timetable': typeof AuthenticatedTimetableRouteWithChildren
   '/projects/$projectId': typeof AuthenticatedProjectsProjectIdRouteWithChildren
   '/projects/create': typeof AuthenticatedProjectsCreateRoute
   '/tasks/$taskId': typeof AuthenticatedTasksTaskIdRoute
   '/tasks/create': typeof AuthenticatedTasksCreateRoute
+  '/timetable/$eventId': typeof AuthenticatedTimetableEventIdRoute
+  '/timetable/create': typeof AuthenticatedTimetableCreateRoute
   '/projects/': typeof AuthenticatedProjectsIndexRoute
+  '/timetable/': typeof AuthenticatedTimetableIndexRoute
   '/projects/$projectId/tasks': typeof AuthenticatedProjectsProjectIdTasksRouteWithChildren
   '/projects/$projectId/tasks/$taskId': typeof AuthenticatedProjectsProjectIdTasksTaskIdRoute
   '/projects/$projectId/tasks/': typeof AuthenticatedProjectsProjectIdTasksIndexRoute
@@ -129,13 +153,15 @@ export interface FileRoutesByTo {
   '/meetings': typeof AuthenticatedMeetingsRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/tasks': typeof AuthenticatedTasksRouteWithChildren
-  '/timetable': typeof AuthenticatedTimetableRoute
   '/': typeof AuthenticatedIndexRoute
   '/projects/$projectId': typeof AuthenticatedProjectsProjectIdRouteWithChildren
   '/projects/create': typeof AuthenticatedProjectsCreateRoute
   '/tasks/$taskId': typeof AuthenticatedTasksTaskIdRoute
   '/tasks/create': typeof AuthenticatedTasksCreateRoute
+  '/timetable/$eventId': typeof AuthenticatedTimetableEventIdRoute
+  '/timetable/create': typeof AuthenticatedTimetableCreateRoute
   '/projects': typeof AuthenticatedProjectsIndexRoute
+  '/timetable': typeof AuthenticatedTimetableIndexRoute
   '/projects/$projectId/tasks/$taskId': typeof AuthenticatedProjectsProjectIdTasksTaskIdRoute
   '/projects/$projectId/tasks': typeof AuthenticatedProjectsProjectIdTasksIndexRoute
 }
@@ -146,13 +172,16 @@ export interface FileRoutesById {
   '/_authenticated/meetings': typeof AuthenticatedMeetingsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/tasks': typeof AuthenticatedTasksRouteWithChildren
-  '/_authenticated/timetable': typeof AuthenticatedTimetableRoute
+  '/_authenticated/timetable': typeof AuthenticatedTimetableRouteWithChildren
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/projects/$projectId': typeof AuthenticatedProjectsProjectIdRouteWithChildren
   '/_authenticated/projects/create': typeof AuthenticatedProjectsCreateRoute
   '/_authenticated/tasks/$taskId': typeof AuthenticatedTasksTaskIdRoute
   '/_authenticated/tasks/create': typeof AuthenticatedTasksCreateRoute
+  '/_authenticated/timetable/$eventId': typeof AuthenticatedTimetableEventIdRoute
+  '/_authenticated/timetable/create': typeof AuthenticatedTimetableCreateRoute
   '/_authenticated/projects/': typeof AuthenticatedProjectsIndexRoute
+  '/_authenticated/timetable/': typeof AuthenticatedTimetableIndexRoute
   '/_authenticated/projects/$projectId/tasks': typeof AuthenticatedProjectsProjectIdTasksRouteWithChildren
   '/_authenticated/projects/$projectId/tasks/$taskId': typeof AuthenticatedProjectsProjectIdTasksTaskIdRoute
   '/_authenticated/projects/$projectId/tasks/': typeof AuthenticatedProjectsProjectIdTasksIndexRoute
@@ -170,7 +199,10 @@ export interface FileRouteTypes {
     | '/projects/create'
     | '/tasks/$taskId'
     | '/tasks/create'
+    | '/timetable/$eventId'
+    | '/timetable/create'
     | '/projects/'
+    | '/timetable/'
     | '/projects/$projectId/tasks'
     | '/projects/$projectId/tasks/$taskId'
     | '/projects/$projectId/tasks/'
@@ -180,13 +212,15 @@ export interface FileRouteTypes {
     | '/meetings'
     | '/profile'
     | '/tasks'
-    | '/timetable'
     | '/'
     | '/projects/$projectId'
     | '/projects/create'
     | '/tasks/$taskId'
     | '/tasks/create'
+    | '/timetable/$eventId'
+    | '/timetable/create'
     | '/projects'
+    | '/timetable'
     | '/projects/$projectId/tasks/$taskId'
     | '/projects/$projectId/tasks'
   id:
@@ -202,7 +236,10 @@ export interface FileRouteTypes {
     | '/_authenticated/projects/create'
     | '/_authenticated/tasks/$taskId'
     | '/_authenticated/tasks/create'
+    | '/_authenticated/timetable/$eventId'
+    | '/_authenticated/timetable/create'
     | '/_authenticated/projects/'
+    | '/_authenticated/timetable/'
     | '/_authenticated/projects/$projectId/tasks'
     | '/_authenticated/projects/$projectId/tasks/$taskId'
     | '/_authenticated/projects/$projectId/tasks/'
@@ -299,6 +336,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTasksCreateRouteImport
       parentRoute: typeof AuthenticatedTasksRoute
     }
+    '/_authenticated/timetable/': {
+      id: '/_authenticated/timetable/'
+      path: '/'
+      fullPath: '/timetable/'
+      preLoaderRoute: typeof AuthenticatedTimetableIndexRouteImport
+      parentRoute: typeof AuthenticatedTimetableRoute
+    }
+    '/_authenticated/timetable/$eventId': {
+      id: '/_authenticated/timetable/$eventId'
+      path: '/$eventId'
+      fullPath: '/timetable/$eventId'
+      preLoaderRoute: typeof AuthenticatedTimetableEventIdRouteImport
+      parentRoute: typeof AuthenticatedTimetableRoute
+    }
+    '/_authenticated/timetable/create': {
+      id: '/_authenticated/timetable/create'
+      path: '/create'
+      fullPath: '/timetable/create'
+      preLoaderRoute: typeof AuthenticatedTimetableCreateRouteImport
+      parentRoute: typeof AuthenticatedTimetableRoute
+    }
     '/_authenticated/projects/$projectId/tasks': {
       id: '/_authenticated/projects/$projectId/tasks'
       path: '/tasks'
@@ -335,6 +393,24 @@ const AuthenticatedTasksRouteChildren: AuthenticatedTasksRouteChildren = {
 
 const AuthenticatedTasksRouteWithChildren =
   AuthenticatedTasksRoute._addFileChildren(AuthenticatedTasksRouteChildren)
+
+interface AuthenticatedTimetableRouteChildren {
+  AuthenticatedTimetableEventIdRoute: typeof AuthenticatedTimetableEventIdRoute
+  AuthenticatedTimetableCreateRoute: typeof AuthenticatedTimetableCreateRoute
+  AuthenticatedTimetableIndexRoute: typeof AuthenticatedTimetableIndexRoute
+}
+
+const AuthenticatedTimetableRouteChildren: AuthenticatedTimetableRouteChildren =
+  {
+    AuthenticatedTimetableEventIdRoute: AuthenticatedTimetableEventIdRoute,
+    AuthenticatedTimetableCreateRoute: AuthenticatedTimetableCreateRoute,
+    AuthenticatedTimetableIndexRoute: AuthenticatedTimetableIndexRoute,
+  }
+
+const AuthenticatedTimetableRouteWithChildren =
+  AuthenticatedTimetableRoute._addFileChildren(
+    AuthenticatedTimetableRouteChildren,
+  )
 
 interface AuthenticatedProjectsProjectIdTasksRouteChildren {
   AuthenticatedProjectsProjectIdTasksTaskIdRoute: typeof AuthenticatedProjectsProjectIdTasksTaskIdRoute
@@ -373,7 +449,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedMeetingsRoute: typeof AuthenticatedMeetingsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedTasksRoute: typeof AuthenticatedTasksRouteWithChildren
-  AuthenticatedTimetableRoute: typeof AuthenticatedTimetableRoute
+  AuthenticatedTimetableRoute: typeof AuthenticatedTimetableRouteWithChildren
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedProjectsProjectIdRoute: typeof AuthenticatedProjectsProjectIdRouteWithChildren
   AuthenticatedProjectsCreateRoute: typeof AuthenticatedProjectsCreateRoute
@@ -384,7 +460,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedMeetingsRoute: AuthenticatedMeetingsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedTasksRoute: AuthenticatedTasksRouteWithChildren,
-  AuthenticatedTimetableRoute: AuthenticatedTimetableRoute,
+  AuthenticatedTimetableRoute: AuthenticatedTimetableRouteWithChildren,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedProjectsProjectIdRoute:
     AuthenticatedProjectsProjectIdRouteWithChildren,

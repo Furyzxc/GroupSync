@@ -2,7 +2,7 @@ export const getDate = (date: string | null, time: string | null) => {
 	if (time && date) {
 		const [hour, minute] = time.split(':')
 		const [year, month, day] = date.split('-')
-		console.log(`${hour}:${minute}`)
+
 		return new Date(
 			Number(year),
 			Number(month),

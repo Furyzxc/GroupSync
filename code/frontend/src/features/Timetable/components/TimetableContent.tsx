@@ -1,7 +1,7 @@
-import { useSearch } from '@tanstack/react-router';
-import { startOfMonth, startOfWeek } from 'date-fns'
-import { useMemo, useState } from 'react'
-import { Container } from '../../../components/ui/container.tsx';
+import { useSearch } from '@tanstack/react-router'
+import { startOfMonth, startOfWeek } from 'date-fns';
+import { useState } from 'react';
+import { Container } from '../../../shared/ui/Container.tsx';
 import { useIsMobile } from '../../../shared/hooks/use-mobile.ts';
 import { useAuth } from '../../../shared/hooks/useAuth.ts';
 import { useGetTimetableQuery } from '../api/api.ts';
@@ -10,12 +10,13 @@ import { TimetableTable } from './TimetableTable.tsx';
 
 
 export const TimetableContent = () => {
-	const params = useSearch({ from: '/_authenticated/timetable' })
+	const params = useSearch({ from: '/_authenticated/timetable/' })
 	const { user } = useAuth()
 	const isMobile = useIsMobile()
 
-	const view = useMemo(() => (isMobile ? 'day' : params.view), [isMobile])
 	const [date, setDate] = useState(params.date)
+
+	const [view, setView] = useState(isMobile ? 'day' : params.view)
 
 	const { data, isLoading } = useGetTimetableQuery({ date, view })
 
@@ -40,6 +41,7 @@ export const TimetableContent = () => {
 				<TimetableHeader
 					setDate={setDate}
 					startDate={startDate}
+					setView={setView}
 					view={view}
 					module_code={user.programme_code}
 				/>

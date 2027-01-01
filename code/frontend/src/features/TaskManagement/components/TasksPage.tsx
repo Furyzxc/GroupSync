@@ -1,7 +1,7 @@
 import { GeneralHeader } from '../../GeneralHeader'
 import { Tasks } from './Tasks.tsx'
 import { Outlet } from '@tanstack/react-router'
-import { Container } from '../../../components/ui/container.tsx'
+import { Container } from '../../../shared/ui/Container.tsx'
 import { useDashboardQuery } from '../../Homepage'
 
 export const TasksPage = () => {

@@ -1,5 +1,5 @@
 import { Navigate } from '@tanstack/react-router'
-import { Container } from '../../../components/ui/container.tsx';
+import { Container } from '../../../shared/ui/Container.tsx';
 import { useAuth } from '../../../shared/hooks/useAuth.ts';
 import { GeneralHeader } from '../../GeneralHeader'
 import { useStatsQuery } from '../api/api.ts';

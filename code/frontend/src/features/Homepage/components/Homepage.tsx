@@ -1,5 +1,5 @@
 import { CalendarClock, FolderOpen, NotepadText } from 'lucide-react'
-import { Container } from '../../../components/ui/container.tsx'
+import { Container } from '../../../shared/ui/Container.tsx'
 import { useAuth } from '../../../shared/hooks/useAuth.ts'
 import { GeneralHeader } from '../../GeneralHeader'
 import { Projects } from '../../Projects'

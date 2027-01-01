@@ -21,15 +21,16 @@ const generatePlaceholders = (startDate: Date, totalDays: number) => {
 					{
 						days,
 					}
-				).toString()
+				)
 				return [
 					{
 						name: null,
-						id: date,
+						id: date.toString() + "-placeholder",
 						type: 'placeholder',
 						location: null,
 						description: null,
-						date,
+						date: date.toString(),
+            online: false,
 						duration: 60,
 						building_name: null
 					},

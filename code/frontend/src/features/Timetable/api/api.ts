@@ -16,6 +16,7 @@ export interface IEvent {
 	description: string | null
 	location: string | null
 	building_name: string | null
+	online: boolean
 }
 
 interface ResponseType {

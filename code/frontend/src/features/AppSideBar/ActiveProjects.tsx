@@ -17,7 +17,7 @@ interface Props {
 
 export const ActiveProjects = ({ projects }: Props) => {
 	const params = useParams({
-		from: '/_authenticated/projects/$id',
+		from: '/_authenticated/projects/$projectId',
 		shouldThrow: false,
 	})
 
@@ -28,8 +28,8 @@ export const ActiveProjects = ({ projects }: Props) => {
 				{projects.map(({ id, name }) => (
 					<SidebarMenuItem key={id}>
 						<SidebarMenuButton
-							isActive={id == params?.id}
-							render={<Link to={'/projects/' + id} />}
+							isActive={id == params?.projectId}
+							render={<Link to={'/projects/$projectId'} params={{projectId: id}} />}
 						>
 							<div
 								className={cx('rounded-full w-2 h-2', hashToRevColor(id).bg)}
@@ -37,7 +37,7 @@ export const ActiveProjects = ({ projects }: Props) => {
 							<div
 								className={cx(
 									'text-xs font-normal',
-									id != params?.id && 'text-gray-500'
+									id != params?.projectId && 'text-gray-500'
 								)}
 							>
 								{name}

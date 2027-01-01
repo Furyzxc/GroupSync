@@ -6,7 +6,7 @@ import { Label } from '../../../components/ui/label.tsx';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '../../../components/ui/select.tsx';
 import { Textarea } from '../../../components/ui/textarea.tsx';
 import { GeneralHeader } from '../../GeneralHeader'
-import { Container } from '../../../components/ui/container.tsx'
+import { Container } from '../../../shared/ui/Container.tsx'
 
 
 const items = [

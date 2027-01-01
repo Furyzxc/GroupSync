@@ -1,16 +1,19 @@
-import { useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router'
 import { add, format, getDaysInMonth } from 'date-fns';
 import { ChevronLeft, ChevronRight, GraduationCap, PlusIcon } from 'lucide-react';
-import type { Dispatch, SetStateAction } from 'react';
+import { useState, type Dispatch, type SetStateAction } from 'react';
 import { Badge } from '../../../components/ui/badge.tsx';
 import { Button } from '../../../components/ui/button.tsx';
 import { Card } from '../../../components/ui/card.tsx';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '../../../components/ui/select.tsx';
 import type { ViewType } from '../api/api.ts';
+import { EventForm } from './EventForm.tsx';
 
 
 interface Props {
 	startDate: Date
 	view: ViewType
+	setView: Dispatch<SetStateAction<ViewType>>
 	module_code: string
 	setDate: Dispatch<SetStateAction<Date>>
 }
@@ -21,7 +24,13 @@ const TIMETABLE_TYPE = {
 	month: 'Monthly',
 }
 
-export const TimetableHeader = ({ module_code, view, startDate, setDate }: Props) => {
+export const TimetableHeader = ({
+	module_code,
+	view,
+	startDate,
+	setDate,
+	setView,
+}: Props) => {
 	const navigate = useNavigate()
 	const days =
 		view == 'day' ? 1 : view == 'week' ? 7 : getDaysInMonth(startDate)
@@ -29,10 +38,18 @@ export const TimetableHeader = ({ module_code, view, startDate, setDate }: Props
 	const addDays = (d: number) => {
 		const newDate = add(startDate, { days: d })
 		navigate({
-			from: "/timetable",
+			from: '/timetable',
 			search: (prev) => ({ ...prev, date: newDate }),
 		})
 		setDate(newDate)
+	}
+
+	const handleChange = (e: ViewType) => {
+		navigate({
+			from: '/timetable',
+			search: (prev) => ({ ...prev, view: e }),
+		})
+		setView(e)
 	}
 
 	return (
@@ -61,9 +78,10 @@ export const TimetableHeader = ({ module_code, view, startDate, setDate }: Props
 						<GraduationCap data-icon='inline-start' />
 						Code: {module_code}
 					</Badge>
-					<Button>
-						<PlusIcon /> Add entry
-					</Button>
+						<Button nativeButton={false} render={<Link to={"/timetable/create"} />}>
+							<PlusIcon /> Add entry
+						</Button>
+
 				</div>
 			</div>
 			<Card className='flex flex-row justify-between h-8.5 items-center pl-3 pr-3'>
@@ -83,6 +101,20 @@ export const TimetableHeader = ({ module_code, view, startDate, setDate }: Props
 						>
 							<ChevronRight />
 						</Button>
+					</div>
+					<div>
+						<Select value={view} onValueChange={(e) => e && handleChange(e)}>
+							<SelectTrigger>
+								<SelectValue />
+							</SelectTrigger>
+							<SelectContent>
+								<SelectGroup>
+									<SelectItem value={'day'}>Day</SelectItem>
+									<SelectItem value={'week'}>Week</SelectItem>
+									<SelectItem value={'month'}>Month</SelectItem>
+								</SelectGroup>
+							</SelectContent>
+						</Select>
 					</div>
 					<div className='flex-row gap-6 hidden lg:flex'>
 						<div className='flex flex-row items-center gap-2'>

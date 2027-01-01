@@ -6,7 +6,7 @@ import { useCreateTaskMutation } from '../api/api.ts'
 
 export const TaskCreation = () => {
 	const { data } = useDashboardQuery()
-	const { mutate, isPending } = useCreateTaskMutation()
+	const {isPending } = useCreateTaskMutation()
 
 	return (
 		<Card className='w-full max-w-sm'>
@@ -16,7 +16,7 @@ export const TaskCreation = () => {
 					Enter the details below to create new task
 				</CardDescription>
 			</CardHeader>
-			<TaskForm isLoading={isPending} mode={"create"} submit={mutate} projects={data?.data.projects || []} />
+			<TaskForm isLoading={isPending} mode={"create"} submit={() => ({})} projects={data?.data.projects || []} />
 		</Card>
 	)
 }
