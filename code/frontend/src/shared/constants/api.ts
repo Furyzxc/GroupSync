@@ -29,5 +29,6 @@ export const ENDPOINTS = {
 	TIMETABLE: {
 		GET: "/timetable",
 		CREATE: '/timetable/create',
+    EDIT: (eventId: string) => `/timetable/${eventId}`,
 	}
 }

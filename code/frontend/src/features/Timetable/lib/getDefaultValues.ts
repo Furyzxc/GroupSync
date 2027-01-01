@@ -4,7 +4,7 @@ import type { TableEvent } from './utilis.ts'
 
 
 export const getDefaultValues = (e: Partial<TableEvent>) => {
-  const date = e.date && getDate(e.date)
+  const date = e.date ? getDate(e.date) : null
 
   return {
   name: e.name || '',

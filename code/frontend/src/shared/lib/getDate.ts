@@ -1,17 +1,14 @@
-import { format } from 'date-fns'
+import { format } from 'date-fns';
+
 
 export const getDate = (date: string) => {
-		const [year, month, day, hour, minute] = format(date, "y:M:d:H:m").split(':').map(v => Number(v) || undefined);
+  const [year, month, day, hour, minute] = format(date, 'y:M:d:H:m')
+    .split(':')
+    .map((v) => Number(v))
 
-  if (year && month && day && hour && minute) {
-		return new Date(
-			year,
-			month,
-			day,
-			hour,
-			minute
-		)
-	}
+  if ([year, month, day, hour, minute].every((v) => !isNaN(v))) {
+    return new Date(year, month - 1, day, hour, minute)
+  }
 
-	return null
+  return null
 }

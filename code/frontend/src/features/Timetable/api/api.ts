@@ -64,3 +64,11 @@ export const useAddEventMutation = () => {
     },
   })
 }
+
+export const useEditEventMutation = (eventId: string) => {
+  return useMutation({
+    mutationFn: async (body: Partial<AddEventRequestBody>) => {
+      return api.patch<AddEventResponse>(ENDPOINTS.TIMETABLE.EDIT(eventId), body)
+    },
+  })
+}

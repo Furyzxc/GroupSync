@@ -36,13 +36,12 @@ export const EventForm = ({ e, isLoading, submit }: Props) => {
   const [type, setType] = useState<EventType>(
     !e.type || e.type == 'placeholder' ? 'personal' : e.type
   )
-
   const form = useAppForm({
     defaultValues: getDefaultValues({ ...e, type: type }),
     onSubmit: (values) => {
       submit(values.value)
     },
-    validators: { onSubmit: eventSchema, onBlur: eventSchema },
+    validators: { onSubmit: eventSchema },
   })
 
   const id = useId()
@@ -93,7 +92,7 @@ export const EventForm = ({ e, isLoading, submit }: Props) => {
 
             <form.AppField
               name={'date'}
-              children={(field) => <field.DatetimeField  />}
+              children={(field) => <field.DatetimeField step={30 * 60}   />}
             />
             <form.AppField
               name={'duration'}
