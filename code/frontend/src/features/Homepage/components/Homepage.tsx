@@ -13,6 +13,7 @@ import { UpcomingMeetings } from './UpcomingMeetings.tsx'
 export const Homepage = () => {
 	const { user } = useAuth()
 	const { isLoading, data } = useDashboardQuery()
+
 	return (
 		<div>
 			<GeneralHeader>Home</GeneralHeader>
@@ -22,7 +23,7 @@ export const Homepage = () => {
 					<InfoCard
 						title={'Active projects'}
 						isLoading={isLoading}
-						stat={data?.data.projects.length}
+						stat={data?.data.projects.length || 0}
 						Icon={FolderOpen}
 						type={'normal'}
 					/>
@@ -35,7 +36,7 @@ export const Homepage = () => {
 					/>
 					<InfoCard
 						title={'Upcoming meetings'}
-						stat={data?.data.meetings.length}
+						stat={data?.data.meetings.length || 0}
 						Icon={CalendarClock}
 						type={'info'}
 						isLoading={isLoading}

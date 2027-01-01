@@ -1,18 +1,19 @@
-import { useId, useState } from 'react';
-import { Button } from '../../../components/ui/button.tsx';
-import { CardContent, CardFooter } from '../../../components/ui/card.tsx';
-import { useAppForm } from '../../../shared/hooks/useAppForm.ts';
+import { Trash, X } from 'lucide-react'
+import { useId, useState } from 'react'
+import { Button } from '../../../components/ui/button.tsx'
+import { CardContent, CardFooter } from '../../../components/ui/card.tsx'
+import { useAppForm } from '../../../shared/hooks/useAppForm.ts'
 import { FormContentsWrapper } from '../../../shared/ui/FormContentsWrapper.tsx'
 import { type AddEventRequestBody, type EventType } from '../api/api.ts'
-import { getDefaultValues } from '../lib/getDefaultValues.ts';
-import type { TableEvent } from '../lib/utilis.ts';
-import { eventSchema } from '../schemas/schemas.ts';
-
+import { getDefaultValues } from '../lib/getDefaultValues.ts'
+import type { TableEvent } from '../lib/utilis.ts'
+import { eventSchema } from '../schemas/schemas.ts'
 
 interface Props {
   e: Partial<TableEvent>
   submit: (event: AddEventRequestBody) => void
   isLoading: boolean
+  close: () => void
 }
 
 const RADIO_TYPES = [
@@ -30,7 +31,7 @@ const RADIO_TYPES = [
   },
 ]
 
-export const EventForm = ({ e, isLoading, submit }: Props) => {
+export const EventForm = ({ e, isLoading, submit, close }: Props) => {
   const [open, setOpen] = useState(false)
 
   const [type, setType] = useState<EventType>(
@@ -48,6 +49,18 @@ export const EventForm = ({ e, isLoading, submit }: Props) => {
 
   return (
     <form.AppForm>
+      <div className={'flex flex-row justify-end gap-2'}>
+        <Button variant={'ghost'} size={'icon'}>
+          <Trash />
+        </Button>
+        <Button
+          onClick={close}
+          variant={'ghost'}
+          size={'icon'}
+        >
+          <X />
+        </Button>
+      </div>
       <CardContent>
         <form
           onSubmit={(e) => {
@@ -92,7 +105,7 @@ export const EventForm = ({ e, isLoading, submit }: Props) => {
 
             <form.AppField
               name={'date'}
-              children={(field) => <field.DatetimeField step={30 * 60}   />}
+              children={(field) => <field.DatetimeField step={30 * 60} />}
             />
             <form.AppField
               name={'duration'}

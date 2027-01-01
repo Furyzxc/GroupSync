@@ -39,7 +39,7 @@ export const TimetableHeader = ({
     navigate({
       from: '/timetable',
       search: (prev) => ({ ...prev, date: newDate }),
-    })
+    }).then()
     setDate(newDate)
   }
 
@@ -47,7 +47,7 @@ export const TimetableHeader = ({
     navigate({
       from: '/timetable',
       search: (prev) => ({ ...prev, view: e }),
-    })
+    }).then()
     setView(e)
   }
 

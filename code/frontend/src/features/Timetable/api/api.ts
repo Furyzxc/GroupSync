@@ -15,7 +15,6 @@ export interface IEvent {
   type: EventType
   description: string | null
   location: string | null
-  building_name: string | null
   online: boolean
 }
 

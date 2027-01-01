@@ -1,119 +1,84 @@
-import { format } from 'date-fns';
-import { Building, Calendar, Clock, FileIcon, FileType, Hourglass, MapPin } from 'lucide-react';
-import { type ReactNode } from 'react';
+import { cx } from 'class-variance-authority';
+import { add, format } from 'date-fns';
+import {
+  MapPin,
+  Pencil,
+  TextAlignStart,
+  Trash,
+  UserRound,
+  X,
+} from 'lucide-react'
+import type { ReactNode } from 'react';
 import { Button } from '../../../components/ui/button.tsx';
-import { CardFooter } from '../../../components/ui/card.tsx'
-import type { IEvent } from '../api/api.ts'
+import type { IEvent } from '../api/api.ts';
 
 
 interface Props {
   startEdit: () => void
+  close: () => void
   e: IEvent
 }
 
 // Card that displays information about event
 
-export const EventCard = ({ e, startEdit }: Props) => {
+export const EventCard = ({ e, startEdit, close }: Props) => {
   return (
-    <>
-      <div>
-        <div className={'text-xl font-semibold'}>{e.name}</div>
-        <div className={'text-base'}>
-          {e.location == 'online' ? 'online' : 'On campus'}
+    <div className={'flex flex-col gap-4'}>
+      <div className={"flex flex-row justify-end gap-2"}>
+        <div className={"flex flex-row"}>
+        <Button variant={"ghost"} size={"icon"} onClick={startEdit}><Pencil /></Button>
+        <Button variant={"ghost"} size={"icon"}><Trash /></Button>
+        </div>
+        <Button onClick={close} variant={"ghost"} size={"icon"}><X /></Button>
+      </div>
+      <div className={'flex flex-row gap-5 pl-2'}>
+        <div
+          className={cx(
+            'mt-2 rounded-xs w-3 h-3 min-w-3',
+            e.type == 'college'
+              ? 'bg-sky-900'
+              : e.type == 'meeting'
+                ? 'bg-indigo-900'
+                : 'bg-amber-900'
+          )}
+        />
+        <div>
+          <div className={'font-bold text-xl'}>{e.name}</div>
+          <div>
+            <div>{format(e.date, 'EEEE, dd MMMM y')}</div>
+            <div>{format(e.date, "HH:mm") + " - " + format(add(e.date, { minutes: e.duration }), 'HH:mm')}</div>
+          </div>
         </div>
       </div>
-      <div className={'flex flex-col gap-2'}>
+      {e.location ? (
         <Wrapper>
-          <div>
-            <FileType className={'text-neutral-500'} />
-          </div>
-          <div>
-            <div className={'text-base'}>
-              {e.type[0].toUpperCase() + e.type.slice(1)}
-            </div>
-          </div>
+          <MapPin />
+          <div>{e.location}</div>
         </Wrapper>
-        {e.description && (
-          <Wrapper>
-            <div>
-              <FileIcon className='text-neutral-500' />
-            </div>
-            <div className={'flex flex-col justify-between'}>
-              <div className={'font-semibold text-sm'}>Description</div>
-              <div className={'text-base'}>{e.description}</div>
-            </div>
-          </Wrapper>
-        )}
-        {e.location && (
-          <Wrapper>
-            <div>
-              <MapPin className='text-neutral-500' />
-            </div>
-            <div className={'flex flex-col justify-between'}>
-              <div className={'font-semibold text-sm'}>Location</div>
-              <div className={'text-base'}>{e.location}</div>
-            </div>
-          </Wrapper>
-        )}
-        {e.building_name && (
-          <Wrapper>
-            <div>
-              <Building className='text-neutral-500' />
-            </div>
-            <div className={'flex flex-col justify-between'}>
-              <div className={'font-semibold text-sm'}>Building</div>
-              <div className={'text-base'}>
-                {e.location
-                  ? e.location.includes('.') &&
-                    e.location.split('.')[0] == 'GLA'
-                    ? 'Glasnevin Campus, '
-                    : ''
-                  : ''}
-                {e.building_name}
-              </div>
-            </div>
-          </Wrapper>
-        )}
-        <Wrapper>
-          <div>
-            <Calendar className='text-neutral-500' />
-          </div>
-          <div>
-            <div className={'text-base'}>{format(e.date, 'dd/MM/y')}</div>
-          </div>
-        </Wrapper>
-        <Wrapper>
-          <div>
-            <Calendar className='text-neutral-500' />
-          </div>
-          <div>
-            <div className={'text-base'}>{format(e.date, 'EEEE')}</div>
-          </div>
-        </Wrapper>
-        <Wrapper>
-          <div>
-            <Clock className='text-neutral-500' />
-          </div>
-          <div>
-            <div className={'text-base'}>{format(e.date, 'HH:mm')}</div>
-          </div>
-        </Wrapper>
-        <Wrapper>
-          <div>
-            <Hourglass className='text-neutral-500' />
-          </div>
-          <div>
-            <div className={'text-base'}>{e.duration / 60}h</div>
-          </div>
-        </Wrapper>
-      </div>
-      <CardFooter>
-        <Button onClick={startEdit}>Edit</Button>
-      </CardFooter>
-    </>
+      ) : (
+        ''
+      )}
+      <Wrapper>
+        <TextAlignStart />
+        <div>{e.type[0].toUpperCase() + e.type.slice(1)}</div>
+      </Wrapper>
+      <Wrapper>
+        <UserRound />
+        <div>{e.online ? "Online" : "In person"}</div>
+      </Wrapper>
+      <Wrapper>
+        <div className={"pl-10"}>
+          {e.description}
+        </div>
+      </Wrapper>
+    </div>
   )
 }
 
-function Wrapper({ children }: { children: ReactNode }) {
-  return <div className={'flex gap-4 items-center'}>{children}</div>
+interface WrapperProps {
+  children: ReactNode
+}
+
+const Wrapper = ({ children }: WrapperProps) => {
+  return <div className={'flex flex-row gap-4 items-center'}>{children}</div>
 }

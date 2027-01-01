@@ -8,9 +8,10 @@ import { EventForm } from './EventForm.tsx'
 
 interface Props {
   e: IEvent
+  close: () => void
 }
 
-export const EventEditing = ({ e }: Props) => {
+export const EventEditing = ({ e, close }: Props) => {
   const { mutate, isPending } = useEditEventMutation(e.id)
 
   const submit = (updated: AddEventRequestBody) => {
@@ -18,7 +19,8 @@ export const EventEditing = ({ e }: Props) => {
     if (Object.keys(event).length) {
       mutate(event)
     }
+    close()
   }
 
-  return <EventForm e={e} submit={submit} isLoading={isPending} />
+  return <EventForm close={close} e={e} submit={submit} isLoading={isPending} />
 }
