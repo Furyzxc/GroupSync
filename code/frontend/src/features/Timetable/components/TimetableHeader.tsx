@@ -1,24 +1,13 @@
-import { Link, useNavigate } from '@tanstack/react-router'
-import { add, format, getDaysInMonth } from 'date-fns'
-import {
-  ChevronLeft,
-  ChevronRight,
-  GraduationCap,
-  PlusIcon,
-} from 'lucide-react'
-import { type Dispatch, type SetStateAction } from 'react'
-import { Badge } from '../../../components/ui/badge.tsx'
-import { Button } from '../../../components/ui/button.tsx'
-import { Card } from '../../../components/ui/card.tsx'
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '../../../components/ui/select.tsx'
-import type { ViewType } from '../api/api.ts'
+import { useNavigate } from '@tanstack/react-router'
+import { add, format, getDaysInMonth } from 'date-fns';
+import { ChevronLeft, ChevronRight, GraduationCap, PlusIcon } from 'lucide-react';
+import { type Dispatch, type SetStateAction } from 'react';
+import { Badge } from '../../../components/ui/badge.tsx';
+import { Button } from '../../../components/ui/button.tsx';
+import { Card } from '../../../components/ui/card.tsx';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '../../../components/ui/select.tsx';
+import type { ViewType } from '../api/api.ts';
+
 
 interface Props {
   startDate: Date
@@ -88,10 +77,7 @@ export const TimetableHeader = ({
             <GraduationCap data-icon='inline-start' />
             Code: {module_code}
           </Badge>
-          <Button
-            nativeButton={false}
-            render={<Link to={'/timetable/create'} />}
-          >
+          <Button>
             <PlusIcon /> Add entry
           </Button>
         </div>

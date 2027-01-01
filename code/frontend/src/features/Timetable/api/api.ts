@@ -8,57 +8,59 @@ export type ViewType = 'day' | 'week' | 'month'
 export type EventType = 'college' | 'personal' | 'meeting'
 
 export interface IEvent {
-	date: string
-	duration: number
-	id: string
-	name: string
-	type: EventType
-	description: string | null
-	location: string | null
-	building_name: string | null
-	online: boolean
+  date: string
+  duration: number
+  id: string
+  name: string
+  type: EventType
+  description: string | null
+  location: string | null
+  building_name: string | null
+  online: boolean
 }
 
 interface ResponseType {
-	data: IEvent[]
-	resultCode: number
+  data: IEvent[]
+  resultCode: number
 }
 
 interface QueryParams {
-	date: Date
-	view: ViewType
+  date: Date
+  view: ViewType
 }
 
 export const useGetTimetableQuery = (params: QueryParams) => {
-	return useQuery({
-		queryFn: async () => {
-			const res = await api.get<ResponseType>(ENDPOINTS.TIMETABLE.GET, {
-				params,
-			})
-			return res.data
-		},
-		queryKey: [QUERY_KEYS.TIMETABLE, params],
-		retry: false,
-		structuralSharing: false,
-	})
+  return useQuery({
+    queryFn: async () => {
+      const res = await api.get<ResponseType>(ENDPOINTS.TIMETABLE.GET, {
+        params,
+      })
+      return res.data
+    },
+    queryKey: [QUERY_KEYS.TIMETABLE, params],
+    retry: false,
+    structuralSharing: false,
+  })
 }
 
-interface RequestBody {
-	date: string
-	duration: number
-	type: 'college' | 'personal' | 'meeting'
-	description: string | null
+export interface AddEventRequestBody {
+  date: Date
+  duration: number
+  type: 'college' | 'personal' | 'meeting'
+  description: string | null
+  online: boolean
+  location: string | null
 }
 
 interface AddEventResponse {
-	data: IEvent
-	resultCode: number
+  data: IEvent
+  resultCode: number
 }
 
 export const useAddEventMutation = () => {
-	return useMutation({
-		mutationFn: async (body: RequestBody) => {
-			return api.post<AddEventResponse>(ENDPOINTS.TIMETABLE.CREATE, body)
-		},
-	})
+  return useMutation({
+    mutationFn: async (body: AddEventRequestBody) => {
+      return api.post<AddEventResponse>(ENDPOINTS.TIMETABLE.CREATE, body)
+    },
+  })
 }

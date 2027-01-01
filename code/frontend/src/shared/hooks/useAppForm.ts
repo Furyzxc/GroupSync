@@ -8,7 +8,7 @@ import { TimeField } from "../ui/form/TimeField.tsx";
 import { NumberField } from "../ui/form/NumberField.tsx";
 import { TextareaField } from '../ui/form/TextareaField.tsx'
 import { RadioGroupField } from '../ui/form/RadioGroupField.tsx'
-import { DateTimeField } from '../ui/form/DateTimeField.tsx'
+import { DatetimeField } from '@/components/ui/shuip/tanstack-form/datetime-field';
 
 export const { useAppForm, withForm } = createFormHook({
 	fieldContext,
@@ -21,7 +21,7 @@ export const { useAppForm, withForm } = createFormHook({
 		TimeField,
 		NumberField,
 		RadioGroupField,
-		DateTimeField
+    DatetimeField
 	},
 	formComponents: { SubscribeButton },
 })

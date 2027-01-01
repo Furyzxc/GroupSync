@@ -12,15 +12,16 @@ interface Props {
 	name: string
 	label: string
 	placeholder: string
+  required?: boolean
 }
 
-export const TextField = ({name,  label, placeholder }: Props) => {
+export const TextField = ({name,  label, placeholder, required }: Props) => {
 	const field = useFieldContext<string>()
 	return (
 		<Field>
 			<FieldLabel htmlFor={name}>{label}</FieldLabel>
 			<Input
-				required
+				required={required}
         id={name}
 				name={name}
 				value={field.state.value}

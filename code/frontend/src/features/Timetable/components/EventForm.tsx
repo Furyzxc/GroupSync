@@ -1,16 +1,17 @@
-import { useId, useState } from 'react'
-import { Button } from '../../../components/ui/button.tsx'
-import { CardContent, CardFooter } from '../../../components/ui/card.tsx'
-import { useAppForm } from '../../../shared/hooks/useAppForm.ts'
+import { useId, useState } from 'react';
+import { Button } from '../../../components/ui/button.tsx';
+import { CardContent, CardFooter } from '../../../components/ui/card.tsx';
+import { useAppForm } from '../../../shared/hooks/useAppForm.ts';
 import { FormContentsWrapper } from '../../../shared/ui/FormContentsWrapper.tsx'
-import { type EventType } from '../api/api.ts'
-import { getDefaultValues } from '../lib/getDefaultValues.ts'
-import type { TableEvent } from '../lib/utilis.ts'
-import { eventSchema } from '../schemas/schemas.ts'
+import { type AddEventRequestBody, type EventType } from '../api/api.ts'
+import { getDefaultValues } from '../lib/getDefaultValues.ts';
+import type { TableEvent } from '../lib/utilis.ts';
+import { eventSchema } from '../schemas/schemas.ts';
+
 
 interface Props {
   e: Partial<TableEvent>
-  submit: () => void
+  submit: (event: AddEventRequestBody) => void
   isLoading: boolean
 }
 
@@ -29,7 +30,7 @@ const RADIO_TYPES = [
   },
 ]
 
-export const EventForm = ({ e, isLoading }: Props) => {
+export const EventForm = ({ e, isLoading, submit }: Props) => {
   const [open, setOpen] = useState(false)
 
   const [type, setType] = useState<EventType>(
@@ -39,7 +40,7 @@ export const EventForm = ({ e, isLoading }: Props) => {
   const form = useAppForm({
     defaultValues: getDefaultValues({ ...e, type: type }),
     onSubmit: (values) => {
-      console.log(values)
+      submit(values.value)
     },
     validators: { onSubmit: eventSchema, onBlur: eventSchema },
   })
@@ -85,13 +86,14 @@ export const EventForm = ({ e, isLoading }: Props) => {
                   name={'event-name'}
                   label={'Name'}
                   placeholder={'Enter name'}
+                  required
                 />
               )}
             />
 
             <form.AppField
               name={'date'}
-              children={(field) => <field.DateTimeField />}
+              children={(field) => <field.DatetimeField  />}
             />
             <form.AppField
               name={'duration'}
@@ -123,16 +125,6 @@ export const EventForm = ({ e, isLoading }: Props) => {
                       name={'event-name'}
                       label={'Location'}
                       placeholder={'Enter location'}
-                    />
-                  )}
-                />
-                <form.AppField
-                  name={'building_name'}
-                  children={(field) => (
-                    <field.TextField
-                      name={'event-building'}
-                      label={'Building'}
-                      placeholder={'Enter building name'}
                     />
                   )}
                 />

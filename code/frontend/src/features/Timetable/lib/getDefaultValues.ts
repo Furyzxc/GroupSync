@@ -1,13 +1,17 @@
-import { formatISO } from 'date-fns'
+import { add, roundToNearestHours } from 'date-fns';
+import { getDate } from '@/shared/lib/getDate.ts'
 import type { TableEvent } from './utilis.ts'
 
-export const getDefaultValues = (e: Partial<TableEvent>) => ({
+
+export const getDefaultValues = (e: Partial<TableEvent>) => {
+  const date = e.date && getDate(e.date)
+
+  return {
   name: e.name || '',
   description: e.description || '',
-  date: formatISO(e.date ? e.date : new Date()),
+  date: date ? date  : roundToNearestHours(add(new Date(), {hours: 3})),
   type: !e.type || e.type == 'placeholder' ? 'personal' : e.type,
   duration: e.duration || 60,
   location: e.location || '',
-  building_name: e.building_name || '',
   online: e.online || false,
-})
+}}

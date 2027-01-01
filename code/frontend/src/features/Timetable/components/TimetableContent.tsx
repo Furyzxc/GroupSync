@@ -10,7 +10,7 @@ import { TimetableTable } from './TimetableTable.tsx';
 
 
 export const TimetableContent = () => {
-	const params = useSearch({ from: '/_authenticated/timetable/' })
+	const params = useSearch({ from: '/_authenticated/timetable' })
 	const { user } = useAuth()
 	const isMobile = useIsMobile()
 

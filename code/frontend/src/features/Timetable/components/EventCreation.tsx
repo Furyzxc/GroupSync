@@ -1,16 +1,19 @@
-import { Container } from '../../../shared/ui/Container.tsx'
-import { useAddEventMutation } from '../api/api.ts'
-import { EditFormAndDisplay } from './EditFormAndDisplay.tsx'
+import { useAddEventMutation, type AddEventRequestBody } from '../api/api.ts'
+import type { TableEvent } from '../lib/utilis.ts'
+import { EventForm } from './EventForm.tsx'
+import { emptyStringsToNull } from '../lib/emptyStringsToNull.ts'
 
-export const EventCreation = () => {
-	const { isPending } = useAddEventMutation()
-	return (
-		<Container>
-			<EditFormAndDisplay
-				submit={() => ({})}
-				isLoading={isPending}
-				mode={'edit'}
-			/>
-		</Container>
-	)
+interface Props {
+  e: Partial<TableEvent>
+}
+
+export const EventCreation = ({ e }: Props) => {
+  const { mutate, isPending } = useAddEventMutation()
+
+  const submit = (e: AddEventRequestBody) => {
+    const event = emptyStringsToNull(e)
+    mutate(event)
+  }
+
+  return <EventForm e={e} submit={submit} isLoading={isPending} />
 }

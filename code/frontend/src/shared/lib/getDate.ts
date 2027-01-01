@@ -1,26 +1,16 @@
-export const getDate = (date: string | null, time: string | null) => {
-	if (time && date) {
-		const [hour, minute] = time.split(':')
-		const [year, month, day] = date.split('-')
+import { format } from 'date-fns'
 
-		return new Date(
-			Number(year),
-			Number(month),
-			Number(day),
-			Number(hour),
-			Number(minute)
-		).toString()
-	} else if (date) {
-		const [year, month, day] = date.split('-')
+export const getDate = (date: string) => {
+		const [year, month, day, hour, minute] = format(date, "y:M:d:H:m").split(':').map(v => Number(v) || undefined);
 
+  if (year && month && day && hour && minute) {
 		return new Date(
-			Number(year),
-			Number(month),
-			Number(day),
-			23,
-			59,
-			59
-		).toString()
+			year,
+			month,
+			day,
+			hour,
+			minute
+		)
 	}
 
 	return null

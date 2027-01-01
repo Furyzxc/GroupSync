@@ -1,24 +1,10 @@
-import { format } from 'date-fns'
-import {
-  Building,
-  Calendar,
-  Clock,
-  FileIcon,
-  FileType,
-  Hourglass,
-  MapPin,
-} from 'lucide-react'
-import { type ReactNode } from 'react'
-import { Button } from '../../../components/ui/button.tsx'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '../../../components/ui/card.tsx'
+import { format } from 'date-fns';
+import { Building, Calendar, Clock, FileIcon, FileType, Hourglass, MapPin } from 'lucide-react';
+import { type ReactNode } from 'react';
+import { Button } from '../../../components/ui/button.tsx';
+import { CardFooter } from '../../../components/ui/card.tsx'
 import type { IEvent } from '../api/api.ts'
+
 
 interface Props {
   startEdit: () => void
@@ -29,14 +15,14 @@ interface Props {
 
 export const EventCard = ({ e, startEdit }: Props) => {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className={'text-xl font-semibold'}>{e.name}</CardTitle>
-        <CardDescription className={'text-base'}>
+    <>
+      <div>
+        <div className={'text-xl font-semibold'}>{e.name}</div>
+        <div className={'text-base'}>
           {e.location == 'online' ? 'online' : 'On campus'}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+        </div>
+      </div>
+      <div className={'flex flex-col gap-2'}>
         <Wrapper>
           <div>
             <FileType className={'text-neutral-500'} />
@@ -120,11 +106,11 @@ export const EventCard = ({ e, startEdit }: Props) => {
             <div className={'text-base'}>{e.duration / 60}h</div>
           </div>
         </Wrapper>
-      </CardContent>
+      </div>
       <CardFooter>
         <Button onClick={startEdit}>Edit</Button>
       </CardFooter>
-    </Card>
+    </>
   )
 }
 

@@ -9,6 +9,7 @@ import type { TableEvent } from '../lib/utilis.ts'
 import { EventForm } from './EventForm.tsx'
 import { EventCard } from "./EventCard.tsx";
 import {useState} from "react";
+import { EventCreation } from './EventCreation.tsx'
 
 export const EventCell = ({name, type, ...e}: TableEvent) => {
   // for switching from card info to editing the card info
@@ -25,7 +26,7 @@ export const EventCell = ({name, type, ...e}: TableEvent) => {
           Available
         </PopoverTrigger>
         <PopoverContent>
-          <EventForm submit={() => ({})} e={{date: e.date}} isLoading={false}/>
+          <EventCreation e={{date: e.date}}/>
         </PopoverContent>
       </Popover>
     )

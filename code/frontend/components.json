@@ -21,5 +21,7 @@
   },
   "menuColor": "inverted-translucent",
   "menuAccent": "subtle",
-  "registries": {}
+  "registries": {
+    "@shuip": "https://shuip.plvo.dev/r/{style}/{name}.json"
+  }
 }
