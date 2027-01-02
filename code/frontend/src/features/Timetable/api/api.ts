@@ -71,3 +71,12 @@ export const useEditEventMutation = (eventId: string) => {
     },
   })
 }
+
+export const useDeleteEventMutation = (eventId: string) => {
+  return useMutation({
+    mutationFn: async () => {
+      return api.delete<AddEventResponse>(ENDPOINTS.TIMETABLE.DELETE(eventId))
+    },
+  })
+}
+

@@ -45,16 +45,20 @@ export const EventForm = ({ e, isLoading, submit, close }: Props) => {
     validators: { onSubmit: eventSchema },
   })
 
+
   const id = useId()
 
   return (
     <form.AppForm>
       <div className={'flex flex-row justify-end gap-2'}>
-        <Button variant={'ghost'} size={'icon'}>
+        <Button onClick={() => form.reset()} variant={'ghost'} size={'icon'}>
           <Trash />
         </Button>
         <Button
-          onClick={close}
+          onClick={() => {
+            close()
+            form.reset()
+          }}
           variant={'ghost'}
           size={'icon'}
         >
