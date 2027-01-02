@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 export const timetableSearchParamsSchema = z.object({
 	date: z.date().catch(new Date()),
-	view: z.enum(['day', 'week', 'month']).catch('week'),
+	view: z.enum(['day', 'week']).catch('week'),
 })
 
 export const eventSchema = z.object({

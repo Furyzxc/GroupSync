@@ -1,13 +1,31 @@
-import { useNavigate } from '@tanstack/react-router'
-import { add, format, getDaysInMonth } from 'date-fns';
-import { ChevronLeft, ChevronRight, GraduationCap, PlusIcon } from 'lucide-react';
-import { type Dispatch, type SetStateAction } from 'react';
-import { Badge } from '../../../components/ui/badge.tsx';
-import { Button } from '../../../components/ui/button.tsx';
-import { Card } from '../../../components/ui/card.tsx';
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '../../../components/ui/select.tsx';
-import type { ViewType } from '../api/api.ts';
-
+import { useNavigate } from '@tanstack/react-router';
+import { add, format } from 'date-fns'
+import {
+  ChevronLeft,
+  ChevronRight,
+  GraduationCap,
+  PlusIcon,
+} from 'lucide-react'
+import { useState, type Dispatch, type SetStateAction } from 'react'
+import { Badge } from '../../../components/ui/badge.tsx'
+import { Button } from '../../../components/ui/button.tsx'
+import { Card } from '../../../components/ui/card.tsx'
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '../../../components/ui/popover.tsx'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../../components/ui/select.tsx'
+import { useIsMobile } from '../../../shared/hooks/use-mobile.ts'
+import type { ViewType } from '../api/api.ts'
+import { EventCreation } from './EventCreation.tsx'
 
 interface Props {
   startDate: Date
@@ -20,7 +38,7 @@ interface Props {
 const TIMETABLE_TYPE = {
   day: 'Daily',
   week: 'Weekly',
-  month: 'Monthly',
+  // month: 'Monthly',
 }
 
 export const TimetableHeader = ({
@@ -31,9 +49,13 @@ export const TimetableHeader = ({
   setView,
 }: Props) => {
   const navigate = useNavigate()
-  const days =
-    view == 'day' ? 1 : view == 'week' ? 7 : getDaysInMonth(startDate)
+  const days = view == 'day' ? 1 : 7
+  // view == 'day' ? 1 : view == 'week' ? 7 : getDaysInMonth(startDate)
+  // open is for handling popover for creating new event
+  const [open, setOpen] = useState(false)
 
+  const isMobile = useIsMobile()
+  // function to switch date when user clicks on arrows
   const addDays = (d: number) => {
     const newDate = add(startDate, { days: d })
     navigate({
@@ -43,6 +65,7 @@ export const TimetableHeader = ({
     setDate(newDate)
   }
 
+  // changing the timetable type. for example, from week to day
   const handleChange = (e: ViewType) => {
     navigate({
       from: '/timetable',
@@ -77,9 +100,14 @@ export const TimetableHeader = ({
             <GraduationCap data-icon='inline-start' />
             Code: {module_code}
           </Badge>
-          <Button>
-            <PlusIcon /> Add entry
-          </Button>
+          <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger render={<Button />}>
+              <PlusIcon /> Add entry
+            </PopoverTrigger>
+            <PopoverContent align={'start'}>
+              <EventCreation e={{}} close={() => setOpen(false)} />
+            </PopoverContent>
+          </Popover>
         </div>
       </div>
       <Card className='flex flex-row justify-between h-8.5 items-center pl-3 pr-3'>
@@ -101,18 +129,22 @@ export const TimetableHeader = ({
             </Button>
           </div>
           <div>
-            <Select value={view} onValueChange={(e) => e && handleChange(e)}>
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  <SelectItem value={'day'}>Day</SelectItem>
-                  <SelectItem value={'week'}>Week</SelectItem>
-                  <SelectItem value={'month'}>Month</SelectItem>
-                </SelectGroup>
-              </SelectContent>
-            </Select>
+            {!isMobile ? (
+              <Select value={view} onValueChange={(e) => e && handleChange(e)}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value={'day'}>Day</SelectItem>
+                    <SelectItem value={'week'}>Week</SelectItem>
+                    {/*<SelectItem value={'month'}>Month</SelectItem>*/}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            ) : (
+              ''
+            )}
           </div>
           <div className='flex-row gap-6 hidden lg:flex'>
             <div className='flex flex-row items-center gap-2'>

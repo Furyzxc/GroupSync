@@ -1,12 +1,15 @@
-import { cx } from 'class-variance-authority';
-import { add, format } from 'date-fns';
-import { useState } from 'react';
-import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/popover.tsx';
-import type { TableEvent } from '../lib/utilis.ts';
-import { EventCard } from './EventCard.tsx';
-import { EventCreation } from './EventCreation.tsx';
-import { EventEditing } from './EventEditing.tsx';
-
+import { cx } from 'class-variance-authority'
+import { add, format } from 'date-fns'
+import { useState } from 'react'
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '../../../components/ui/popover.tsx'
+import type { TableEvent } from '../lib/utilis.ts'
+import { EventCard } from './EventCard.tsx'
+import { EventCreation } from './EventCreation.tsx'
+import { EventEditing } from './EventEditing.tsx'
 
 // Cell that represents 1 event in the timetable
 export const EventCell = ({ name, type, ...e }: TableEvent) => {

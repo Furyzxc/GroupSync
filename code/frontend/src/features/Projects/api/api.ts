@@ -68,10 +68,8 @@ export const useProjects = () => {
 		if (lastJsonMessage && lastJsonMessage.event === 'project.msg_created') {
 
 			const [_, id] = lastJsonMessage.channel.split(':')
-			client.setQueriesData(
-				{
-					queryKey: QUERY_KEYS.MESSAGES(id),
-				},
+			client.setQueryData(
+					[QUERY_KEYS.MESSAGES, id],
 				(oldMessages: MessageType[]) => [...oldMessages, lastJsonMessage.data]
 			)
 		}

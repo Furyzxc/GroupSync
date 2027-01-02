@@ -19,7 +19,7 @@ export const TimetableContent = () => {
 	const [view, setView] = useState(isMobile ? 'day' : params.view)
 
 	const { data, isLoading } = useGetTimetableQuery({ date, view })
-
+  console.log(isMobile, view,  isMobile ? "day" : params.view)
 	if (!user) return null
 	if (isLoading)
 		return (

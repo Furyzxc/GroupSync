@@ -44,10 +44,10 @@ export const EventCard = ({ e, startEdit, close }: Props) => {
           className={cx(
             'mt-2 rounded-xs w-3 h-3 min-w-3',
             e.type == 'college'
-              ? 'bg-sky-900'
+              ? 'bg-sky-700'
               : e.type == 'meeting'
-                ? 'bg-indigo-900'
-                : 'bg-amber-900'
+                ? 'bg-indigo-700'
+                : 'bg-amber-700'
           )}
         />
         <div>

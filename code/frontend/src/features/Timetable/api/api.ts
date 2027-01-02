@@ -4,7 +4,8 @@ import { api } from '../../../shared/api/api.ts'
 import { QUERY_KEYS } from '../../../shared/api/queryKeys.ts'
 import { ENDPOINTS } from '../../../shared/constants/api.ts'
 
-export type ViewType = 'day' | 'week' | 'month'
+export type ViewType = 'day' | 'week'
+  // 'month'
 
 export type EventType = 'college' | 'personal' | 'meeting'
 

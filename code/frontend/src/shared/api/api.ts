@@ -18,6 +18,8 @@ export const queryClient = new QueryClient({
 		},
 	},
 })
+// @ts-ignore
+window.client = queryClient
 
 let isRefreshing = false
 let failedQueue: Array<{
